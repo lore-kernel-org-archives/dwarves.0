@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795918297;
-	b=DEMf/LxExqNFvpKeAkOMHn1y+7vreiJtl5wKBFI7JcLHICY5N/sxHXB1L/sfhmnUvdCi
-	 qG5CDK1Pz3eDMhZrWQ0FEZ4p+rH4j6IKoGblpCIEo69naqV3Nuh4Jy/6yiAS6WM9C4/c8
-	 gqC29GWB5i/9ybnWsN90tunFSaoatbC4JAyobG0CjRXW7tDPbXdSG9HQkPWSWRIhUwnAF
-	 EIOPcgVyHEhp+Ik4wFeMvmDfzfCWmzSURuB75frBkLTLgISNxOfWR+oXc2cZvR4FuMJvC
-	 jWwd/cZQV2Xtx1jAvYUqXLb83jPnFUyRa85msa02rZkHJYy9S8xNSYCd9ma4hgeh56Q==
+	t=1796056701;
+	b=CQL0Pr/Dpo3PJijTBnS8DDQN7NAsL9khOwWHqu25om1B55ysh68p5uo8guQnxdKyP44C
+	 sfXfuq3ovLeE1ZWTAhnZXccrLbcRI8XeUmh2OFSnZaBQRXWoFI178HVtrMtmutORMmiPV
+	 KbGLtzQPKmdO/Xro+sTPEqHjGc8Wp9tsceIywzrWQp4YnR/T9disRqdVVCIjsAjX7P8Tl
+	 oBygSCZUQQL7/YQUWOqcNB3KlzZa9mVl7BesG95l5YFHwUcVlJt3/iSU7JMhecLT5zxvn
+	 IQZ6MiZ2QSeVyVkGIYK9BBn2aNyyU/XyJVKkqtAgyexg90O5T4JlDNzqUhZ5ET0pEIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795918297;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056701;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=okpekClKihtRKmMra3qMNdzGi1X/J5fd2dtEjMe/UuU=;
-	b=o5iXx4THTgsEz0yP0FaDpNpM17VhJ46s7b0bQF1YwC6addX/tVDn7LlUU1YXOvxdv3Qe
-	 ONKA2QW2JBKyn84ECJ5w4tEWRwq/bWSVJz6UIbntJ+87qTjQa+OuQPg7JZcZPUvkixv23
-	 KOJAPZgBjN8+rwJqK8iK+RMWLAhkqHMWferMXD9270ZN5k/xyGZE0+8WGRQCJcGWUBpZn
-	 NAZmA9x3vHM2lZUsxDzX1mi3gYZ2+HxmNEJ76EGyLv6A7drpxtT+ftSVeMEmbR2BB6t5p
-	 F7Np3WnUSi3oFJNX5jMaWfrEVhYdsHE21icziIGekHcSfkRqlUXsP8CsTgJIOpYZvNQ==
+	bh=AGnh/rsMHqpHPo/JeV0jy7cKbJuO7qn8U02oBBwYTj8=;
+	b=aqV5SmLnazUEbQkoxPCFw+PCeDOBigro21AY3djUfnYUQe4itYg19xPClvSwHCvNnQ7N
+	 lXkmxfOQA/BknnYonXYfNiWzYI2Oo+ZDP6QeKKmIZ1F6Sc4RKVw2aq2qPau6s/PlTlIY5
+	 RbaPW+sXJIVzkVlQOQWa6a+wiVDfDOw4X1/EM2hOazgZOBZ3TU0u5FKiGq5bW8H7HS1fx
+	 B2jYA25O8VJbF5ikxiibXSjn9lTyxCq4XydjAskLG7xnOaO+2qxZLNd9G0MoHlUUxHb7W
+	 1i10/FQILV5wU9hkGHHsGpiFj7u6P6vfJH9JuRoOJXFwnoTwhqNcdsYy5/abCZy2RSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aoc7SHPT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Twybuq3h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6018F606A31C
-	for <dwarves@vger.kernel.org>; Sun, 29 Nov 2026 02:11:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3F31606A31C
+	for <dwarves@vger.kernel.org>; Mon, 30 Nov 2026 16:38:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aoc7SHPT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60CA81F000C1;
-	Sun, 29 Nov 2026 02:11:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Twybuq3h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDEBD1F00897;
+	Mon, 30 Nov 2026 16:38:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795918297;
-	bh=okpekClKihtRKmMra3qMNdzGi1X/J5fd2dtEjMe/UuU=;
+	s=k20260515; t=1796056701;
+	bh=AGnh/rsMHqpHPo/JeV0jy7cKbJuO7qn8U02oBBwYTj8=;
 	h=From:To:Cc:Subject:Date;
-	b=Aoc7SHPTG01IoZQyZ9YRDnFssY/j84v8yLWcIopiYXOAeQevt8w6Cx9WH3DehocPh
-	 It5xAvM8wJoPYUKifNyUV6IVb4y5lYUCCnrjAe0edaDQxfYAYS6IS8C/iS1O3GfsQX
-	 oO9CPenInQ6QvNJEn5JraJghsKTbgsG3mexlABy+mJyzn53zdpX76LJ23pdCHsUEEq
-	 vBKouEyWKdDBW6JQ5bsPXcGYFxrzr5vrmDGC9NyWsr6metd65zfr0NkPoMIFlDnFTG
-	 gujTSDkGXTBKVJOxRaU/CmpNMTx8SjInhd2Ef+BnbqKDTvLphNKAbrFn0gYCBeDPZH
-	 GOKhM1YIkTEiQ==
-From: Arnaldo Carvalho de Melo <acme@kernel.org>
-To: Alan Maguire <alan.maguire@oracle.com>
-Cc: Jiri Olsa <jolsa@kernel.org>,
-	Clark Williams <williams@redhat.com>,
-	dwarves@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@redhat.com>
-Subject: [PATCH v1 1/1] tests: Skip bpftool checks when it cannot parse the BTF
-Date: Sat, 28 Nov 2026 23:11:28 -0300
-Message-ID: <20261129021128.6449-1-acme@kernel.org>
-X-Mailer: git-send-email 2.54.0
+	b=Twybuq3h9fRV/AvIdmnZfilwSaD2RVcr78zDXcUAsmj1EkuT+mnG4cAh7iacJKdjM
+	 zV9wbiLomDrCgm0BomxNQaBuxtSRxvAznMhl1YG++0GNJjtpBs6iaISvxgtt/cWggh
+	 RT9t3aKHWFQeKE6s0nUzv+2ZLGENZm33AJZT2jX5aTVTen2fqLtiAt+bWI3z1avTjv
+	 CpWNcn7UzvR3LyURnNf5IZhiwbxuDnaSXFNStoxIQ1he5LWOPIh7vTHN3dlH4XCtQH
+	 SZeDjMtvpSL2OdnPixyzlxLd5yIZa+bSAlejtrTJEnpa8i7001c0NGuYywTIp7NDOJ
+	 cARdSHK/iaReg==
+From: Trond Myklebust <trondmy@kernel.org>
+To: dwarves@vger.kernel.org
+Cc: Arnaldo Carvalho de Melo <acme@redhat.com>,
+	Alan Maguire <almagui@kernel.org>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>
+Subject: [PATCH dwarves] dwarf_loader: Don't crash when a worker thread can't be created
+Date: Mon, 30 Nov 2026 11:36:19 -0500
+Message-ID: <20261130163619.3004516-1-trondmy@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: dwarves@vger.kernel.org
 List-Id: <dwarves.vger.kernel.org>
 List-Post: <mailto:dwarves@vger.kernel.org>
@@ -60,62 +59,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Arnaldo Carvalho de Melo <acme@redhat.com>
+From: Trond Myklebust <trond.myklebust@hammerspace.com>
 
-bpftool older than 7.8 cannot load BTF carrying inline locations or the
-kinds enabled by --btf_gen_all: it fails with "Invalid argument" and
-dumps nothing, so btf_inline.sh reports missing LOCSEC call sites and
-btf_vmlinux.sh reports btf_gen_all producing zero types, even though
-pahole encoded the BTF.
+dwarf_cus__process_cus() stores the return value of pthread_create() in
+dcus->error, which the workers that are already running read.  If the
+creation of a worker fails with EAGAIN, dwarf_cus__nextcu() returns 11
+to a running worker, dwarf_loader__decode_next_cu() only treats negative
+values as errors, and the worker dereferences a NULL dcu.  If the first
+pthread_create() fails, pahole exits with status 0 without encoding
+anything.
 
-Skip the check when the dump fails or is empty, as the basic vmlinux
-dump already does.  When bpftool parses the BTF, a missing LOCSEC or a
-lower btf_gen_all count still fails the test.
+Kernel builds hit this intermittently, since pahole gets the make job
+count as -j and many pahole processes run at once during module BTF
+generation:
 
-Verified in the fedora:45 image (bpftool 7.7.0): both tests skip.  In
-the fedora:46 image (bpftool 7.8.1): both pass, with 1529341
-btf_gen_all lines against 388493 basic.
+  ./scripts/gen-btf.sh: line 70: ... Segmentation fault (core dumped) ${PAHOLE} -J ...
 
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+The job queue doesn't depend on the number of workers, so carry on with
+the workers that did start, and do the work in the calling thread if none
+did.  Also stop storing a positive ENOMEM in dcus->error, and treat any
+value other than 0 and 1 from dwarf_cus__nextcu() as an error.
+
+Fixes: 4c916259c3e7 ("dwarf_loader: Multithreading with a job/worker model")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Trond Myklebust <trond.myklebust@hammerspace.com>
 ---
- tests/btf_inline.sh  | 8 ++++++--
- tests/btf_vmlinux.sh | 4 ++++
- 2 files changed, 10 insertions(+), 2 deletions(-)
+ dwarf_loader.c | 36 ++++++++++++++++++++++++------------
+ 1 file changed, 24 insertions(+), 12 deletions(-)
 
-diff --git a/tests/btf_inline.sh b/tests/btf_inline.sh
-index 007fc4872a99b2c6..51ea199e0a467c9f 100755
---- a/tests/btf_inline.sh
-+++ b/tests/btf_inline.sh
-@@ -128,8 +128,12 @@ if ! inline_sites=$(pfunct --inline_sites --elf "$obj" "$btf" 2>/dev/null) ||
- fi
+diff --git a/dwarf_loader.c b/dwarf_loader.c
+index 10ab37a9bc2f..dd9c2f0eb146 100644
+--- a/dwarf_loader.c
++++ b/dwarf_loader.c
+@@ -5217,8 +5217,8 @@ static int dwarf_cus__nextcu(struct dwarf_cus *dcus, struct dwarf_cu **dcu,
+ 	if (ret == 0 && *cu_die != NULL) {
+ 		*dcu = dwarf_cus__create_cu(dcus, *cu_die, *pointer_size);
+ 		if (*dcu == NULL) {
+-			dcus->error = ENOMEM;
+-			ret = -1;
++			dcus->error = -ENOMEM;
++			ret = -ENOMEM;
+ 			goto out_unlock;
+ 		}
+ 		// Do it here to keep all CUs in cus->cus in the same
+@@ -5241,10 +5241,10 @@ static struct cu *dwarf_loader__decode_next_cu(struct dwarf_cus *dcus)
  
- if command -v bpftool >/dev/null 2>&1; then
--	locsec_vlen=$(bpftool btf dump file "$btf" format raw 2>/dev/null |
--		     sed -n 's/.*LOCSEC .*vlen=\([0-9][0-9]*\).*/\1/p')
-+	if ! dump=$(bpftool btf dump file "$btf" format raw 2>/dev/null) ||
-+	   [ -z "$dump" ]; then
-+		info_log "skip: bpftool cannot parse inline BTF (too old or missing features)"
-+		test_skip
-+	fi
-+	locsec_vlen=$(sed -n 's/.*LOCSEC .*vlen=\([0-9][0-9]*\).*/\1/p' <<<"$dump")
- 	if [[ -z "$locsec_vlen" || "$locsec_vlen" -lt 2 ]]; then
- 		error_log "multiple inline call sites are missing from LOCSEC"
- 		test_fail
-diff --git a/tests/btf_vmlinux.sh b/tests/btf_vmlinux.sh
-index e3c00502bdfeef32..dd135f7e1a460698 100755
---- a/tests/btf_vmlinux.sh
-+++ b/tests/btf_vmlinux.sh
-@@ -116,6 +116,10 @@ fi
- # btf_gen_all should produce at least as many types as the basic encode
- basic_types=$(bpftool btf dump file "$btf_basic" 2>/dev/null | wc -l)
- all_types=$(bpftool btf dump file "$btf_all" 2>/dev/null | wc -l)
-+if [ "$all_types" -eq 0 ]; then
-+	info_log "skip: bpftool cannot parse btf_gen_all BTF (too old or missing features)"
-+	test_skip
-+fi
- if [ "$all_types" -lt "$basic_types" ]; then
- 	error_log "FAIL: btf_gen_all produced fewer types ($all_types) than basic ($basic_types)"
- 	test_fail
+ 	err = dwarf_cus__nextcu(dcus, &dcu, &die_mem, &cu_die, &pointer_size, &offset_size);
+ 
+-	if (err < 0)
+-		goto out_error;
+-	else if (err == 1) /* no more CUs */
++	if (err == 1) /* no more CUs */
+ 		return NULL;
++	else if (err)
++		goto out_error;
+ 
+ 	err = die__process_and_recode(cu_die, dcu->cu, dcus->conf);
+ 	if (err)
+@@ -5370,17 +5370,29 @@ static int dwarf_cus__process_cus(struct dwarf_cus *dcus)
+ 		list_add(&job->node, &cus_processing_queue.jobs);
+ 	}
+ 
++	/* Workers that are already running read dcus->error, so don't store
++	 * pthread_create() errors there.  The queue doesn't depend on the
++	 * number of workers: carry on with the ones that did start, or do
++	 * the work in this thread if none did.
++	 */
+ 	for (i = 0; i < nr_workers; ++i) {
+-		dcus->error = pthread_create(&workers[i], NULL,
+-					     dwarf_loader__worker_thread,
+-					     dcus);
+-		if (dcus->error)
+-			goto out_join;
++		int err = pthread_create(&workers[i], NULL,
++					 dwarf_loader__worker_thread, dcus);
++
++		if (err) {
++			fprintf(stderr, "pahole: started %d of %d DWARF loader threads: %s\n",
++				i, nr_workers, strerror(err));
++			break;
++		}
+ 	}
+ 
+-	dcus->error = 0;
++	if (i == 0) {
++		void *res = dwarf_loader__worker_thread(dcus);
++
++		if (res != NULL)
++			dcus->error = (long)res;
++	}
+ 
+-out_join:
+ 	while (--i >= 0) {
+ 		void *res;
+ 		int err = pthread_join(workers[i], &res);
 -- 
-2.56.0
+2.56.1
 
