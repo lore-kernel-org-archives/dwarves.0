@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796149812;
-	b=vaVcyWiMXKn15Tkd7Kr0C63X/Weq36une5F0NNaG2PBsfKMY7+fx/cktl8MbaVaZ0Chl
-	 dwLumw9+uj55CtjB0YceXKQVL5wV4fq51rQv158zFfMKyVk/SLpu9pvxos4Jli0sA4oH1
-	 ahX6TgvP82gYl/9YjC6Ip1qoXyqc5IHeCIEs1uYShPDWFSbYO6E+aL/ccmmJAYiX06d+4
-	 jIHtMXZmeM77oy09jGgB/t4stiQGkqhn3Jz/mTOWaOIFnnGv1H0Opurp7+StAmPt6BHZK
-	 Kv1HLbURx2G24LE1pfDEgtxk62wqEEngXOWEFxoLMRqzkawGG7xM0G4OnDAbmCDgynA==
+	t=1796151220;
+	b=Lb2kuucGWxuZm3g1PkBA/Hz5gGI7jjOhVMAB4bNZPe14xWiGym4588jnercZFyW25yCq
+	 RIBWdNJgHCV3Aokfn+jdy/KoHKzfRJu0IBxP8N8W8q1I5soVKP8cVb18jhSwDdIqvgQsQ
+	 ZUsjlYOMbQ4E8MRZ4beQOWIYf2LxmHEUOkpeeHVCjt5JgWPI8aOslUcS3ZVmtPK8AVNca
+	 XVtsE6w0PM/SKLB7u1UVmoGqNqcdL1nLgiLAB2OXBHDeAJ6/qLKXMtfJpDBoD7QQZ/plX
+	 hm7ITzZPTvgA2Qxb/8+H6n04CTfS9A7KlN5NPHVT1IQGtS+IJSYMS7loYcfWtk5fFBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796149812;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796151220;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=E64GiIMNb3L8crjR/2ENsuKLT5IBOrD6cBfhnyF2stc=;
-	b=ZUBoROZIM0ZNLk80qAezrU1EIb/SHimmA8qTgueho2G8Xjdm2+YHXDIuHRiYEbRHO2nr
-	 HWYFSsa93pcn0OsrPzt02RZk+IgPwAXV2Ab3VMdJloZWArwIf6Pi45s1YrK/vQyNtWlcT
-	 Q8EX5TT9zjcfF5YAu8z4VLiWMAhcXUiP7Z5g2ybBywmqgop91is+E7/yi33A5o31qQtoY
-	 8u6SsnB8wZL7xgfwghYhnk4AdQUkvS4uLTehxZl+sQY5nRUMMZX8C0hiwZeflwiyfF0hq
-	 O1FRpFpEovf82EY5I93t3ki5fFKyOYk+89Hk1gPT9i51AvBXOhXANyImyqgUKEfOO6A==
+	bh=90Kcr1m4Ia2oQNL1pUDoRaFXfmo+pxsoDVJHjALQ9hc=;
+	b=V1bot82KQlMUEx2Aawu35L9+jZmrPsUdqFy/1fxmDZbQRs46au7T2qGvuMguwinVfw3n
+	 qN+/pAXzOI7ZqbqqZR829t9l/rnrxC1FqUP2xMg7iVC7Ua+ftkWV96JFja64enyfw2AI+
+	 Us5xkzereNQILR/W/2ruTucr0r5ezU8fXhRooZkOcRqYBZ4tCqNQ5DmdjQoFZbBbjyDjE
+	 LcmKlc5fnjpI6nWQgxLBRNlEnSukdVfaC51NYNV+DMTfHVYbKY+QshB6JINVAu86kHEM9
+	 VzSINat8zh7ZOt4BlHzJ20mUS+YnwltIC9GmHXlC2XeTVRKhk8qBqa2Vd2c40dDdzwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h2AWmOOJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atGSOLO2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DB70606A325;
-	Tue,  1 Dec 2026 18:30:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3935606A320;
+	Tue,  1 Dec 2026 18:53:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h2AWmOOJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F6251F00893;
-	Tue,  1 Dec 2026 18:30:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atGSOLO2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A38561F00897;
+	Tue,  1 Dec 2026 18:53:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796149812;
-	bh=E64GiIMNb3L8crjR/2ENsuKLT5IBOrD6cBfhnyF2stc=;
+	s=k20260515; t=1796151220;
+	bh=90Kcr1m4Ia2oQNL1pUDoRaFXfmo+pxsoDVJHjALQ9hc=;
 	h=From:To:Cc:Subject:Date;
-	b=h2AWmOOJ+5+M5VtZg79DF/zbMMXkuCkFMf1EYEQWCZl/BNb5z5CwaWHxlQm4r3cM5
-	 01HU0l2W297H1iY4FcDllKhHidqKsXaRc83t0tQ+Jx/Xij6Cp3Yp6zupKQQQVtxa0M
-	 NP6HZRf80FmGw8DOJVKq6TS92rOkWlyKLgtW+EGFPl5+CO/wvo0DojZyU3a8zyCs4A
-	 4LFm22xxRfCnhgGyWtLihvTm1qWefb3BPNHS6x5JMpoyI/x6u2bofpq96SY72sfD6U
-	 l3Xo0smClW99q4HaYJG+YX83XyiREBZKmUUirVDa4xrdHaZdZgIijAAC2pdyr9zkaC
-	 tvPwEZh8vv7fg==
+	b=atGSOLO2MIXswk3T+DRCvqQXM3LahKwkbNUS5UHMd5y2N0ja/b6KS3/ps5auvF5RP
+	 UArQqlORwNjomMpzVU6H0NlDHoYMXib0WMAuFRYklygS6FWIC8yg3W+PWt8P/WaBVi
+	 x25wI0fv6X4RlPHMkN7Vd2PFRPvRocr/BNjwMdX4bbvGNW96JWhJKv04+N+D2VKoRL
+	 p9u47yhPDib7X/Rixr4WRhDD24k1avYkvtczr1xxEmzHjIuuDgcYtKGd45z2kDiffu
+	 n3iyQpmu5dPlh7NuqaPUKHjcG7TnxNWNl4jcYNR5VQL+ZaHJCeHnPVdDg7VAKEu4Xo
+	 QFrn+t2dCjpEA==
 From: Arnaldo Carvalho de Melo <acme@kernel.org>
 To: Alan Maguire <alan.maguire@oracle.com>
 Cc: Jiri Olsa <jolsa@kernel.org>,
 	Clark Williams <williams@redhat.com>,
 	dwarves@vger.kernel.org,
 	bpf@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
-	Stephen Brennan <stephen.s.brennan@oracle.com>
-Subject: [PATCH v1 1/1] btf_encoder: Print the u32 overflow check offset as a u64
-Date: Tue,  1 Dec 2026 15:30:06 -0300
-Message-ID: <20261201183006.401544-1-acme@kernel.org>
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Arnaldo Carvalho de Melo <acme@redhat.com>
+Subject: [PATCH v1 1/1] tests: Only use a vmlinux that has DWARF
+Date: Tue,  1 Dec 2026 15:53:34 -0300
+Message-ID: <20261201185334.419392-1-acme@kernel.org>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: dwarves@vger.kernel.org
 List-Id: <dwarves.vger.kernel.org>
@@ -62,40 +62,111 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Arnaldo Carvalho de Melo <acme@redhat.com>
+get_vmlinux() takes $VMLINUX as given and only checks that the file
+exists, and find_vmlinux() picks the newest of the standard paths
+without looking inside them.  A kernel image installed without its
+debuginfo package - /lib/modules/<version>/build/vmlinux on Debian
+arm64 boards - has .BTF and .BTF_ids but no .debug_* sections, so
+pahole encodes an empty BTF and the vmlinux tests fail:
 
-The offset ignored in btf_encoder__encode_cu_variables() is a uint64_t,
-printed with %zu.  That matches on 64-bit, where size_t is also 64-bit,
-but on 32-bit x86 uint64_t is unsigned long long and gcc rejects it:
+  FAIL: basic BTF file is empty
 
-  btf_encoder.c:2893:88: error: format '%zu' expects argument of type
-  'size_t', but argument 4 has type 'uint64_t' [-Werror=format=]
+even though nothing in pahole is wrong.  Check for .debug_info before
+accepting a vmlinux, both in the caller-provided one and while
+searching, and skip when no vmlinux with DWARF is available, as the
+tests that need one already say they do.
 
-which breaks a Debug (-Werror) build on i386 since that check was added.
-Use PRIu64, inttypes.h is already included.
-
-Fixes: 5b5238c0aaff1dfd ("btf_encoder: Explicitly check addr/size for u32 overflow")
-Cc: Alan Maguire <alan.maguire@oracle.com>
-Cc: Stephen Brennan <stephen.s.brennan@oracle.com>
-Cc: Jiri Olsa <jolsa@kernel.org>
+Fixes: ae0e65e71943658a ("tests: Skip and find vmlinux tests when the running kernel vmlinux is not available")
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 ---
- btf_encoder.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tests/test_lib.sh | 50 ++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 47 insertions(+), 3 deletions(-)
 
-diff --git a/btf_encoder.c b/btf_encoder.c
-index 85376281da076cb2..ca102eb194b80f8d 100644
---- a/btf_encoder.c
-+++ b/btf_encoder.c
-@@ -2890,7 +2890,7 @@ static int btf_encoder__encode_cu_variables(struct btf_encoder *encoder)
- 		}
- 		if (addr > UINT32_MAX) {
- 			if (encoder->verbose)
--				fprintf(stderr, "Ignoring variable '%s' - its offset %zu doesn't fit in a u32\n",
-+				fprintf(stderr, "Ignoring variable '%s' - its offset %" PRIu64 " doesn't fit in a u32\n",
- 					name, addr);
- 			continue;
- 		}
+diff --git a/tests/test_lib.sh b/tests/test_lib.sh
+index bd3784ebaa0f0fb0..69ef1591a81f1122 100755
+--- a/tests/test_lib.sh
++++ b/tests/test_lib.sh
+@@ -94,6 +94,28 @@ color_print()
+ 	fi
+ }
+ 
++# Does this vmlinux carry the DWARF the tests encode from?  A kernel image
++# installed without its debuginfo package has .BTF and .BTF_ids but no
++# .debug_* sections: pahole then writes an empty BTF and every check on the
++# encoded output fails, which is an environment gap, not a pahole bug.
++vmlinux_has_dwarf()
++{
++	local vmlinux=$1
++
++	[ -f "$vmlinux" ] || return 1
++
++	if command -v readelf > /dev/null 2>&1; then
++		readelf -SW "$vmlinux" 2>/dev/null | grep -q '^\s*\[ *[0-9]*\] \.debug_info'
++		return $?
++	fi
++	if command -v objdump > /dev/null 2>&1; then
++		objdump -h "$vmlinux" 2>/dev/null | grep -q '\.debug_info'
++		return $?
++	fi
++	# Neither tool: cannot tell, keep the previous behaviour.
++	return 0
++}
++
+ # Look for a vmlinux to use in the tests, given that most tests don't
+ # need the vmlinux to match the running kernel, just need a vmlinux
+ # with the kernel data structures, so search the standard places where
+@@ -107,9 +129,15 @@ find_vmlinux()
+ 	# /lib/modules/<version>/build/vmlinux is how the kernel build
+ 	# directory installs it, and /boot/vmlinux-<version> on some other
+ 	# distributions.
+-	ls -1 /usr/lib/debug/lib/modules/*/vmlinux \
++	for vmlinux in $(ls -1 /usr/lib/debug/lib/modules/*/vmlinux \
+ 		/lib/modules/*/build/vmlinux \
+-		/boot/vmlinux-* 2>/dev/null | sort -V | tail -1
++		/boot/vmlinux-* 2>/dev/null | sort -Vr) ; do
++		if vmlinux_has_dwarf "$vmlinux" ; then
++			printf '%s\n' "$vmlinux"
++			return 0
++		fi
++	done
++	return 1
+ }
+ 
+ get_vmlinux()
+@@ -125,8 +153,21 @@ get_vmlinux()
+ 		vmlinux=""
+ 	fi
+ 
++	# A vmlinux without DWARF cannot be encoded from, so treat it as not
++	# specified and look for one that can be, instead of letting every
++	# check on the encoded output fail.
++	local vmlinux_nodwarf=""
++	if [ -n "$vmlinux" ] && ! vmlinux_has_dwarf "$vmlinux" ; then
++		vmlinux_nodwarf=$vmlinux
++		vmlinux=""
++	fi
++
+ 	if [ -z "$vmlinux" ] ; then
+ 		vmlinux=$(pahole --running_kernel_vmlinux 2>/dev/null)
++		if [ -n "$vmlinux" ] && ! vmlinux_has_dwarf "$vmlinux" ; then
++			[ -n "$vmlinux_nodwarf" ] || vmlinux_nodwarf=$vmlinux
++			vmlinux=""
++		fi
+ 		if [ -z "$vmlinux" ] ; then
+ 			# No vmlinux matching the running kernel, so try to find
+ 			# any vmlinux to run the tests, most tests don't need it
+@@ -142,7 +183,10 @@ get_vmlinux()
+ 
+ 	if [ ! -f "$vmlinux" ] ; then
+ 		check_color_support
+-		if [ -n "$VMLINUX" ] ; then
++		if [ -n "$vmlinux_nodwarf" ] ; then
++			color_print ${RED} "No vmlinux with DWARF available: $vmlinux_nodwarf has none" >&2
++			echo "   skip: no vmlinux with DWARF available" >&2
++		elif [ -n "$VMLINUX" ] ; then
+ 			color_print ${RED} "VMLINUX env var points to non-existent file: $vmlinux" >&2
+ 			color_print ${RED} "Either unset VMLINUX or set it to a valid path" >&2
+ 			echo "   skip: no vmlinux available (VMLINUX points to non-existent file)" >&2
 -- 
 2.56.0
 
