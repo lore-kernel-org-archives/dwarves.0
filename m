@@ -1,61 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796464447;
-	b=mv3Xh0MDzWyQ6NNcOh/MIdSjWRweg0vL+DYmTiKe06H14548tKXsVk/RhFJFC+hVgIC+
-	 u6Mb50oVc/uZhbI5LfZ/kWXaOk0Tu0PR/OF48IKu83KCMPrnK1DfdPCBk75cotGYa6Jjg
-	 3bODeif9IFv4XnL/dXvaulfp5Q5MKlyMUJAVX5h0Sqa5z1PsvtfIULSyvidOeX5FziVn1
-	 3cyl1TwqSQ5YdBaTndqhxtsfdd30JoBMgeaEcMooJPJe3xYlnl0aoKw85BgAje3o6EFcX
-	 wVLndxA5mgHJM5rFa2bvqVBEYBxwdBos/9d7Ktt0BQSHqtT1cryoKD24byOxEREWIUg==
+	t=1796485860;
+	b=YDuxNlaWqVZx95Jj0mbbtzRS9TUPD7QVgbXhJMQULFbid9meNdWWR4NUPlXsUp/I3Ybr
+	 69HZh8TDdOgjF0REuwR+TbJpGAXrMFx438yuFN6JTGc06zRkStZB2jSetJOMl1hrRMunE
+	 AHUBB8TTIHiHwViUEegf3N+rhNIoSD75W5g4pfveO0jUrUUs2SS/Pnuy7MvXG5WLyBnbc
+	 ZfV7HxoeHCBDSLLyhgT61LclmvkIlSKGfZZnIlR0b5Ptk5zwe/UltaYLYv8Xtl28X9XFM
+	 OEc9wGV9Lep8Y66J47vBxiHlzFyHnKQjOi4fTfW01eLRkw8U1nv68TF4g4O0O+Vkduw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796464447;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Sqg3PDLenIbvpZ1ch6Mjh6PH2WSc5mpyZ3QBBRVx3UY=;
-	b=KG5W+RTBmtVjrXMCCsdmoQB27PLPzMDcfqLvtpUKx7b76bSSLjrSdF1IF129q1+SE6Dq
-	 POremkxo9oPm4JyhoGIVZy9DtetsFV9OQlHec4XRZht5+WqkjN9ZM5oYxEqgwPsNaGYKt
-	 wVElB/flsNbq6nYL4S77eX1oRtnVoQrhmk5RGr5A0MN9jVJcmBl/s/keDFsYuNIdIIye8
-	 ykx913AKaOV5vg89e9L3KlUw4M1aMIj8PfIrW50heGyXUz7mnDFtNhXfKSiQwpdmp54HC
-	 6VpoWd1Fdwm2w9EXMDmsHDGmnLd0uVmiW8VDERgW3iUY8l8vC6G5qxCYrI3qUWQ56Hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796485860;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=7f1RMgHD+CuoUqpjg3Ef5Cng19pNd1JGogv4gaiM/PU=;
+	b=ZeKsvzVQsM9FQ6gk8Z2JXwP8OtuTIpI7274kxdbMh8iYLdQVHoBcxBgvG77lYEy89Ekr
+	 ku3G03sr8BtS1Z72CneZrqIYisp8Oc37a/8eVTw2B5qXaKMbGkWMLuOvrOsdhMNAYmdRp
+	 KJvxehNLv+8AlmQidglzr4YAoZGtU8N2Xju3WMfa2AMM1SbAjkbpuheicpkCySZWK+9sw
+	 9uWo6ptd0nFDUf6gtqvFQSiXhOamHKYNXNTJ1uIPsMpJiYcqWWHON84wxtr6/7chv3diB
+	 SpGAjUGdOAZbCOudI7iGSi12qLLoWik24oY4CnpP424UgQeybpGcHpb0DN3WPr2wdLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=V9J9ggLB;
-	arc=none smtp.remote-ip=185.70.43.19
-Received: from mail-4319.protonmail.ch (mail-4319.protonmail.ch [185.70.43.19])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="TC04nrQ/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51704606A330
-	for <dwarves@vger.kernel.org>; Sat,  5 Dec 2026 09:54:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51704606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D23B606A322;
+	Sat,  5 Dec 2026 15:51:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=V9J9ggLB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796464442; x=1796723642;
-	bh=Sqg3PDLenIbvpZ1ch6Mjh6PH2WSc5mpyZ3QBBRVx3UY=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=V9J9ggLBOPUCFUIAa1BsfKEhaRN3TYhwJ1DnI4IbWS5zDeSRFxn/nPCgEwKlZc8qK
-	 W+6VPYYlOpBkno5E4mgqFCBGRYsz48Zd6dAyNupOS66/FtfjGHK14kWzMUHWRPHTrA
-	 BO93drGrsr9geQ4WSehLg+RTHSwZAhi8cuzv4iSTi51PSqfRI74w+ZbiVy8tqyuSh7
-	 e8Ekx3NN5sZsn93Ay8Km/HFP4t4DzwKSNpI/MFtHHUZg7sfOpVoDURRd8lavJ52qJS
-	 gDulm3uho8OKfo/iFBmZWMVusSs4y/4QkYx5f4kPv+CABz64+7UxZns4bFTVY2QLQy
-	 2N3nf7XEIyY/g==
-Date: Sat, 05 Dec 2026 09:53:56 +0000
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-From: "Can H. Tartanoglu" <canhtart@protonmail.com>
-Cc: "bpf@vger.kernel.org" <bpf@vger.kernel.org>, "ast@kernel.org" <ast@kernel.org>, "daniel@iogearbox.net" <daniel@iogearbox.net>, "andrii@kernel.org" <andrii@kernel.org>, "eddyz87@gmail.com" <eddyz87@gmail.com>, "memxor@gmail.com" <memxor@gmail.com>, "martin.lau@linux.dev" <martin.lau@linux.dev>, "song@kernel.org" <song@kernel.org>, "yonghong.song@linux.dev" <yonghong.song@linux.dev>, "jolsa@kernel.org" <jolsa@kernel.org>, "emil@etsalapatis.com" <emil@etsalapatis.com>, "ihor.solodrai@linux.dev" <ihor.solodrai@linux.dev>, "alan.maguire@oracle.com" <alan.maguire@oracle.com>, "acme@kernel.org" <acme@kernel.org>, "jose.marchesi@oracle.com" <jose.marchesi@oracle.com>, "david.faust@oracle.com" <david.faust@oracle.com>, "nick.alcock@oracle.com" <nick.alcock@oracle.com>, "bruce.mcculloch@oracle.com" <bruce.mcculloch@oracle.com>, "nathan@kernel.org" <nathan@kernel.org>, "nsc@kernel.org" <nsc@kernel.org>, "linux-kbuild@vger.kernel.org" <linux-kbuild@vger.kernel.org>,
-	"dwarves@vger.kernel.org" <dwarves@vger.kernel.org>, "llvm@lists.linux.dev" <llvm@lists.linux.dev>
-Subject: Re: RFC: vmlinux BTF from clang -gbtf, stock lld and a libbpf tool
-Message-ID: <nhYdnyA2nZY_CJx5Ppa9t4dM765KHFQGsdWU9B-MOcU_dzpbOHpBLnQ2Tj8wbQA5mGXTkG73a-E9P9NzWNGbKggwa8y6aoXdpe_MLaVVVgY=@protonmail.com>
-In-Reply-To: <DNCM4BUCOCJH.31LQ4X8EYDTH9@gmail.com>
-References: <5_2j2Qu0yqAfDduigqWyA3PiXe1QR1QYpa84SI9cQ8KqCRbVCTtNHJT6FodDVEvSDlwDhZM8Uy0FqqYwI6TXV4ZQ9-L54QgJD0sRG3KaZWY=@protonmail.com> <DNCM4BUCOCJH.31LQ4X8EYDTH9@gmail.com>
-Feedback-ID: 31132479:user:proton
-X-Pm-Message-ID: dfd2b9d93d20808e3e76950139a845c76c9af0d3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TC04nrQ/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D3D51F0092B;
+	Sat,  5 Dec 2026 15:50:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796485859;
+	bh=7f1RMgHD+CuoUqpjg3Ef5Cng19pNd1JGogv4gaiM/PU=;
+	h=Date:To:Cc:References:Subject:From:In-Reply-To;
+	b=TC04nrQ/w1Jq58oLH2xRgcUPrItEGFIZnmdQj8HpoeJChqvx/Fi+1IPOz80Tvxe5P
+	 VqyLETGM9yPjOXyLYxCAGtZAzgqoARVipwd8FLdeJ9sxESBomMnCn/818DenjJdlpU
+	 BqOLfg78Y+ghkpuzM/LkzmTGHxJhx7pzReWD5RCNTRA91YbGsYN+9pzkFeq35s+6yD
+	 IqvZMjDQBwfEee+6i5v9RVAQuqFR5Xle+kVH6+eesQH6Amua+WpndB39mH+p0HK3PL
+	 B+TEPfg2WvJiCHUahhfdUAgXjebSkRGcRByd8eiS9b4xxvjbGgILEpvK0tGB1IYBv8
+	 dLJe8Pv7a4G6Q==
+Message-ID: <82856b19-e0b4-4f96-aea1-118172d36528@kernel.org>
+Date: Sat, 5 Dec 2026 15:50:56 +0000
 X-Mailing-List: dwarves@vger.kernel.org
 List-Id: <dwarves.vger.kernel.org>
 List-Post: <mailto:dwarves@vger.kernel.org>
@@ -65,26 +51,69 @@ List-Unsubscribe: <mailto:dwarves+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dwarves+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+To: max@linux.ibm.com
+Cc: acme@kernel.org, alan.maguire@oracle.com, dwarves@vger.kernel.org,
+ iii@linux.ibm.com, linux-debuggers@vger.kernel.org
+References: <20261122210636.2896891-5-max@linux.ibm.com>
+Subject: Re: [PATCH dwarves v1 1/2] dwarf_loader: Support in-memory return
+ values for s390
+Content-Language: en-GB
+From: Alan Maguire <almagui@kernel.org>
+In-Reply-To: <20261122210636.2896891-5-max@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hello, my email server has been acting up, I thought the previous email had=
-n't gone out.
+> The s390 ABI returns any aggregate and scalars larger than 8 bytes, such
+> as __int128, in a return value buffer allocated by the caller.
+> This buffer's address is treated like a "hidden argument" and passed
+> by the caller in %r2. The function's first parameter is passed in %r3.
+> 
+> Without this change pahole skips such functions and with "--verbose"
+> prints a message like this:
+> 
+> <function> : skipping BTF encoding of function due to unexpected register usage for parameter
+> 
+> Set the first parameter register index (reg_idx) to the proper value.
+> Move function's return type resolution before parameters
+> are analyzed, because the analysis depends on the return type.
+> 
+> Although param_loc_supported is not set for s390, calculate
+> the reg_idx in function__match_clang_parameter_locations in case
+> the flag is enabled in the future.
+> 
+> The change affects only s390.
+> 
+> Signed-off-by: Maxim Khmelevskii <max@linux.ibm.com>
+> Reviewed-by: Ilya Leoshkevich <iii@linux.ibm.com> 
 
-Will get back to you on the feedback
+Thanks for these changes! AI review flagged an issue that
+vector and complex types weren't handled and suggested this
+as a fix:
 
 
-Sent from Proton Mail for Android.
+--- a/dwarf_loader.c
++++ b/dwarf_loader.c
+@@ -4131,9 +4131,18 @@ static bool tag__is_aggregate(const struct tag *type)
 
--------- Original Message --------
-On Saturday, 12/05/26 at 08:15 Alexei Starovoitov <alexei.starovoitov@gmail=
-.com> wrote:
-On Thu Dec 3, 2026 at 6:16 PM UTC, Can H. Tartanoglu wrote:
-> Hi,
->
-> Alexei asked in llvm/llvm-project#183915 [1][2] for native-vs-pahole
+ static bool s390x__ret_in_memory(const struct tag *type, const struct cu *cu)
+ {
++       /* Vector ABI: vectors of up to 16 bytes are returned in %v24. */
++       if (tag__is_vector(type))
++               return tag__size(type, cu) > 16;
++
+        if (tag__is_aggregate(type))
+                return true;
 
-you got feedback before. ignored it and just resent the same wall of text..=
-.
-what do you expect?
++       /* Complex types are always returned in memory. */
++       if (tag__is_base_type(type, cu) &&
++           tag__base_type(type)->float_type == BT_FP_CMPLX)
++               return true;
++
+        return tag__size(type, cu) > 8;
+ }
 
+Given that the changes you have fix all other cases, I'd be happy
+to deal with that as a followup (if it's even needed, these aren't
+types we're going to run into in the kernel much), but just wanted to 
+check in case you did want to roll it in for completeness.
