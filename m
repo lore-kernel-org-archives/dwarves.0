@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796905170;
-	b=eoyp5F7qSTks8GE5dAF1GmcUqGHUY1kSewVSWS6tISbVE33Lx/Ioa5ZXhswIr/VBko19
-	 WHU2csNTg0gE8pUNsTxe2TUNOHx2sCwd8ibloa3N2Cni+Fvl4+i3PGXq8i8B2vBd2frot
-	 MwkcHRIV8mGvxiE2mFbR129wzLdqcYFXmD0ZK4E8Whf4gzXFkce4XxfGZ0ki6fHcFEque
-	 jb+mBFjwfU9SM1yPzCtrV+gQZr5+DwNNAYkPctppzWlRhipEjuBUMuu4ZQ8iGsR4yxHKN
-	 ZOXSnFD1Trjvaovfcpb3Fu8+FpNUaR2ZwG+QSS+gKQPELLKec1DVZU9Xq9YHcQYLieQ==
+	t=1796905173;
+	b=ceZGO6xeD2MU/9u5gvjrP5dc+dJgt8RSYsSUKOpgBscAGgAGqWZLYu8kMQNYD1EKgA8q
+	 qCb+UOWomRITAoOUYPm+otRVHR5EzIkfJCvlxEbD7IrXZ4PleLulAuFug5dh8em4yCe85
+	 ZulAcgHYDWUTZYfHptFB3rN+PC1mTEIr7WS9zyf7Gr8FQ0fUAIrSe7cANRcuoAzhGxNg8
+	 HHxATOKcYCupMjkDlA1cJjAu5AM3A9Ydo3gQQ5Rl4S01osZbKrFqcKzthO2o+ty8Sl3BU
+	 zTdaugKQq3+ZTgFgG0fzmiNLryJb9hJnoc3PoYYNwDcbXFHOf+h2VXLeppIXH1YN2qQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905170;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905173;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=lGdn9WqNGdXsosLchV/dQx+GiqsLzp8NdwzWGcBjxXY=;
-	b=tg5wOVKXmWVW49/RtQutYgkIm2YkAhO+Zkoqe0mLGiJcyk+1WWFAbiReu4S8KO1UnCyu
-	 eTYbRRU9BdnMJdZq5g33RuR1C3lImx/ZML/Ft+eIYzSPcw4Ge1OklDlml1v7XN5x3UfsI
-	 Ka3sE8KBCK4KxB5adTapdVdXWYgZfLKgJOSRFQnUasV6+YV+5jF5QdpwpMcZYJnnHEPA7
-	 nXKRaEUaxtPFdiiw5hlI1wXW5FBZTk4SMnIFAqIWkvyhyf+kmN3zdrZ9RunHiC2Zmrf/n
-	 B5vod7fd/+2HdhTbv4rF1Dbf04LAtdgRcUfZObaVUs4/VUgIo/f+WxExowDpauqbTcQ==
+	bh=MzLzxrNXkv99yNZH5fKwYboUq1ipx+RdLXpDBP2Si70=;
+	b=slzPL/KKvav2w4P7uf+gMEqCeuPUH28ldOZhLPYnLuCNYl5qVad+FNLqwAcDsMkKfgQq
+	 OIQMRfNbKwYiZzZKxvMlekTIbF8riSvNNL0jAM61SuqpmjIQaiwvys4V/ynlnEyeoZHKb
+	 Dgbd/pTzkWITqTXWO0VXULTtnjc03n8gIX6XsxoppBcef00qrHf/6KYejpKglEYt2uzlo
+	 mIaa2vWXh2yM7p/uIPuowrzGrg+ALWlKEC0MesKSA4RfMXyj2gKOYElCVA392KwpDw9b1
+	 IpPl2bvmwduHgz1mMWFwEfYctIl4DWE0OU3DJn3AOdDxW3ZuQq8m3jCOivd+d/YFAcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEnPBajY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTkCeWe8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08AA7606A329;
-	Thu, 10 Dec 2026 12:19:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DDA7606A31D;
+	Thu, 10 Dec 2026 12:19:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEnPBajY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0DD91F0092B;
-	Thu, 10 Dec 2026 12:19:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTkCeWe8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A5831F00A10;
+	Thu, 10 Dec 2026 12:19:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796905169;
-	bh=lGdn9WqNGdXsosLchV/dQx+GiqsLzp8NdwzWGcBjxXY=;
+	s=k20260515; t=1796905173;
+	bh=MzLzxrNXkv99yNZH5fKwYboUq1ipx+RdLXpDBP2Si70=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aEnPBajYtIkVZsKX1EtfC1D76MhhTRh4AUmUYzwzOaqZZk8g65Pk6R8+qw/Q46DOG
-	 C0MkxhTTRYTNet9JK3FgE/xL+5G2YqepE09OdTue+MVXeg0eNK9s0kTauhY6iHnUoV
-	 v2PJOpIUmZfq+qBWkCgDXn6vfL3FDM7si9ognciC9aZ7CSG91YphJK9q0v7499YoIp
-	 NVxdMx5vw4tqcWfVphguGCC81MJ0J6ZPVQ00XY+TbFySAzB8peaUz18q+X3/mjjx99
-	 kAOV96JhLcgt1iitffE975LGe29lS1I42Uzd7WpY18XLA4aQyaN5BaguZfgY4/rZG6
-	 suMGdYY/zZ+Bw==
+	b=ZTkCeWe8TQQerqvbL194PgDfRkpLmdPl58za35/b2X+38Pk0vUO/wegAf4MLjzr+1
+	 3va7gJ/kjxXa3HnYGCClVXYNT07Of3tM3rId3O8I13K+C4fsEWqwJxi4r5X7olFjSX
+	 aHGX0YJ5awE9WAiuMJBJu8ha4EaWrhPbuSyLitgsJHn79QyIbPPepGqHegtKdOhvwP
+	 e7GtXkqsN/OF1GwqnWTbBNWjS17qQd71sWgdQLxS4odqg37/aqdZXIajLZtJm0ppTi
+	 CP/Bt4ibP+VteSH0enmaYu+EXKDRbhlsXPNtVPgh5j7W7dF33fNLl1VgxkffLdTR3y
+	 XNPs6ECCd3X+w==
 From: Alan Maguire <almagui@kernel.org>
 To: acme@kernel.org,
 	ast@kernel.org,
@@ -53,9 +53,9 @@ Cc: qmo@kernel.org,
 	song@kernel.org,
 	bpf@vger.kernel.org,
 	Alan Maguire <almagui@kernel.org>
-Subject: [PATCH dwarves 5/9] dwarf_loader: Resolve DW_OP_fbreg locations at inline sites
-Date: Thu, 10 Dec 2026 12:19:03 +0000
-Message-ID: <20261210121908.2046792-6-almagui@kernel.org>
+Subject: [PATCH dwarves 6/9] tests: Validate resolution of frame base inline locations
+Date: Thu, 10 Dec 2026 12:19:04 +0000
+Message-ID: <20261210121908.2046792-7-almagui@kernel.org>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261210121908.2046792-1-almagui@kernel.org>
 References: <20261210121908.2046792-1-almagui@kernel.org>
@@ -70,230 +70,237 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-DW_OP_fbreg is relative to the frame base of the enclosing concrete
-subprogram.  GCC describes that frame base as DW_OP_call_frame_cfa,
-which no register holds across the whole function, so BTF location
-consumers that only have pt_regs at an inline site cannot evaluate
-BTF_LOC_PARAM_FBREG.
+Add a test where an inline function takes the address of a local of its
+caller, which is described at the inline site with DW_OP_fbreg.  Build
+it with and without frame pointers and check that pfunct reports the
+parameter as register + offset rather than relative to the frame base.
 
-An inline site has a fixed address, so resolve the frame base there at
-encode time.  When decoding a DW_OP_fbreg location of an inline site
-parameter, evaluate the DW_AT_frame_base of the enclosing concrete
-subprogram, which is now tracked while it is loaded, at the site
-address: register frame bases (as clang uses) are used directly, and
-DW_OP_call_frame_cfa is looked up in the CFI (.debug_frame, which dwfl
-relocates for ET_REL, falling back to .eh_frame for other inputs).  The
-register + offset is folded into the parameter offset, giving a plain
-REG[|DEREF]|OFFSET location such as *(%rbp-64).  The CFI matters:
-without frame pointers the CFA is rsp-based, with an offset that
-depends on the address.
+On x86_64 also check the offset itself: work out the frame base from
+the caller's DW_AT_frame_base, i.e. from the CFA rule in the CFI at the
+inline site address for gcc's DW_OP_call_frame_cfa, or the register
+clang uses directly, and add the DW_OP_fbreg offset.  With gcc this
+yields %rbp-64 with frame pointers and %rsp without.
 
-Locations whose frame base cannot be resolved, e.g. a CFA defined by a
-DWARF expression in functions that realign the stack, are reported as
-unavailable, and the encoder no longer emits BTF_LOC_PARAM_FBREG.
-
-For an x86_64 GCC vmlinux with frame pointers, 37377 of 37379 fbreg
-locations are resolved, all rbp-based; the 2 in xfrm_send_migrate(),
-which realigns its stack, become unavailable.  BTF size is slightly
-reduced.
+Modes where the compiler does not use DW_OP_fbreg for the parameter are
+not checked, and the test is skipped if no mode could be.
 
 Assisted-by: LLM
 Signed-off-by: Alan Maguire <almagui@kernel.org>
 ---
- btf_encoder.c  |  19 +++-----
- dwarf_loader.c | 118 ++++++++++++++++++++++++++++++++++++++++++++++++-
- 2 files changed, 122 insertions(+), 15 deletions(-)
+ tests/btf_inline_fbreg.sh | 204 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 204 insertions(+)
+ create mode 100755 tests/btf_inline_fbreg.sh
 
-diff --git a/btf_encoder.c b/btf_encoder.c
-index d4f776f..2023bf5 100644
---- a/btf_encoder.c
-+++ b/btf_encoder.c
-@@ -3166,8 +3166,6 @@ static bool ftype__has_uncertain_arg_loc(struct cu *cu, struct ftype *ftype)
- 	return false;
- }
- 
--#define BTF_LOC_PARAM_FBREG	0xffffffff
--
- static int btf_encoder__add_loc_param(struct parameter *param, uint64_t base,
- 				      struct loc_param *lp)
- {
-@@ -3213,18 +3211,11 @@ static int btf_encoder__add_loc_param(struct parameter *param, uint64_t base,
- 		}
- 		return 1;
- 	}
--	if (param->loc_stack) {
--		lp->size = size;
--		lp->flags = BTF_LOC_PARAM_REG;
--		if (param->loc_deref)
--			lp->flags |= BTF_LOC_PARAM_DEREF;
--		lp->values[lp->nvalues++] = BTF_LOC_PARAM_FBREG;
--		if (param->loc_offset) {
--			lp->flags |= BTF_LOC_PARAM_OFFSET | BTF_LOC_PARAM_SIGNED;
--			lp->values[lp->nvalues++] = param->loc_offset;
--		}
--		return 1;
--	}
-+	/*
-+	 * DW_OP_fbreg locations were resolved to register + offset at the
-+	 * inline site by the DWARF loader, or dropped; never emit
-+	 * BTF_LOC_PARAM_FBREG, which consumers cannot evaluate from pt_regs.
-+	 */
- 	return 0;
- }
- 
-diff --git a/dwarf_loader.c b/dwarf_loader.c
-index d8cabd3..cac48f3 100644
---- a/dwarf_loader.c
-+++ b/dwarf_loader.c
-@@ -192,6 +192,12 @@ struct dwarf_cu {
- 	uint32_t  nr_excluded_cus;
- 	Dwarf	  *dw;
- 	struct conf_load *conf;
-+	/*
-+	 * Innermost concrete DW_TAG_subprogram being loaded: the function
-+	 * that inline expansions nested in it have been inlined into.
-+	 */
-+	Dwarf_Die subprog;
-+	bool	  in_subprog;
- };
- 
- static int dwarf_cu__init(struct dwarf_cu *dcu, struct cu *cu)
-@@ -2033,6 +2039,85 @@ static bool dwarf_loc__covers(Dwarf_Addr start, Dwarf_Addr end, Dwarf_Addr addr)
- 	return (start <= addr && addr < end) || (start == addr && end == addr);
- }
- 
-+/*
-+ * Decode a single-op "register + offset" DWARF expression, as used for both
-+ * DW_AT_frame_base and CFA rules.  @reg is a DWARF register number.
-+ */
-+static bool dwarf_op__reg_offset(const Dwarf_Op *op, unsigned int *reg, int64_t *offset)
+diff --git a/tests/btf_inline_fbreg.sh b/tests/btf_inline_fbreg.sh
+new file mode 100755
+index 0000000..a447f84
+--- /dev/null
++++ b/tests/btf_inline_fbreg.sh
+@@ -0,0 +1,204 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0-only
++#
++# Inline site parameters that GCC describes with DW_OP_fbreg are relative to
++# the frame base of the enclosing function, which GCC defines as the CFA.
++# No register holds the CFA throughout a function, so check that the encoder
++# resolves it at the inline site into register + offset via the CFI, with and
++# without a frame pointer, rather than emitting a frame base location.
++
++script_dir=$(dirname "$0")
++source "$script_dir/test_lib.sh"
++
++outdir=$(make_tmpdir)
++trap cleanup EXIT
++
++title_log "Resolution of frame base inline BTF locations."
++
++CC=${CC:-gcc}
++if ! command -v "$CC" >/dev/null 2>&1; then
++	info_log "skip: gcc not available"
++	test_skip
++fi
++
++if ! command -v gawk >/dev/null 2>&1; then
++	info_log "skip: gawk not available (test uses strtonum() and match() captures)"
++	test_skip
++fi
++
++if ! pahole --supported_btf_features | tr ',' '\n' | grep -Fxq inline; then
++	info_log "skip: pahole was built without BTF location support"
++	test_skip
++fi
++
++src=${outdir}/btf_inline_fbreg.c
++
++cat > "$src" <<'EOF'
++struct buf {
++	long v[8];
++};
++
++__attribute__((noinline)) long step(long n)
 +{
-+	switch (op->atom) {
-+	case DW_OP_reg0 ... DW_OP_reg31:
-+		*reg = op->atom - DW_OP_reg0;
-+		*offset = 0;
-+		return true;
-+	case DW_OP_regx:
-+		*reg = op->number;
-+		*offset = 0;
-+		return true;
-+	case DW_OP_breg0 ... DW_OP_breg31:
-+		*reg = op->atom - DW_OP_breg0;
-+		*offset = dwarf_op__snumber(op);
-+		return true;
-+	case DW_OP_bregx:
-+		*reg = op->number;
-+		*offset = (int64_t)(Dwarf_Sword)op->number2;
-+		return true;
-+	}
-+	return false;
++	__asm__ volatile("" : "+r"(n));
++	return n + 1;
++}
++
++__attribute__((noinline)) void fill(struct buf *b)
++{
++	for (int i = 0; i < 8; i++)
++		b->v[i] = i;
++	__asm__ volatile("" : : "r"(b) : "memory");
 +}
 +
 +/*
-+ * Return the CFA at DWARF address @pc as register + offset, from the CFI
-+ * of the module the CU belongs to.  Called with libdw__lock held.
++ * @b is the address of a local of the caller; at the inline site it is not
++ * in any register yet, so GCC describes it relative to the frame base.
 + */
-+static bool cu__cfa_at(struct cu *cu, Dwarf_Addr pc, unsigned int *reg, int64_t *offset)
++static inline long fill_after(long n, struct buf *b)
 +{
-+	Dwarf_Addr dw_bias, cfi_bias;
-+	Dwarf_Frame *frame;
-+	Dwarf_CFI *cfi;
-+	Dwarf_Op *ops;
-+	GElf_Ehdr ehdr;
-+	size_t nops;
-+	bool ret = false;
++	long r = step(n);
 +
-+	if (cu->dwfl == NULL || dwfl_module_getdwarf(cu->dwfl, &dw_bias) == NULL)
-+		return false;
-+	/* dwfl applies ET_REL relocations to .debug_frame like other debug sections. */
-+	cfi = dwfl_module_dwarf_cfi(cu->dwfl, &cfi_bias);
-+	/* .eh_frame is SHF_ALLOC, so its ET_REL FDE addresses are not relocated. */
-+	if (cfi == NULL && cu->elf && gelf_getehdr(cu->elf, &ehdr) && ehdr.e_type != ET_REL)
-+		cfi = dwfl_module_eh_cfi(cu->dwfl, &cfi_bias);
-+	if (cfi == NULL)
-+		return false;
-+
-+	if (dwarf_cfi_addrframe(cfi, pc + dw_bias - cfi_bias, &frame) != 0)
-+		return false;
-+	if (dwarf_frame_cfa(frame, &ops, &nops) == 0 && nops == 1)
-+		ret = dwarf_op__reg_offset(&ops[0], reg, offset);
-+	free(frame);
-+	return ret;
++	fill(b);
++	return r + b->v[7];
 +}
 +
-+/*
-+ * Evaluate the frame base of the subprogram enclosing an inline site at
-+ * DWARF address @pc as register + offset.  Called with libdw__lock held.
-+ */
-+static bool dwarf_cu__frame_base_at(struct dwarf_cu *dcu, Dwarf_Addr pc,
-+				    unsigned int *reg, int64_t *offset)
++__attribute__((noinline)) long caller(long n)
 +{
-+	Dwarf_Attribute attr;
-+	Dwarf_Op *ops;
-+	size_t nops;
++	struct buf b;
 +
-+	if (!dcu->in_subprog ||
-+	    dwarf_attr(&dcu->subprog, DW_AT_frame_base, &attr) == NULL ||
-+	    dwarf_getlocation_addr(&attr, pc, &ops, &nops, 1) != 1 || nops != 1)
-+		return false;
-+	if (ops[0].atom == DW_OP_call_frame_cfa)
-+		return cu__cfa_at(dcu->cu, pc, reg, offset);
-+	return dwarf_op__reg_offset(&ops[0], reg, offset);
++	return fill_after(n, &b);
 +}
 +
- /*
-  * Decode the location of @parm.  For a function parameter (@site_addr 0)
-  * the first location list entry approximates the location at entry, and
-@@ -2115,6 +2200,27 @@ static void parameter__decode_location(Dwarf_Attribute *attr, struct conf_load *
- 							  size);
- 			break;
- 		case DW_OP_fbreg:
-+			/*
-+			 * DW_OP_fbreg is relative to the frame base of the
-+			 * enclosing subprogram.  GCC describes that as
-+			 * DW_OP_call_frame_cfa, which no register holds across
-+			 * the whole function, so a consumer that only has
-+			 * pt_regs at the inline site cannot use it.  Resolve it
-+			 * there into register + offset, e.g. rbp+16 once the
-+			 * frame is set up, rsp+N before; if it cannot be, the
-+			 * parameter is unavailable.
-+			 */
-+			if (site_addr) {
-+				unsigned int reg;
-+				int64_t fb_offset;
++int main(void)
++{
++	return caller(1) != 9;
++}
++EOF
 +
-+				if (dwarf_cu__frame_base_at(cu->priv, site_addr, &reg, &fb_offset))
-+					parameter__record_loc_reg(parm, DW_OP_reg0 + reg,
-+								  fb_offset + dwarf_op__snumber(expr),
-+								  had_deref || !had_stack_value,
-+								  size);
-+				break;
-+			}
- 			if (selected && size) {
- 				int64_t loc_offset = dwarf_op__snumber(expr);
- 
-@@ -3502,10 +3608,20 @@ static struct tag *die__create_new_function(Dwarf_Die *die, struct cu *cu, struc
- 		/* For clang, we determine if function signature changes via DW_AT_calling_convention
- 		 * set to DW_CC_nocall.
- 		 */
-+		struct dwarf_cu *dcu = cu->priv;
-+		Dwarf_Die saved_subprog = dcu->subprog;
-+		bool saved_in_subprog = dcu->in_subprog;
-+		int err;
++# Print the DW_AT_frame_base operation of function $2 in ELF file $1, e.g.
++# "DW_OP_call_frame_cfa" (gcc) or "DW_OP_reg6 (rbp)" (clang).
++frame_base_of()
++{
++	readelf --debug-dump=info "$1" 2>/dev/null |
++	gawk -v fn="$2" '
++		# Attribute order differs between compilers, so check per DIE.
++		function flush() { if (!done && subprog && named && fb != "") { print fb; done = 1; exit } }
++		/DW_TAG_/ { flush(); subprog = /DW_TAG_subprogram/; named = 0; fb = ""; next }
++		/DW_AT_name/ && $NF == fn { named = 1 }
++		/DW_AT_frame_base/ { sub(/.*\t\(/, ""); sub(/\)$/, ""); fb = $0 }
++		END { flush() }'
++}
 +
- 		if (cu->producer_clang)
- 			function->proto.signature_changed = function__signature_changed(function, die);
- 
--		if (die__process_function(die, &function->proto, &function->lexblock, cu, conf) != 0) {
-+		dcu->subprog = *die;
-+		dcu->in_subprog = true;
-+		err = die__process_function(die, &function->proto, &function->lexblock, cu, conf);
-+		dcu->subprog = saved_subprog;
-+		dcu->in_subprog = saved_in_subprog;
-+		if (err != 0) {
- 			function__delete(function, cu);
- 			function = NULL;
- 		}
++# Print "reg offset" for the CFA rule in effect at address $2 of ELF file $1.
++cfa_rule_at()
++{
++	readelf --debug-dump=frames-interp "$1" 2>/dev/null |
++	gawk -v pc="$2" '
++		function hex(s) { return strtonum("0x" s) }
++		/ FDE / {
++			split($0, r, "pc=")
++			split(r[2], b, "\\.\\.")
++			in_fde = hex(b[1]) <= pc && pc < hex(b[2])
++			next
++		}
++		in_fde && $1 ~ /^[0-9a-f]+$/ && hex($1) <= pc { rule = $2 }
++		END {
++			if (match(rule, /^([a-z0-9]+)([+-][0-9]+)$/, m))
++				print m[1], m[2] + 0
++		}'
++}
++
++run_fbreg_test()
++{
++	local mode=$1
++
++	shift
++	obj=${outdir}/btf_inline_fbreg-${mode}
++	btf=${obj}.btf
++
++	if ! "$CC" -g -O2 -fno-PIE -no-pie "$@" -o "$obj" "$src"; then
++		error_log "FAIL: Could not compile $src"
++		test_fail
++	fi
++
++	# The test depends on the compiler choosing a frame base location.
++	fbreg=$(readelf --debug-dump=loc,info "$obj" 2>/dev/null |
++		sed -n 's/.*DW_OP_fbreg: \(-\{0,1\}[0-9][0-9]*\); DW_OP_stack_value.*/\1/p' |
++		head -1)
++	if [[ -z "$fbreg" ]]; then
++		info_log "$mode: $CC did not describe the inline parameter via DW_OP_fbreg"
++		return 0
++	fi
++	nr_checked=$((nr_checked + 1))
++
++	if ! pahole --btf_features=default,inline --btf_encode_detached="$btf" "$obj"; then
++		error_log "FAIL: Could not encode inline BTF for $obj"
++		test_fail
++	fi
++
++	site=$(pfunct --inline_sites --elf "$obj" "$btf" 2>/dev/null | grep -F 'fill_after(')
++	if [[ -z "$site" ]]; then
++		error_log "FAIL: fill_after() inline site is missing from BTF ($mode)"
++		test_fail
++	fi
++	if grep -q fbreg <<<"$site"; then
++		error_log "FAIL: frame base location was not resolved ($mode): $site"
++		test_fail
++	fi
++
++	loc=$(sed -n 's/.*struct buf \* b \[\([^]]*\)\].*/\1/p' <<<"$site")
++	if [[ -z "$loc" || "$loc" == unavailable ]]; then
++		error_log "FAIL: fill_after() parameter b has no location ($mode): $site"
++		test_fail
++	fi
++	verbose_log "$mode: fill_after() parameter b at [$loc]"
++
++	# The register names printed by pfunct match readelf's on x86_64.
++	[[ $(uname -m) == x86_64 ]] || return 0
++
++	# Work out where the frame base is at the inline site: gcc uses the
++	# CFA, which comes from the CFI row for the site address; clang uses
++	# a register directly.
++	fb=$(frame_base_of "$obj" caller)
++	case "$fb" in
++	DW_OP_call_frame_cfa)
++		addr=$(gawk '{ print strtonum($1) }' <<<"$site")
++		read -r fb_reg fb_off < <(cfa_rule_at "$obj" "$addr")
++		if [[ -z "$fb_reg" ]]; then
++			error_log "FAIL: Could not find the CFA rule at $(printf '%#x' "$addr") ($mode)"
++			test_fail
++		fi
++		;;
++	DW_OP_reg*)
++		fb_reg=$(sed -n 's/.*(\([a-z0-9]*\))$/\1/p' <<<"$fb")
++		fb_off=0
++		;;
++	*)
++		error_log "FAIL: Unexpected frame base '$fb' for caller() ($mode)"
++		test_fail
++		;;
++	esac
++
++	off=$((fb_off + fbreg))
++	if ((off > 0)); then
++		expected="%${fb_reg}+${off}"
++	elif ((off < 0)); then
++		expected="%${fb_reg}${off}"
++	else
++		expected="%${fb_reg}"
++	fi
++	if [[ "$loc" != "$expected" ]]; then
++		error_log "FAIL: parameter b is at [$loc], expected [$expected] (frame base $fb = ${fb_reg}$(printf '%+d' "$fb_off"), fbreg $fbreg, $mode)"
++		test_fail
++	fi
++}
++
++nr_checked=0
++run_fbreg_test fp -fno-omit-frame-pointer
++run_fbreg_test nofp -fomit-frame-pointer
++if ((nr_checked == 0)); then
++	info_log "skip: no DW_OP_fbreg inline parameter locations to check"
++	test_skip
++fi
++test_pass
 -- 
 2.56.0
 
