@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796905153;
-	b=Ko8Ac+L+1s+kak9FO4eKrQnLYyy/BWaG+XgL/R5EROvl1Zg8MZ5AeDwwsTWzt9M7mevM
-	 vFTCZSGUP/DIgVQJyr9vWC+6r+FN7JyAeqvqHRy55ahax+Kn14zKUef6Ei2qmIpyIHhFQ
-	 H4fNOfMKJq5X4AkVEWmvqqdLHsF6oZPDlI9SgHPaXkEZGPZY6eIfQZADKt07+wrfho8HW
-	 KZlreZ13j8V49/CmGisN5qxcstr18wy7S0SnTZkHlkTfDPxjjQW4HXqu7BNrw9FMG+Vs7
-	 ZDf0KeCAe8eTg1p6jOUDlstiBnM2Skl9l/LzjmbCdb2w6QKjUnWGkjIEH1w2tneOFIQ==
+	t=1796905156;
+	b=W/MGMakJKnKFAL99PccbhGyQAjijKu6lkgp9Ws5sjcl7a+C4GnnpQfpGKnXncUbe3ir0
+	 OV81GyfnGiz8tC8AmRMC4LP+0bLrWl1Zq/z5DgCGaZ+gkXF6fqXlm35EQjCwa4B0wtv39
+	 IpeePvTLS/3diOQwzJcszAxxaMvPs35Esz9EqQV7+k1tAGYI++ZnCn79M+090KiqwyGop
+	 sSEO4hCia+WGXeqd16mzB9agGpJKP/fj+TPeZPIeFS+NEEdM7l+nFRF7jTuJ8UgmYOo/H
+	 vkjhFJMiA1SAUAsiTAZO6jd9yOnywCQeW13CTFVMd2e7X5pFGnFPlOs3siKIs8mmgZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905153;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905156;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=pzEEyD2jH2nc81rXUElQOfTXfvRGK+FWitqMtnzp6rc=;
-	b=jhf2BqXaBsH+49ZDZiLlq7HJuml6lstcVLM064r278VR6ujMFnolQoF7cGiBgIhLSLcm
-	 o/1ivBfYfpqGvYwntDvUv469lIVlcqCWriWlQ5w7lOlxhwEiHdNg6ib5Huye1DjFU0Wek
-	 ylBITiQaBDLgD0FswXFXN2vZNIRsQljPBXpMkldsaqv7obUDRZfaI03YwJRuepTfJVATm
-	 LKxyRlZiMXcT1dHkMtYThX+LWoMITYRm9IuJevE3+30jV0wF/NtQu5NyN5YSKHKZ/gA3j
-	 zYh5HxzaxdzV52gySNHFdJQ33QQuYSl5Ywb78WAJz1tp2FRZwyWDyv93hKdc70VDkPw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=hQIhagxvxGE9gLkzhdx0iQpWiitxwJuIiW+n61D7sN4=;
+	b=VKzas9x+GOg1G3jYYEQtqMeIqExEyua7F9FPvnaaC7sylern43Sqyi06Lku7lKR2hK/x
+	 u13yr0j68O9Ef/wLfu3eUr3uX/60IoaaYTML8H5tIIkTnzNXoauWo3kBW5gQUoft/aYV5
+	 efhIqXvxc6RepoORhSCprulElsApLEh8CVIjNO3S2gjLuA6+vCcDbYzIQqHqcj5xXbBY3
+	 ZCCd2zIpXWzLczb+klly8xfqOG0GpV6mNS1gyhnz+7qojKrPXPXkqYixHkPc9wB9m4EKG
+	 Dp3KnLHHipobeT774t+C4VfO3UlYWG7ZtHWqPgmu6tH05x1/wtP2tB0dCjMm8kPpSkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I3tkAl0S;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HYzHQ8nw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C603606A31D;
-	Thu, 10 Dec 2026 12:19:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BF47606A31A;
+	Thu, 10 Dec 2026 12:19:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I3tkAl0S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08AFF1F00936;
-	Thu, 10 Dec 2026 12:19:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HYzHQ8nw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 646481F00A04;
+	Thu, 10 Dec 2026 12:19:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796905152;
-	bh=pzEEyD2jH2nc81rXUElQOfTXfvRGK+FWitqMtnzp6rc=;
-	h=From:To:Cc:Subject:Date;
-	b=I3tkAl0SMo5YwKMi5mn6E0tuh/EV4UcAIzr8YsW8B68YP0dJAUXuoScHjbWOSdjQV
-	 TJ9+dCONRaCgy90gQn3TiD7Vl5YqUmAuv298zcfh2TV3Pibfdf6GSnVzbAPgQOvY1L
-	 NrW6/Xtnc+Chcl5AFwRdYEFe5/3NiFWdMp3//MQfKPeHd746a5xR7PG0o2d89Ud+EF
-	 2fjjk7QvsEEcT6pnBAmGiJTnTiynbU2NXBAsqYZ+qOyrNz5cQciUvqP0aX3XR9aRWv
-	 Ra1SF9b4fWhrQ/TqJUcyMT5KD6xvSAe88WIi6P3SIXWQGNeNdBlGkU/+CUSvyWioW7
-	 GyY+HC6LohblA==
+	s=k20260515; t=1796905156;
+	bh=hQIhagxvxGE9gLkzhdx0iQpWiitxwJuIiW+n61D7sN4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=HYzHQ8nw5kKYGJQEK2KJNb1OWKyaGKxi8hEnftUklxRNLL8R/EKMyNERzAkyfsbv9
+	 WlhtkVj4ThRYZHFWwYDgUhszONI9pCXAD64nD6P4dHRhJV3dCcT9KkH8cSU/XmZwWS
+	 KH1OvukjqdPonPia7yTRIcXO7Fzk4P1BV8BgdA3/cJAhGkqTDCSZ0gHhV7Pg/YmhSb
+	 iZhk3ZDSUaw/YcbSeVLpY08K/1IiO7QdnvP6k4GnrUrVmua6E9qyvJzzQn6hD3llK7
+	 gTjFkDfhazB0h1+3/Dr3gltfpClqZEUH8LymChV0djktWujMsi3U6nC2pymbHU0LmN
+	 IgbpAvBegvd7Q==
 From: Alan Maguire <almagui@kernel.org>
 To: acme@kernel.org,
 	ast@kernel.org,
@@ -53,10 +53,12 @@ Cc: qmo@kernel.org,
 	song@kernel.org,
 	bpf@vger.kernel.org,
 	Alan Maguire <almagui@kernel.org>
-Subject: [PATCH dwarves 0/9] pahole: Improve BTF inline encoding accuracy/usability
-Date: Thu, 10 Dec 2026 12:18:58 +0000
-Message-ID: <20261210121908.2046792-1-almagui@kernel.org>
+Subject: [PATCH dwarves 1/9] btf_encoder: Apply the module bias to inline site addresses
+Date: Thu, 10 Dec 2026 12:18:59 +0000
+Message-ID: <20261210121908.2046792-2-almagui@kernel.org>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261210121908.2046792-1-almagui@kernel.org>
+References: <20261210121908.2046792-1-almagui@kernel.org>
 X-Mailing-List: dwarves@vger.kernel.org
 List-Id: <dwarves.vger.kernel.org>
 List-Post: <mailto:dwarves@vger.kernel.org>
@@ -68,116 +70,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Inline site BTF describes where each parameter of an inlined function
-can be found when a probe fires at the site, so that a tracer can read
-the inline's arguments from pt_regs.  That only works if the site is
-encoded at the right address, and a location holds the argument there
-and can be evaluated from registers and memory.  On a current vmlinux
-many did not: arm64 sites were encoded 0x10000 short of the inline, and
-locations were read at an address before the arguments are set up,
-taken from location list entries that do not cover the site, expressed
-relative to a frame base no register holds (BTF_LOC_PARAM_FBREG), or
-encoded from DWARF expressions that compute a value, hold only part of
-it, or give the address of the global holding it.
+btf_encoder__inline_addr_to_section() passes the DWARF address of an
+inline site to dwfl_module_address_section(), which takes an address in
+the module as dwfl reported it: the DWARF address plus the module's
+bias.  The bias is 0 for an ET_EXEC file such as an x86_64 vmlinux, but
+not for an ET_DYN one such as an arm64 vmlinux, which is linked with
+-pie: dwfl gives it a bias of 0x10000.  The site addresses of such a
+file then fall 0x10000 further into the module, and are encoded at that
+offset in the section found there, 0x10000 short of the site: e.g. the
+class_preempt_notrace_constructor() inlined into
+trace_event_raw_event_initcall_level() is encoded as being in
+io_pollfree_wake().  Only addresses below the bias, for which dwfl finds
+no section, so that the ET_DYN fallback matches them directly, are
+encoded right.
 
-This series makes every encoded site the address of its inline, and
-every encoded location one that holds at the site and can be evaluated
-from pt_regs.  Where that is not possible the parameter is reported as
-unavailable rather than wrong.  Function BTF is unchanged; only inline
-site addresses and parameter locations differ.
+Add the bias to the address first.  Before this, only 1978 of the
+772083 inline sites of an arm64 vmlinux built with clang were at the
+address the DWARF gives them; now they are.  x86_64 vmlinux BTF is
+unchanged, as are modules, whose bias is 0.
 
-vmlinux before and after the series:
+Fixes: 1797505f1f75 ("pahole: Support inline BTF location encoding")
+Assisted-by: LLM
+Signed-off-by: Alan Maguire <almagui@kernel.org>
+---
+ btf_encoder.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-                              x86_64, GCC 16          arm64, clang
-                            before      after      before      after
-  inline sites             565,313    565,313     772,083    772,083
-  parameters               936,767    936,767   1,190,975  1,190,975
-  locations encoded        797,640    749,942     955,656    758,968
-    of which fbreg          37,355          0       3,510          0
-  sites fully located      446,918    412,656     577,296    488,169
-    of which need fbreg     27,356          0       2,591          0
-
-The "before" columns overstate what was usable.  No consumer can
-evaluate an fbreg location from pt_regs, so 27,356 x86_64 and 2,591
-arm64 sites counted as fully located were not.  Many of the other
-locations were wrong at the site.  And on arm64 only 1,978 of the
-772,083 sites were at the address the DWARF gives them; the rest were
-encoded 0x10000 short, in whatever code lies there, so almost none of
-the arm64 locations could be used.
-
-On x86_64, the entry values were almost all in argument registers
-after a call that clobbers them, and the resolved fbreg locations are
-all rbp-relative; the two unresolvable ones are in a function that
-realigns its stack, whose CFA BTF cannot describe.  1,393 locations
-were the address of a global rather than the value it holds, e.g.
-find_next_bit()'s addr was encoded as &uv_nmi_cpu_mask, not the
-cpumask pointer stored there.  On arm64, patch 7 also turns 8,056 loads
-from the register holding a value into that register.
-
-Clang emits no DW_AT_entry_pc, so arm64 sites stay at the inline's
-lowest address, often before its arguments are in place.  That is why
-patch 3 drops so many locations there; e.g. at elevator_change_done+0x18
-generic_test_bit()'s addr was encoded as x19+32, but x19 is only set
-from x0 two instructions later.  Choosing a later site address for
-clang, where its arguments are live, could recover many of them.
-
-Before this series, the new accuracy test finds 142 of the 324
-locations GCC gives wrong or unusable.  With it applied, every location
-the test checks is accurate with gcc and clang, on x86_64 and aarch64,
-both locally and in CI.  Encoding time and memory are unchanged: for an
-x86_64 GCC 12 vmlinux, encoding takes 13.7-14.0s on average before and
-after, within run-to-run noise, and peak RSS grows by 0.4%.
-
-Patch 1 adds the module's bias to inline site addresses before looking
-up their section, so that sites in an ET_DYN file such as an arm64
-vmlinux are encoded at the inline rather than 0x10000 short of it.
-Patch 2 uses DW_AT_entry_pc (where execution enters the inline) as the
-site address instead of its lowest address, which scheduling often
-moves ahead of the argument setup.
-Patch 3 uses the location list entry live at the site address, rather
-than always the first one.
-Patch 4 stops treating DW_OP_entry_value(reg) as reg: that is the value
-the register had on entry to the enclosing function, which an inline
-site later in it usually no longer has.
-Patch 5 resolves DW_OP_fbreg locations at the site into register +
-offset, using the enclosing function's frame base and, for GCC's
-DW_OP_call_frame_cfa, the CFI; BTF_LOC_PARAM_FBREG is no longer
-emitted.
-Patch 6 tests the frame base resolution.
-Patch 7 only locates inline site parameters by expressions that hold
-their value: not computed values, values of which a register holds
-only part, values two loads away, or the address of a global holding
-the value.  Where a site is only the inline's lowest address, it also
-does not read a parameter from memory by a location claimed for the
-whole inline, as its slot may not be written yet.
-Patch 8 adds a test that builds 144 inline sites with known argument
-values with gcc and clang, with and without frame pointers and as a
-PIE, stops at each site under gdb and checks every location BTF gives
-against the known value.
-Patch 9 installs gdb in CI so that test runs there.
-
-Alan Maguire (9):
-  btf_encoder: Apply the module bias to inline site addresses
-  dwarf_loader: Use DW_AT_entry_pc as the inline site address
-  dwarf_loader: Use the location live at the inline site for its
-    parameters
-  dwarf_loader: Don't use entry values for inline site parameters
-  dwarf_loader: Resolve DW_OP_fbreg locations at inline sites
-  tests: Validate resolution of frame base inline locations
-  dwarf_loader: Only locate inline site parameters by values they hold
-  tests: Check the accuracy of inline site parameter locations
-  CI: Install gdb for the inline site location accuracy test
-
- .github/workflows/vmtest.yml |   8 +
- btf_encoder.c                |  31 +-
- dwarf_loader.c               | 344 ++++++++++++++++++--
- dwarves.h                    |   2 +
- tests/btf_inline_accuracy.sh | 598 +++++++++++++++++++++++++++++++++++
- tests/btf_inline_fbreg.sh    | 204 ++++++++++++
- 6 files changed, 1149 insertions(+), 38 deletions(-)
- create mode 100755 tests/btf_inline_accuracy.sh
- create mode 100755 tests/btf_inline_fbreg.sh
-
+diff --git a/btf_encoder.c b/btf_encoder.c
+index d76e102..c1dc51d 100644
+--- a/btf_encoder.c
++++ b/btf_encoder.c
+@@ -3233,16 +3233,20 @@ static bool btf_encoder__inline_addr_to_section(struct btf_encoder *encoder,
+ 						uint32_t *section_idx,
+ 						uint32_t *section_offset)
+ {
+-	Dwarf_Addr offset, bias;
++	Dwarf_Addr offset, bias, dw_bias = 0;
+ 	Elf_Scn *section;
+ 	GElf_Ehdr ehdr;
+ 	size_t idx;
+ 
+ 	/*
+ 	 * DWFL accounts for ET_REL relocations and identifies the actual
+-	 * executable section for ET_EXEC inputs.
++	 * executable section for ET_EXEC inputs.  It takes module addresses,
++	 * which differ from DWARF addresses by the module's bias: e.g. 0x10000
++	 * for an arm64 vmlinux, whose first PT_LOAD is at file offset 0x10000.
+ 	 */
+-	offset = addr;
++	if (dwfl_module_getdwarf(encoder->cu->dwfl, &dw_bias) == NULL)
++		dw_bias = 0;
++	offset = addr + dw_bias;
+ 	section = dwfl_module_address_section(encoder->cu->dwfl, &offset, &bias);
+ 	idx = section ? elf_ndxscn(section) : 0;
+ 	if (idx && idx < encoder->seccnt &&
 -- 
 2.56.0
 
