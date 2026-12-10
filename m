@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796905160;
-	b=c5O3tNEZ3ooHl5jkg1Xv9uAlDOMUVJ4W2caezkXGeJPxgaoJE4gUVEXndGUosZI77RHN
-	 H5yokDt/96Er8ZItjYHk1wJ7srR+RV3lSc5JIkJ/s/GE7UH2HSSQdYsiCPGLuOgKWhMqw
-	 ksnPE2lSiPwba7laNVc98Tv16nJgGf2PCotxNRleo4Y69JsJfKU2vl6WTdIUzDTXCmPE9
-	 BMGR/lnjZI0Ls4BGL5bO/8Ew4dUxP+4VwQjeQHp8B9VPbewMztGM7hPo2SUXNStZhl76J
-	 mY37R6PtOmtU8G1PRyZgUDBM02vvnMk5dCCoskeznp2S3dDkGdKicuDOXgpZT4CKtOA==
+	t=1796905163;
+	b=XgGz5pMdL0iDNUmVMfxau1L42eVfGuQH6ylKdneQ3H6Bz5bEK7qxAz+ZCHAGjhNsJ/3v
+	 G9awy1AxWa5uZz3dOULISf9R3ZURCmOi6VuITB1ZeiUZ/TFYwlLPNrRC3iOR8GNK76Zmg
+	 lYXmpIjpbJ0bHC6qj1OLe/lzhHnaUHmSiAi9IFKWL73KPGDrCNr6XF2uHnWRkvy2FKPx5
+	 BEcoxirINSq6K7D39Mgxa18c1pqM5PNRekC/n7S5yHnHmPfekO09QZgf7VJeniTtCsUvF
+	 K13idKWGWn18cNuXkO/LkL6jsZ0Ak8jkl2+JP3NrGJisO0RJbWnAbq33azDngD2KCpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905160;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905163;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=7u/ZOC2LNBpQiI2f+hoqpy8FPxsEUTZaEwIFm2UWs1I=;
-	b=uNAoImyBrEXCVDEAeZWpYYsOW+mNFe5lZ32zwHYyFVu/sH10UTexDsjSs204e28k26ug
-	 XcFSw9F8p5xM2o4da8tTOCtF8YSq+iKkTtEQqga/Gp+7FtxKQvgUGK82Y5mdPkV7DcjcM
-	 J774qdBjhnSaz7XRGSyeLdeNuCj6rM/VAK0Pbz/E03VW74gSkmJayjsJvcokSz4JxnNeg
-	 6atQdWXdqSQz7I65a9xCRD3PnlLa1g53LLYkmaJEgJyI6osGbNcsHVrv4Za+uW2EL1W8Q
-	 m5I1ujGKay5Ct2WOlK0paqwwUECm2Z40zXGDawpxWT7QhxNsf1+qsh7i8liA5OTKyMg==
+	bh=AMzQnpUmLzAnXim/WA4yOlmhQCbFY9S6AuPG7Re8At0=;
+	b=Qi4PItnR20otp3IIfFo7CEeN8v/y6KXUiXhbfr99YAurYfmr3DHo39FBexrUFbVsk9Od
+	 ac9EmemNGwXAUWz9aPoGKH8AKwyV3KRsQXqJgnNJThKW7QPUTGvVvODTXHdGVPZsMazAJ
+	 YeRJcm5eGV5Cd5rInzOew91+le7+Nxl/nLXy+0XQqGyzG4XNJrU84KxPUm27/KLgQqeMw
+	 b8Y0YW2t5sLFGgMW8ge5LbF050qGePdKmdh1MPIUN+HKr51V0AkREdMfrLrNgL4eOP7wv
+	 F+jNsxGe3A3DridyIrCokxEmU66gNCTlJQceY5HcOhje6d+9DEiACngUpTD2sCCCONw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VZoRwvx/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k6ce3+wJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F339B606A31A;
-	Thu, 10 Dec 2026 12:19:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6852D606A325;
+	Thu, 10 Dec 2026 12:19:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZoRwvx/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C15D81F00A06;
-	Thu, 10 Dec 2026 12:19:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k6ce3+wJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 431DC1F0092B;
+	Thu, 10 Dec 2026 12:19:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796905159;
-	bh=7u/ZOC2LNBpQiI2f+hoqpy8FPxsEUTZaEwIFm2UWs1I=;
+	s=k20260515; t=1796905163;
+	bh=AMzQnpUmLzAnXim/WA4yOlmhQCbFY9S6AuPG7Re8At0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VZoRwvx/o78wdsV2sBwkHEL+l4CLmjsINRX1PnsMBas16NoXAIOvZpHHAHpRix0fS
-	 IBepkh5L2k8YhjBdq8vuRoerA00BhvtYeSJkGGbufRBGquChQQHkxMkmRD+SJQPLW3
-	 hylM/iUmy/iawYe8A64iY8f/nX7ffSFKXbXSVcyEGzXro2FzemZhPk9SSzTVc8vdv3
-	 lM0efIFaA2HP17zajol/Vhs7kkBtzmnJon0ADWA+hhFuvRHWys7Jza9pttAntgy3V8
-	 8ouvYxo3RdyMj4STWjw4UrQgs8h9ACEdN8O4XNmx0nupO+Y0CS4hEsvGMzDoVf9kXF
-	 zFzmxWpcuzMPQ==
+	b=k6ce3+wJsgWrvg961jDOSmdk/UqKo5wr/cxVS1naOXI05XI6t8LFF7ag90t5apeA3
+	 /WrIpdeO9Jb9N45PIE59+69xHtT3V+c0OOh448ZZZXLP7moGdXJ/WEI7ItWcJZNDxm
+	 6YZA/AIVImEfDhEPqv6qB2j22m6V+vop1qE9DGbDJW2sGz1VMpq4gzR1R003Z8hoz7
+	 y+93y92Jwj4uAlHmiMHI3ku8tmmLNdXo7bv4fm53RnfWVUAQgkDjkUGOukZu1ykW6m
+	 rQC3DhfUr3+1YZYsg9+kS5hiwT4jhDw246BH4XMOdca8WEYhaMuao2rQ8c0c3djENX
+	 yGshaVj6mykOg==
 From: Alan Maguire <almagui@kernel.org>
 To: acme@kernel.org,
 	ast@kernel.org,
@@ -53,9 +53,9 @@ Cc: qmo@kernel.org,
 	song@kernel.org,
 	bpf@vger.kernel.org,
 	Alan Maguire <almagui@kernel.org>
-Subject: [PATCH dwarves 2/9] dwarf_loader: Use DW_AT_entry_pc as the inline site address
-Date: Thu, 10 Dec 2026 12:19:00 +0000
-Message-ID: <20261210121908.2046792-3-almagui@kernel.org>
+Subject: [PATCH dwarves 3/9] dwarf_loader: Use the location live at the inline site for its parameters
+Date: Thu, 10 Dec 2026 12:19:01 +0000
+Message-ID: <20261210121908.2046792-4-almagui@kernel.org>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261210121908.2046792-1-almagui@kernel.org>
 References: <20261210121908.2046792-1-almagui@kernel.org>
@@ -70,122 +70,220 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Inline sites are encoded at the lowest address of the inline expansion,
-but with instruction scheduling that is often not where execution
-enters it: argument setup and other code attributed to the inline can
-be moved earlier, so at the lowest address the parameters are not
-where the location information says they are.  E.g. task_pid_nr()
-inlined into trace_initcall_start_cb() spans [0x4a,0x52) and
-[0x5f,0x5f), with DW_AT_entry_pc 0x5f; at 0x4a "current" has not yet
-been loaded into %rax, where tsk lives at 0x5f.
+Parameter locations are taken from the first entry of a location list.
+For a function parameter that approximates the location at entry, but
+for a parameter of an inline expansion the first entry can describe a
+different address range than the inline site, so the encoded location
+need not hold where the inline is entered and probed.
 
-A tracer probing an inline needs the parameters at its entry, so record
-the entry address separately from the start address (which is still
-used for the extent of the inline when printing it), taking it from
-DW_AT_entry_pc when present, and use it as the BTF site address.
+Pass the site address down to the location decoding of inline
+expansion parameters and use the location list entry that holds there,
+reporting no location if none does.  An empty range at the site address
+counts: it is valid between two location views at that address, and
+views do not change machine state, so the location holds there; GCC
+commonly describes inline parameters this way right at DW_AT_entry_pc.
 
-GCC can also put DW_AT_entry_pc after all of the inline's code, when
-that has been scheduled ahead of it, e.g. at the return of the calling
-function: that is no entry.  As gdb does, only use DW_AT_entry_pc
-within the ranges of the inline, or at the start of an empty one, which
-GCC emits for an inline entered between instructions of its caller, as
-for task_pid_nr() above; otherwise keep the lowest address.
+Function parameters are decoded as before.
 
-For an x86_64 GCC vmlinux this moves the site address of 71023 of
-565313 inline sites; 102 have a DW_AT_entry_pc after their code.  At the
-lowest addresses, 123334 of the 797640 parameter locations encoded today
-do not hold: for 123162 the location lists have no location there, and
-for 172 a different one.  At the entry addresses that falls to 13275,
-which the following change addresses.
+For an x86_64 GCC vmlinux, of 797640 located inline site parameters,
+12647 had a location that does not hold at the site and are now
+reported as unavailable, 628 now get the location that holds there
+instead, and 3 gain a location.
 
 Assisted-by: LLM
 Signed-off-by: Alan Maguire <almagui@kernel.org>
 ---
- btf_encoder.c  |  2 +-
- dwarf_loader.c | 30 ++++++++++++++++++++++++++++++
- dwarves.h      |  1 +
- 3 files changed, 32 insertions(+), 1 deletion(-)
+ dwarf_loader.c | 63 ++++++++++++++++++++++++++++++++++++--------------
+ 1 file changed, 46 insertions(+), 17 deletions(-)
 
-diff --git a/btf_encoder.c b/btf_encoder.c
-index c1dc51d..d4f776f 100644
---- a/btf_encoder.c
-+++ b/btf_encoder.c
-@@ -3286,7 +3286,7 @@ static int btf_encoder__add_inline_expansion(struct btf_encoder *encoder,
- 	int err;
- 
- 	if (!ie->function || !ie->name ||
--	    !btf_encoder__inline_addr_to_section(encoder, ie->ip.addr,
-+	    !btf_encoder__inline_addr_to_section(encoder, ie->site_addr,
- 						 &section_idx, &section_offset))
- 		return 0;
- 	ftype = &ie->function->proto;
 diff --git a/dwarf_loader.c b/dwarf_loader.c
-index dd9c2f0..4c76fea 100644
+index 4c76fea..63f98a8 100644
 --- a/dwarf_loader.c
 +++ b/dwarf_loader.c
-@@ -2236,6 +2236,33 @@ static struct formal_parameter_pack *formal_parameter_pack__new(Dwarf_Die *die,
- 	return pack;
+@@ -1935,7 +1935,7 @@ static void parameter__finish_piece_decode(struct parameter *parm, Dwarf_Die *di
+  * The later function-level pass decides whether the source aggregate is still
+  * ABI-preserved or should be replaced by the single used member candidate.
+  */
+-static void parameter__multi_exprs(Dwarf_Op *expr, int loc_num, struct cu *cu,
++static void parameter__multi_exprs(Dwarf_Op *expr, bool selected, struct cu *cu,
+ 				   size_t exprlen, struct parameter *parm)
+ {
+ 	int regs[2], nregs = 0;
+@@ -1946,7 +1946,7 @@ static void parameter__multi_exprs(Dwarf_Op *expr, int loc_num, struct cu *cu,
+ 	case DW_OP_lit0 ... DW_OP_lit31:
+ 	case DW_OP_constu:
+ 	case DW_OP_consts:
+-		if (loc_num == 0) {
++		if (selected) {
+ 			uint64_t value = expr[0].atom;
+ 
+ 			if (expr[0].atom >= DW_OP_lit0 && expr[0].atom <= DW_OP_lit31)
+@@ -1966,11 +1966,11 @@ static void parameter__multi_exprs(Dwarf_Op *expr, int loc_num, struct cu *cu,
+ 
+ 		switch (expr[0].atom) {
+ 		case DW_OP_reg0 ... DW_OP_reg31:
+-			if (loc_num == 0)
++			if (selected)
+ 				parameter__record_loc_reg(parm, expr[0].atom, 0, false, size);
+ 			return;
+ 		case DW_OP_breg0 ... DW_OP_breg31:
+-			if (loc_num == 0)
++			if (selected)
+ 				parameter__record_loc_reg(parm,
+ 							  expr[0].atom - DW_OP_breg0 + DW_OP_reg0,
+ 							  dwarf_op__snumber(&expr[0]),
+@@ -2017,29 +2017,57 @@ static void parameter__multi_exprs(Dwarf_Op *expr, int loc_num, struct cu *cu,
+ 		}
+ 	}
+ 
+-	if (loc_num == 0 && reg_pieces && nregs == ARRAY_SIZE(regs) &&
++	if (selected && reg_pieces && nregs == ARRAY_SIZE(regs) &&
+ 	    piece_size == parm->type_byte_size)
+ 		parameter__record_loc_reg_pair(parm, DW_OP_reg0 + regs[0],
+ 					       DW_OP_reg0 + regs[1]);
  }
  
 +/*
-+ * Return the address at which execution enters an inline expansion; this
-+ * is where a tracer probes it and where its parameter locations must hold.
-+ * Instruction scheduling often moves code belonging to the inline (or to
-+ * the caller, attributed to it) ahead of that point, so the lowest address
-+ * of its ranges can be reached before the arguments are set up.
-+ * DW_AT_entry_pc names the actual entry, but GCC can also put it after all
-+ * of the inline's code, scheduled ahead of it.  As gdb does, only use it
-+ * within the inline's ranges, or at the start of an empty one, which GCC
-+ * emits for an inline entered between instructions of the caller, and
-+ * otherwise fall back to the start address.
++ * Does a location list entry [@start, @end) hold at @addr?  An empty range
++ * at @addr is valid between two location views there; views do not change
++ * the machine state, so such an entry holds at @addr as well.
 + */
-+static uint64_t inline_expansion__entry_addr(const struct inline_expansion *exp,
-+					     Dwarf_Die *die)
++static bool dwarf_loc__covers(Dwarf_Addr start, Dwarf_Addr end, Dwarf_Addr addr)
 +{
-+	Dwarf_Addr entry, base, start, end;
-+	ptrdiff_t offset = 0;
-+
-+	if (!dwarf_hasattr(die, DW_AT_entry_pc) || dwarf_entrypc(die, &entry) != 0)
-+		return exp->ip.addr;
-+	while ((offset = dwarf_ranges(die, offset, &base, &start, &end)) > 0) {
-+		if ((start <= entry && entry < end) || entry == start)
-+			return entry;
-+	}
-+	return exp->ip.addr;
++	return (start <= addr && addr < end) || (start == addr && end == addr);
 +}
 +
- static struct inline_expansion *inline_expansion__new(Dwarf_Die *die, struct cu *cu, struct conf_load *conf)
++/*
++ * Decode the location of @parm.  For a function parameter (@site_addr 0)
++ * the first location list entry approximates the location at entry, and
++ * pieces are accumulated over all entries.  For a parameter of an inline
++ * expansion only its location where execution enters the inline,
++ * @site_addr, matters: use the entry that holds there; if none does, the
++ * parameter has no location at the site.
++ */
+ static void parameter__decode_location(Dwarf_Attribute *attr, struct conf_load *conf,
+ 				       struct cu *cu, Dwarf_Die *die,
+-				       struct parameter *parm)
++				       struct parameter *parm, Dwarf_Addr site_addr)
  {
- 	struct inline_expansion *exp = tag__alloc(cu, sizeof(*exp));
-@@ -2259,6 +2286,7 @@ static struct inline_expansion *inline_expansion__new(Dwarf_Die *die, struct cu
+ 	Dwarf_Addr base, start, end;
+ 	Dwarf_Op *expr, *entry_ops;
+ 	Dwarf_Attribute entry_attr;
+ 	size_t exprlen, entry_len;
+ 	ptrdiff_t offset = 0;
++	bool found = false;
+ 	int loc_num = -1;
  
- 		exp->ip.addr = 0;
- 		exp->high_pc = 0;
-+		exp->site_addr = 0;
- 		exp->nr_parms = 0;
- 		INIT_LIST_HEAD(&exp->parms);
+ 	libdw__lock_lock();
+ 	while ((offset = __dwarf_getlocations(attr, offset, &base, &start, &end, &expr, &exprlen)) > 0) {
+ 		bool had_stack_value = false, had_deref = false;
+ 		uint8_t size = 0;
++		bool selected;
  
-@@ -2287,6 +2315,8 @@ static struct inline_expansion *inline_expansion__new(Dwarf_Die *die, struct cu
- 					exp->ip.addr = start;
- 			}
+ 		loc_num++;
++		if (site_addr) {
++			if (found || !dwarf_loc__covers(start, end, site_addr))
++				continue;
++			found = true;
++			selected = true;
++		} else {
++			selected = loc_num == 0;
++		}
+ 		if (exprlen == 0)
+ 			continue;
+ 
+@@ -2067,7 +2095,7 @@ static void parameter__decode_location(Dwarf_Attribute *attr, struct conf_load *
+ 			continue;
+ 
+ 		if (exprlen != 1) {
+-			parameter__multi_exprs(expr, loc_num, cu, exprlen, parm);
++			parameter__multi_exprs(expr, selected, cu, exprlen, parm);
+ 			continue;
  		}
-+
-+		exp->site_addr = inline_expansion__entry_addr(exp, die);
+ 
+@@ -2075,11 +2103,11 @@ static void parameter__decode_location(Dwarf_Attribute *attr, struct conf_load *
+ 
+ 		switch (expr->atom) {
+ 		case DW_OP_reg0 ... DW_OP_reg31:
+-			if (loc_num == 0)
++			if (selected)
+ 				parameter__record_loc_reg(parm, expr->atom, 0, false, size);
+ 			break;
+ 		case DW_OP_breg0 ... DW_OP_breg31:
+-			if (loc_num == 0)
++			if (selected)
+ 				parameter__record_loc_reg(parm,
+ 							  expr->atom - DW_OP_breg0 + DW_OP_reg0,
+ 							  dwarf_op__snumber(expr),
+@@ -2087,7 +2115,7 @@ static void parameter__decode_location(Dwarf_Attribute *attr, struct conf_load *
+ 							  size);
+ 			break;
+ 		case DW_OP_fbreg:
+-			if (loc_num == 0 && size) {
++			if (selected && size) {
+ 				int64_t loc_offset = dwarf_op__snumber(expr);
+ 
+ 				parm->loc_stack = 1;
+@@ -2098,19 +2126,19 @@ static void parameter__decode_location(Dwarf_Attribute *attr, struct conf_load *
+ 			}
+ 			break;
+ 		case DW_OP_lit0 ... DW_OP_lit31:
+-			if (loc_num == 0)
++			if (selected)
+ 				parameter__record_loc_const(parm, expr->atom - DW_OP_lit0,
+ 							    size, false, false);
+ 			break;
+ 		case DW_OP_const1u ... DW_OP_consts:
+-			if (loc_num == 0)
++			if (selected)
+ 				parameter__record_loc_const(parm, dwarf_op__const_value(expr),
+ 							    size,
+ 							    dwarf_op__const_signed(expr->atom),
+ 							    false);
+ 			break;
+ 		case DW_OP_addr:
+-			if (loc_num == 0)
++			if (selected)
+ 				parameter__record_loc_const(parm, expr->number, cu->addr_size,
+ 							    false, true);
+ 			break;
+@@ -2130,7 +2158,7 @@ static void parameter__decode_location(Dwarf_Attribute *attr, struct conf_load *
+ 
+ static struct parameter *parameter__new(Dwarf_Die *die, struct cu *cu, struct conf_load *conf,
+ 					struct ftype *ftype, int param_idx,
+-					bool decode_location)
++					bool decode_location, Dwarf_Addr site_addr)
+ {
+ 	struct parameter *parm = tag__alloc(cu, sizeof(*parm));
+ 
+@@ -2187,7 +2215,7 @@ static struct parameter *parameter__new(Dwarf_Die *die, struct cu *cu, struct co
+ 			parameter__record_attr_const_value(&attr, cu, parm);
+ 		parm->has_loc = dwarf_attr(die, DW_AT_location, &attr) != NULL;
+ 		if (parm->has_loc)
+-			parameter__decode_location(&attr, conf, cu, die, parm);
++			parameter__decode_location(&attr, conf, cu, die, parm, site_addr);
  	}
- out:
- 	return exp;
-diff --git a/dwarves.h b/dwarves.h
-index 07d85e6..7edfa70 100644
---- a/dwarves.h
-+++ b/dwarves.h
-@@ -874,6 +874,7 @@ struct inline_expansion {
- 	const char	 *name;
- 	size_t		 size;
- 	uint64_t	 high_pc;
-+	uint64_t	 site_addr;	/* where execution enters the inline */
- 	struct list_head parms;
- 	struct function	 *function;
- 	uint16_t	 nr_parms;
+ 
+ 	return parm;
+@@ -2207,7 +2235,7 @@ static int formal_parameter_pack__load_params(struct formal_parameter_pack *pack
+ 			continue;
+ 		}
+ 
+-		struct parameter *param = parameter__new(die, cu, conf, NULL, -1, false);
++		struct parameter *param = parameter__new(die, cu, conf, NULL, -1, false, 0);
+ 
+ 		if (param == NULL)
+ 			return -1;
+@@ -2833,7 +2861,8 @@ static struct tag *die__create_new_parameter(Dwarf_Die *die,
+ 					     int param_idx)
+ {
+ 	struct parameter *parm = parameter__new(die, cu, conf, ftype, param_idx,
+-					       ftype != NULL || exp != NULL);
++					       ftype != NULL || exp != NULL,
++					       exp != NULL ? exp->site_addr : 0);
+ 
+ 	if (parm == NULL)
+ 		return NULL;
 -- 
 2.56.0
 
