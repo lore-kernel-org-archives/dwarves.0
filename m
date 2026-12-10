@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796905179;
-	b=Oe2Iqbag8FfinntV26/gqrd5suGymU5Fs8PXkTnAPJ8XiPZVepwfka74jiUswIP0pngF
-	 Ozg9dGDkCt9Cmzr0uXaLc0RkDBpOaMYV0qjdOXRJBfDbclXis//6cYL5uFTcEkMVV6Fxj
-	 mqn8PRe8Wgwn/7TcMz6pFOvHN2c0yfhDBmeO/ILnEspfGzAjL0tZDodTTNXqhdT4iQwb5
-	 p9ScRSYXf/CYqVn87n4afpdBU67/vgWRnWTU0QbYvDFOh1vkPZwjqlcTuYuy7D1m/XWuQ
-	 wytbJMTtBdCRG1p5d+VUqcqowrtqi6srhowvr7tz5CGciFs6hASsv4BhatIRTEF67Mg==
+	t=1796905176;
+	b=biTlhYcYotynJd7SKaxlgnP1huQkOZfeaZqc3yxaLJPjlszBf+pkombYt1NFHLC1oDa0
+	 jgYlVxQJR3zsX4z7agQcPMJunQur2w79xrf/pQmD/op7Op00CjmRJfR2gZwj8ZaLEke8J
+	 +X5zA5P8nQjZ7ocyffteD3UPbaWOzo1Ov2KUIX5M/9JuR6z+mP+QyTrB3iPAkTIp9QjR/
+	 jJ4MjwfAfidToirrfRZUtTB6tVPQkzJ7b3l15OrJ3gI6OYzDRpeCPMmJYCXPNovtAoj0H
+	 rc8KxMftiAIihlcPIBroyuVB/eVddEzKuUDI4aUO44dgE0okznliUF+ovwzPv3tXi7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905179;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905176;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=NjsuFAF5uhu1hVbZl+/e/IWvSA1X26U50CTZQBXxhNM=;
-	b=vPO80iju3V+BRbGfirlWm7KZrXVI8ok0GtXM7R/j/gl4MJe7x7ggBkPbQL/WPNBeNFnJ
-	 3bYeu0xor8+FN29o2IdsqM7NORFOe/r40/Si34PqbmAbR9jSYU1NdglDhy/8SHgdR4C+X
-	 w8ITdxYwuXH22e8FFmO2wM6llqMXMt6LQlazi0PEfoJuU06oSVQnxXVyp69migI4C6MwG
-	 jTMaVnwZHpvF/oZRtPVpEqNUbLQa7BAcwPk6TlGaXVuH0enQhXOGai+K9DI1X8FqptOEl
-	 ftOpe6uNHEl5tbzhwNrewA0xDrqxKjpTNx/uCJOFEQP0C8YpLHakoEHXOpm5COEIDVQ==
+	bh=GJUMuzgDbAHyZ1VM0GnJyTbvARyyKgjIW+g/WkHdlAI=;
+	b=aSegqRYgPywNNPN035DOANGvobmuI0Xku6B2GtxgZXWJRZevczkVK1l6UWrNC0coPK2c
+	 KYSvx9qRPayT9GG0f3vtn/S5Gonoc1rHBiJg7wbZlhXZ1jpArrxA4waQ3aCSz5SaFEh9j
+	 W95yaq7mqnP6IfGZieBPtn7wJrGvpIUKZUTWBeFsGcnt8C2/Sn4OKU9ohg5vcwgjZ3ktf
+	 PZ4etM/Hp6HlLTPdQXL4+RPXfyDWRYmf9uUrn5IbO4HoxHKsIGlS5noMc3SPUxnIXDMKT
+	 gI5faYICNlY6qGtXyz51ja2mIjH9+1v+/MREYslGlYtmzSJ4cTIxohUjdrxN/igkyAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GmZQ+d7U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqAoQwGk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF0CD606A329;
-	Thu, 10 Dec 2026 12:19:39 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GmZQ+d7U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C26B21F00A04;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B814606A327;
 	Thu, 10 Dec 2026 12:19:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqAoQwGk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E0E21F00936;
+	Thu, 10 Dec 2026 12:19:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796905179;
-	bh=NjsuFAF5uhu1hVbZl+/e/IWvSA1X26U50CTZQBXxhNM=;
+	s=k20260515; t=1796905176;
+	bh=GJUMuzgDbAHyZ1VM0GnJyTbvARyyKgjIW+g/WkHdlAI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GmZQ+d7U9HDe0nATHgs2ejsA3/z/6x9cBE4GxFzqvMsZ0pNl32vB/QiiwlAKkr/QZ
-	 JsM7BHK02rrIe9UTFB8vS0BOSuzqHmw3u6U/AjV2xxYFy2LOoP14dW6Teec0rEo8hl
-	 oUiUATvIEtuPerFpDNFOaxlnuGjQz+3C0n0yJtZsfmeB6zOyssf/CmIcOJg5brN+QP
-	 Ys88qTDsak/0wT7wr1Y3EAxnU+rjNCy72Z6NABo+WE/uWAmzTvLv/yE61XuQAA5VBI
-	 AVo/mHLutA7cLRB81u3BmOGRawqehgq9/lbZfU9aWEpFgU6Sny4tYKh41wCwMj85zc
-	 UKuWCPNm78fKg==
+	b=nqAoQwGkk6duyKu86Uj0TfNa5MOWU/JNYp/Plv2yKIjxqp4+f604CjpqGslxlG8Ha
+	 l6UqCnvLp1cFeOn+yTUmVs/R5xU8x/5+0zauolIdGAQ4X8+u0O+LIXdBygt7Jc7hbN
+	 OZbd2sV4AJIfOgvxzAtvb/TDq/czoRbIDG3JPPjn1ChHMC7c98KVAoEngbMn89kg9V
+	 gx96OT0OTXzCuTnwqXOIWbHyMM2Ec+wB3bdsWNzJpZynOCS87fbTZ6KpbTZZvQH4Kx
+	 8vgylbrGnp5UaMnslNlXTU2kanMkqVRmJ0Wa4qz1oNpdFl6D5Ye3reUpA+qhfrqGbo
+	 1IpDX2na6k/Vg==
 From: Alan Maguire <almagui@kernel.org>
 To: acme@kernel.org,
 	ast@kernel.org,
@@ -53,9 +53,9 @@ Cc: qmo@kernel.org,
 	song@kernel.org,
 	bpf@vger.kernel.org,
 	Alan Maguire <almagui@kernel.org>
-Subject: [PATCH dwarves 8/9] tests: Check the accuracy of inline site parameter locations
-Date: Thu, 10 Dec 2026 12:19:06 +0000
-Message-ID: <20261210121908.2046792-9-almagui@kernel.org>
+Subject: [PATCH dwarves 7/9] dwarf_loader: Only locate inline site parameters by values they hold
+Date: Thu, 10 Dec 2026 12:19:05 +0000
+Message-ID: <20261210121908.2046792-8-almagui@kernel.org>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261210121908.2046792-1-almagui@kernel.org>
 References: <20261210121908.2046792-1-almagui@kernel.org>
@@ -70,667 +70,323 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Generate a program with 144 inline sites whose arguments are known in
-advance: values loaded before the site or before a call ahead of it,
-parameters of the calling function, constants, pointers to globals and
-to locals, structs passed by value, values reached through pointers to
-pointers, and values of a global, of various integer types.  Some
-inlines call a function before using their parameters, some parameters
-are never used, and of some structs only one member is.
+A location expression of more than one operation was passed to
+parameter__multi_exprs(), which records its first register, or its first
+constant, as the location of the whole parameter.  That suits function
+parameters, whose registers it checks the ABI with, but for an inline site
+it claims a location that does not hold the value:
 
-Build it with gcc and, if available, clang, with and without frame
-pointers, and as a PIE.  Encode its inline BTF and stop at each site
-address that pfunct reports with gdb, read every location the BTF
-claims from the registers and memory, without gdb using the DWARF, and
-compare the value with the known argument.  A parameter may be
-unavailable, but one that is located must hold its value; the test also
-fails if inline sites largely go missing, or if most parameters have no
-location where the compiler gives DW_AT_entry_pc.  Without it, as with
-clang, the site is the lowest address of the inline, where most
-arguments are often not set up yet: for aarch64, clang 18 locates only
-102 of the 320 parameters of the first 128 sites there.
+ - parameter__decode_location() strips DW_OP_stack_value before passing
+   the rest on, so a computed value is encoded as a load from its first
+   register: clang's DW_OP_breg0 0, DW_OP_convert u64, DW_OP_convert u32,
+   DW_OP_stack_value for an int held in rax becomes *(%rax).
+ - an expression computing the value, e.g. DW_OP_breg5 0,
+   DW_OP_const4u 0xffffffff, DW_OP_and, DW_OP_stack_value, is likewise
+   encoded as a load from its register, or the first of DW_OP_lit2,
+   DW_OP_lit3, DW_OP_shl as the constant.
+ - of pieces, the first register is used for the whole value even when
+   it holds only part of it, e.g. a 16-byte struct of which only the
+   second half is in rbx (DW_OP_piece 8, DW_OP_reg3, DW_OP_piece 8) is
+   encoded as %rbx.
 
-The program has 128K of padding ahead of its inlines, so that the sites
-of the PIE lie beyond the load bias dwfl gives it, as in an arm64
-vmlinux; gdb adds the bias it loads the PIE with to the sites and to
-address locations.  At each site the test also checks, with the DWARF
-this time, that gdb places it inside its inline, or just ahead of the
-inline's code in the same function, as for an inline GCC enters at an
-empty range, which gdb before 18 leaves out of the inline.  A site at a
-wrong address then fails even where values happen to match.
+And a value in memory whose address is loaded, e.g. DW_OP_breg5 0,
+DW_OP_deref without DW_OP_stack_value for a value at *(rdi), is encoded
+as *(%rdi), one load short.  So is a value stored in a global, e.g.
+DW_OP_addr X, or DW_OP_addr X, DW_OP_deref_size 4, DW_OP_stack_value,
+which is encoded as the address X: only DW_OP_addr X, DW_OP_stack_value
+has the value X.
 
-Of the first 128 sites, before this series, 102 of the 284 parameters
-GCC locates fail: 40 are frame base locations, 49 have wrong values,
-read at the lowest address of the inline rather than where it is
-entered, from entry values or one load short, and 13 are structs located
-where only part of them is.  Built as a PIE, 244 fail, 198 of them at
-sites encoded 0x10000 short of the inline, which are never reached.
-Without the previous fix, 17 GCC and 18 clang parameters still fail:
-structs located by a register holding part of them, with GCC values one
-load short, and with clang 6 ints encoded as loads from the registers
-holding them.  For aarch64 without frame pointers, clang 18 also locates
-a struct in a stack slot that is only written after the lowest address
-of the inline.
+At inline sites, strip integer conversions that keep the bytes of the
+parameter, and a single piece that holds all of it, then locate the
+parameter only by a single operation or a complete register pair, and
+not when that takes two loads, or a load from a DW_OP_addr; otherwise
+it is unavailable.  Function parameters are decoded as before.
 
-The last 16 sites pass values of a global that they never use, which
-GCC describes as stored at the global's address (DW_OP_addr).  Without
-the previous fix, all 40 of their parameters are encoded as that
-address rather than the value.
+Where the site of an inline is not its DW_AT_entry_pc but only its
+lowest address, as with clang, which does not emit DW_AT_entry_pc, also
+do not read a parameter from memory by a single location expression,
+e.g. DW_OP_fbreg 16 for a struct in a stack slot.  Such an expression
+claims to hold over the whole inline, but clang can hoist an instruction
+of the inline above the stores of its arguments, so at the site the
+slot may not be written yet.
 
-The test skips without gdb Python support and on architectures other
-than x86_64 and aarch64.
+For an x86_64 vmlinux built with GCC 16, 32738 of 782764 inline site
+parameter locations, all of them wrong, become unavailable: 20315
+*(reg), 9538 *(reg+off), 1393 addresses of globals holding the value,
+1102 constants, 388 registers and 2 reg+off, and 356 more loads short of
+the value.  E.g. find_next_bit()'s addr was encoded as &uv_nmi_cpu_mask,
+rather than the cpumask pointer stored there.  275 parameters gain a
+location from a whole piece.  For an arm64 vmlinux built with clang,
+8056 loads become the registers holding the values, 17329 locations
+become unavailable and 10 are gained.  Not reading memory by a single
+expression at sites without DW_AT_entry_pc drops 4055 more locations for
+the arm64 vmlinux, all of them loads, and 3 for the x86_64 one.
+Function BTF is unchanged for both.
 
 Assisted-by: LLM
 Signed-off-by: Alan Maguire <almagui@kernel.org>
 ---
- tests/btf_inline_accuracy.sh | 598 +++++++++++++++++++++++++++++++++++
- 1 file changed, 598 insertions(+)
- create mode 100755 tests/btf_inline_accuracy.sh
+ dwarf_loader.c | 142 +++++++++++++++++++++++++++++++++++++++++++++----
+ dwarves.h      |   1 +
+ 2 files changed, 133 insertions(+), 10 deletions(-)
 
-diff --git a/tests/btf_inline_accuracy.sh b/tests/btf_inline_accuracy.sh
-new file mode 100755
-index 0000000..d8d3669
---- /dev/null
-+++ b/tests/btf_inline_accuracy.sh
-@@ -0,0 +1,598 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0-only
-+#
-+# Check that inline site parameter locations in BTF are accurate: generate a
-+# program with many inline sites whose argument values are known in advance,
-+# then stop at each site address with gdb, read every location the BTF claims
-+# from the raw registers and memory (gdb's own use of DWARF plays no part),
-+# and compare the result with the known value.
-+#
-+# A location that cannot be described must be encoded as unavailable; one that
-+# is encoded must hold the argument value when a probe fires at the site.
-+
-+script_dir=$(dirname "$0")
-+source "$script_dir/test_lib.sh"
-+
-+outdir=$(make_tmpdir)
-+trap cleanup EXIT
-+
-+title_log "Accuracy of inline site parameter locations."
-+
-+case $(uname -m) in
-+x86_64|aarch64) ;;
-+*)
-+	info_log "skip: register names are only mapped for x86_64 and aarch64"
-+	test_skip
-+	;;
-+esac
-+
-+if ! gdb -batch -nx -ex 'python print("ok")' 2>/dev/null | grep -qx ok; then
-+	info_log "skip: gdb with Python support not available"
-+	test_skip
-+fi
-+
-+if ! pahole --supported_btf_features | tr ',' '\n' | grep -Fxq inline; then
-+	info_log "skip: pahole was built without BTF location support"
-+	test_skip
-+fi
-+
-+# 16 rounds of the 8 patterns below, then 16 sites of pattern 8.
-+nr_sites=144
-+
-+types=("long" "int" "short" "signed char"
-+       "unsigned long" "unsigned int" "unsigned short" "unsigned char")
-+sizes=(8 4 2 1 8 4 2 1)
-+
-+src=${outdir}/btf_inline_accuracy.c
-+expect=${outdir}/expect
-+vals=${outdir}/vals
-+
-+# A distinct, deterministic 64-bit value for argument word $1.
-+arg_value()
+diff --git a/dwarf_loader.c b/dwarf_loader.c
+index cac48f3..0d28542 100644
+--- a/dwarf_loader.c
++++ b/dwarf_loader.c
+@@ -1768,6 +1768,64 @@ static bool dwarf_expr__has_stack_value(Dwarf_Op *expr, size_t exprlen)
+ 	return false;
+ }
+ 
++/*
++ * Does the DW_OP_convert @op leave the low @size bytes of the value it
++ * converts unchanged?  An integer conversion does when its type is at least
++ * that wide; the generic type, operand 0, is an address-sized integer.
++ */
++static bool dwarf_op__convert_keeps_value(Dwarf_Attribute *attr, Dwarf_Op *op,
++					  uint8_t size, uint8_t addr_size)
 +{
-+	printf '%016x' $(( ($1 + 1) * 0x9e3779b97f4a7c15 ^ ($1 << 17) ))
++	Dwarf_Word encoding;
++	Dwarf_Attribute enc;
++	Dwarf_Die type;
++
++	if (op->atom != DW_OP_convert && op->atom != DW_OP_GNU_convert)
++		return false;
++	if (op->number == 0)
++		return size <= addr_size;
++	if (dwarf_getlocation_die(attr, op, &type) != 0 ||
++	    dwarf_formudata(dwarf_attr(&type, DW_AT_encoding, &enc), &encoding) != 0)
++		return false;
++	switch (encoding) {
++	case DW_ATE_boolean:
++	case DW_ATE_signed:
++	case DW_ATE_signed_char:
++	case DW_ATE_unsigned:
++	case DW_ATE_unsigned_char:
++		return dwarf_bytesize(&type) >= size;
++	default:
++		return false;
++	}
 +}
 +
-+# Print "$1"0, "$1"1, ... "$1"($2 - 1), separated by commas.
-+arg_names()
++/*
++ * Is the expression a value of @size bytes held whole in two registers: one
++ * address-sized piece in the first, the rest in the second?
++ */
++static bool dwarf_expr__is_reg_pair(Dwarf_Op *expr, size_t exprlen,
++				    uint16_t size, uint8_t addr_size)
 +{
-+	local n
-+
-+	for ((n = 0; n < $2; n++)); do
-+		((n)) && printf ', '
-+		printf '%s%d' "$1" "$n"
-+	done
++	return exprlen == 4 && size > addr_size && size <= 2 * addr_size &&
++	       dwarf_op__is_reg(expr[0].atom) && expr[1].atom == DW_OP_piece &&
++	       expr[1].number == addr_size &&
++	       dwarf_op__is_reg(expr[2].atom) && expr[3].atom == DW_OP_piece &&
++	       expr[1].number + expr[3].number == size;
 +}
 +
-+# Generate the program and, in $expect, one line per inline site parameter:
-+#   <function> <param index> <kind> <size> <word> [<word>]
-+# with the expected value as 64-bit hex words:
-+#   val:  the parameter value, of which the low <size> bytes are compared
-+#   ptr:  the long the parameter points to
-+#   pair: a 16-byte struct, its two words
-+# Argument passing varies with the site number:
-+#   0: values loaded from a volatile array in the calling function
-+#   1: values loaded, then an opaque call, then the inline
-+#   2: values that are parameters of the calling function, after a call
-+#   3: constants
-+#   4: pointers to globals
-+#   5: pointers to locals of the calling function, after a call
-+#   6: structs passed by value
-+#   7: values reached through pointers to pointers passed to the calling
-+#      function; unused, they are only described as stored in memory there
-+#   8: values of a global, unused, so only described as stored at its
-+#      address (DW_OP_addr), which is not the value
-+# Every other group of sites calls a function before using its parameters, some
-+# parameters are never used, and of some structs only a member is, so the
-+# compiler is free to describe them with whatever it has left.
-+generate()
++/* Is the last operation the only piece, and does it hold all @size bytes? */
++static bool dwarf_expr__is_whole_piece(Dwarf_Op *expr, size_t exprlen, uint8_t size)
 +{
-+	local i j n k=0 pat round nparams t ty val val2 uses decl args locals params margs
-+	local main_calls=
-+	local -a argv
-+
-+	cat > "$src" <<-'EOF'
-+	#define AI static inline __attribute__((always_inline))
-+	#define NI __attribute__((noinline))
-+	#define USE(x) __asm__ volatile("" : : "g"(x))
-+	struct pr { long a, b; };
-+	struct pi { int a, b; };
-+	volatile long hits;
-+	NI long step(long n) { __asm__ volatile("" : "+r"(n)); return n + 1; }
-+	NI void clobber(void) { __asm__ volatile("" : : : "memory"); }
-+	/*
-+	 * 128K at the start of .text, so that the inline sites of a PIE lie
-+	 * beyond the load bias dwfl gives it, as in an arm64 vmlinux.
-+	 */
-+	__attribute__((section(".text.unlikely"), used))
-+	void pad(void) { __asm__ volatile(".skip 0x20000"); }
-+	EOF
-+	: > "$expect"
-+	: > "$vals"
-+
-+	for ((i = 0; i < nr_sites; i++)); do
-+		# Vary the parameter count, types, uses and inline body
-+		# independently of the pattern over its rounds of sites.
-+		if ((i < 128)); then
-+			pat=$((i % 8))
-+			round=$((i / 8))
-+		else
-+			pat=8
-+			round=$((i - 128))
-+		fi
-+		nparams=$((round % 4 + 1))
-+		decl= args= locals= params= uses= margs=
-+		argv=()
-+		for ((j = 0; j < nparams; j++)); do
-+			val=$(arg_value $k)
-+			case $pat in
-+			3)
-+				t=$(((round * 3 + j * 5) % 8))
-+				ty=${types[t]}
-+				# small constants, negative ones for signed types
-+				val=$(( (k * 37) % 200 - (t < 4 ? 100 : 0) ))
-+				argv+=("($ty)$val")
-+				printf -v val '%016x' "$val"
-+				echo "f_$i $j val ${sizes[t]} $val" >> "$expect"
-+				;;
-+			4)
-+				ty="long *"
-+				argv+=("(long *)&tgt[$k]")
-+				echo "f_$i $j ptr 8 $val" >> "$expect"
-+				;;
-+			5)
-+				ty="long *"
-+				locals+="	long l$j = (long)vals[$k];"$'\n'
-+				locals+="	__asm__ volatile(\"\" : \"+m\"(l$j));"$'\n'
-+				argv+=("&l$j")
-+				echo "f_$i $j ptr 8 $val" >> "$expect"
-+				;;
-+			6)
-+				echo "0x${val}UL," >> "$vals"
-+				k=$((k + 1))
-+				val2=$(arg_value $k)
-+				if ((j % 2)); then
-+					ty="struct pi"
-+					argv+=("(struct pi){ (int)vals[$((k - 1))], (int)vals[$k] }")
-+					echo "f_$i $j val 8 ${val2:8}${val:8}" >> "$expect"
-+				else
-+					ty="struct pr"
-+					argv+=("(struct pr){ (long)vals[$((k - 1))], (long)vals[$k] }")
-+					echo "f_$i $j pair 16 $val $val2" >> "$expect"
-+				fi
-+				val=$val2
-+				;;
-+			8)
-+				t=$(((round * 3 + j * 5) % 8))
-+				ty=${types[t]}
-+				argv+=("($ty)tgt[$k]")
-+				echo "f_$i $j val ${sizes[t]} $val" >> "$expect"
-+				;;
-+			7)
-+				t=$(((round * 3 + j * 5) % 8))
-+				ty=${types[t]}
-+				argv+=("($ty)**pp$j")
-+				margs+="${margs:+, }&tgtp[$k]"
-+				echo "f_$i $j val ${sizes[t]} $val" >> "$expect"
-+				;;
-+			*)
-+				t=$(((round * 4 + j * 5 + pat) % 9))
-+				if ((t == 8)); then
-+					ty="long *"
-+					argv+=("(long *)&tgt[$k]")
-+					echo "f_$i $j ptr 8 $val" >> "$expect"
-+				else
-+					ty=${types[t]}
-+					argv+=("($ty)vals[$k]")
-+					echo "f_$i $j val ${sizes[t]} $val" >> "$expect"
-+				fi
-+				;;
-+			esac
-+			echo "0x${val}UL," >> "$vals"
-+			k=$((k + 1))
-+			args+="${args:+, }${argv[j]}"
-+			decl+="${decl:+, }$ty p$j"
-+			if ((pat == 7)); then
-+				params+="${params:+, }long **pp$j"
-+			else
-+				params+="${params:+, }$ty a$j"
-+			fi
-+			((pat == 8)) && continue
-+			case $(((round * 3 + round / 4 + j) % 4)) in
-+			2)
-+				# of a struct, use one member only
-+				[[ $ty == struct* ]] && uses+="	USE(p$j.b);"$'\n' ||
-+							uses+="	USE(p$j);"$'\n'
-+				;;
-+			3)
-+				;;
-+			*)
-+				uses+="	USE(p$j);"$'\n'
-+				;;
-+			esac
-+		done
-+
-+		{
-+			echo "AI void f_$i($decl)"
-+			echo "{"
-+			if (((round / 4) % 2)); then
-+				echo "	hits += step($i);"
-+			else
-+				echo "	hits++;"
-+			fi
-+			printf '%s' "$uses"
-+			echo "}"
-+		} >> "${outdir}/funcs"
-+
-+		{
-+			case $pat in
-+			1)
-+				echo "NI void d_$i(void)"
-+				echo "{"
-+				for ((n = 0; n < nparams; n++)); do
-+					echo "	__typeof__(${argv[n]}) x$n = ${argv[n]};"
-+				done
-+				echo "	clobber();"
-+				echo "	f_$i($(arg_names x $nparams));"
-+				echo "}"
-+				;;
-+			2)
-+				echo "NI void d_$i($params)"
-+				echo "{"
-+				echo "	clobber();"
-+				echo "	f_$i($(arg_names a $nparams));"
-+				echo "}"
-+				;;
-+			7)
-+				echo "NI void d_$i($params)"
-+				echo "{"
-+				echo "	f_$i($args);"
-+				echo "}"
-+				;;
-+			5)
-+				echo "NI void d_$i(void)"
-+				echo "{"
-+				printf '%s' "$locals"
-+				echo "	clobber();"
-+				echo "	f_$i($args);"
-+				echo "}"
-+				;;
-+			*)
-+				echo "NI void d_$i(void)"
-+				echo "{"
-+				echo "	f_$i($args);"
-+				echo "}"
-+				;;
-+			esac
-+		} >> "${outdir}/drivers"
-+		if ((pat == 2)); then
-+			main_calls+="	d_$i($args);"$'\n'
-+		elif ((pat == 7)); then
-+			main_calls+="	d_$i($margs);"$'\n'
-+		else
-+			main_calls+="	d_$i();"$'\n'
-+		fi
-+	done
-+
-+	{
-+		echo "volatile unsigned long vals[] = {"
-+		cat "$vals"
-+		echo "};"
-+		echo "long tgt[] = {"
-+		cat "$vals"
-+		echo "};"
-+		echo "long *tgtp[] = {"
-+		for ((n = 0; n < k; n++)); do
-+			echo "&tgt[$n],"
-+		done
-+		echo "};"
-+		cat "${outdir}/funcs" "${outdir}/drivers"
-+		echo "int main(void)"
-+		echo "{"
-+		printf '%s' "$main_calls"
-+		echo "	return 0;"
-+		echo "}"
-+	} >> "$src"
++	if (exprlen < 2 || !size || expr[exprlen - 1].atom != DW_OP_piece ||
++	    expr[exprlen - 1].number < size)
++		return false;
++	for (size_t i = 0; i < exprlen - 1; i++) {
++		if (expr[i].atom == DW_OP_piece || expr[i].atom == DW_OP_bit_piece)
++			return false;
++	}
++	return true;
 +}
 +
-+# Turn the register names pfunct prints into gdb convenience variables.
-+gdb_regs()
-+{
-+	sed 's/%\{0,1\}\<\([a-z][a-z0-9]*\)\>/$\1/g' <<<"$1"
-+}
+ static uint8_t parameter__loc_size(const struct parameter *parm, const struct cu *cu)
+ {
+ 	uint16_t size = parm->type_byte_size ?: cu->addr_size;
+@@ -2128,7 +2186,8 @@ static bool dwarf_cu__frame_base_at(struct dwarf_cu *dcu, Dwarf_Addr pc,
+  */
+ static void parameter__decode_location(Dwarf_Attribute *attr, struct conf_load *conf,
+ 				       struct cu *cu, Dwarf_Die *die,
+-				       struct parameter *parm, Dwarf_Addr site_addr)
++				       struct parameter *parm, Dwarf_Addr site_addr,
++				       bool site_is_entry)
+ {
+ 	Dwarf_Addr base, start, end;
+ 	Dwarf_Op *expr, *entry_ops;
+@@ -2156,6 +2215,11 @@ static void parameter__decode_location(Dwarf_Attribute *attr, struct conf_load *
+ 		if (exprlen == 0)
+ 			continue;
+ 
++		size = parameter__loc_size(parm, cu);
++		/* A single piece that holds all of an inline parameter is it. */
++		if (site_addr && dwarf_expr__is_whole_piece(expr, exprlen, size))
++			exprlen--;
 +
-+# Print the gdb expressions for the words of a parameter of kind $2 at the
-+# location $1 printed by pfunct, one per line, or fail when the location
-+# cannot hold such a parameter.
-+gdb_exprs()
-+{
-+	local loc=$1 kind=$2 value
-+
-+	case "$loc" in
-+	"addr "*)
-+		value="(${loc#addr } + \$bias)"
-+		;;
-+	\*\(*\))
-+		value=${loc#\*(}
-+		value="*(unsigned long *)($(gdb_regs "${value%)}"))"
-+		;;
-+	*", "*)
-+		[[ $kind == pair ]] || return 1
-+		gdb_regs "${loc%%, *}"
-+		gdb_regs "${loc#*, }"
-+		return 0
-+		;;
-+	unavailable|"const "*|*fbreg*)
-+		return 1
-+		;;
-+	*)
-+		value="($(gdb_regs "$loc"))"
-+		;;
-+	esac
-+
-+	case $kind in
-+	val)
-+		echo "$value"
-+		;;
-+	ptr)
-+		echo "*(unsigned long *)($value)"
-+		;;
-+	pair)
-+		# Only memory holds a 16-byte value at a single location.
-+		[[ $loc == \** ]] || return 1
-+		echo "$value"
-+		echo "*(unsigned long *)(&$value + 1)"
-+		;;
-+	esac
-+}
-+
-+# Compare the low $3 bytes of the hex values $1 and $2.
-+same_value()
-+{
-+	local mask=-1
-+
-+	(($3 < 8)) && mask=$(( (1 << ($3 * 8)) - 1 ))
-+	(( (0x$1 & mask) == (0x$2 & mask) ))
-+}
-+
-+nr_checked=0
-+
-+run_accuracy_test()
-+{
-+	local mode=$1 obj btf sites gdbpy results line addr fn j loc kind size main
-+	local expr w word actual nr_found=0 nr_params=0 nr_located=0 nr_bad=0
-+	local -a words
-+	local -A site_of loc_of kind_of
-+
-+	shift
-+	obj=${outdir}/btf_inline_accuracy-${mode}
-+	btf=${obj}.btf
-+	sites=${obj}.sites
-+	gdbpy=${obj}.py
-+	results=${obj}.out
-+
-+	if ! $CC -g -O2 -w "$@" -o "$obj" "$src"; then
-+		error_log "FAIL: Could not compile $src with $CC $*"
-+		test_fail
-+	fi
-+
-+	if ! pahole --btf_features=default,inline --btf_encode_detached="$btf" "$obj"; then
-+		error_log "FAIL: Could not encode inline BTF for $obj"
-+		test_fail
-+	fi
-+
-+	pfunct --inline_sites --elf "$obj" "$btf" 2>/dev/null | grep ' f_[0-9]*(' > "$sites"
-+	# The link-time address of main, to find where a PIE is loaded.
-+	main=$(nm "$obj" | awk '$3 == "main" { print "0x" $1 }')
-+
-+	while read -r fn j kind size words; do
-+		kind_of[$fn.$j]=$kind
-+	done < "$expect"
-+
-+	# gdb stops at each site address BTF gives, moved to where the program
-+	# is loaded, and reads the claimed locations from the registers and
-+	# memory, without using DWARF.  It only uses DWARF to check that the
-+	# site is inside the inline: a site encoded at a wrong address would
-+	# read other values, or none.  A read that fails is reported, not
-+	# fatal, so later sites are still checked.
-+	cat > "$gdbpy" <<-'EOF'
-+	import gdb
-+
-+	def functions_at(pc):
-+	    names = []
-+	    try:
-+	        b = gdb.block_for_pc(pc)
-+	    except RuntimeError:
-+	        b = None
-+	    while b is not None:
-+	        if b.function is not None:
-+	            names.append(b.function.name)
-+	        b = b.superblock
-+	    return names
-+
-+	class Site(gdb.Breakpoint):
-+	    def __init__(self, addr, fn, params):
-+	        super().__init__("*%#x" % (int(addr, 16) + bias), internal=True)
-+	        self.fn, self.params = fn, params
-+
-+	    def stop(self):
-+	        print("S", self.fn)
-+	        pc = int(gdb.parse_and_eval("$pc"))
-+	        names = functions_at(pc)
-+	        # GCC can enter an inline at an empty range between instructions
-+	        # of its caller, which gdb before 18 leaves out of the inline:
-+	        # then the inline follows the site in the same function.
-+	        for a in range(pc + 1, pc + 64):
-+	            if self.fn in names:
-+	                break
-+	            later = functions_at(a)
-+	            if not later or not names or later[-1] != names[-1]:
-+	                break
-+	            if self.fn in later:
-+	                names.append(self.fn)
-+	        print("B %s %s" % (self.fn, ",".join(names) or "-"))
-+	        for j, exprs in self.params:
-+	            for w, expr in enumerate(exprs):
-+	                try:
-+	                    v = gdb.parse_and_eval("(unsigned long)(%s)" % expr)
-+	                    print("V %s %d %d %016x" % (self.fn, j, w, int(v) & (2**64 - 1)))
-+	                except gdb.error as e:
-+	                    print("E %s %d %s" % (self.fn, j, e))
-+	        return False
-+
-+	sites = [
-+	EOF
-+
-+	while read -r line; do
-+		addr=${line%% *}
-+		fn=${line#*] }
-+		fn=${fn%%(*}
-+		if [[ -n "${site_of[$fn]}" ]]; then
-+			error_log "FAIL: $mode: more than one inline site for $fn()"
-+			test_fail
-+		fi
-+		site_of[$fn]=$addr
-+		nr_found=$((nr_found + 1))
-+		echo "    (\"$addr\", \"$fn\", [" >> "$gdbpy"
-+		# The first bracketed field is the containing function and
-+		# section; the others are the parameter locations, in order.
-+		j=-1
-+		while read -r loc; do
-+			if ((j >= 0)); then
-+				loc_of[$fn.$j]=$loc
-+				if expr=$(gdb_exprs "$loc" "${kind_of[$fn.$j]}"); then
-+					echo "        ($j, [" >> "$gdbpy"
-+					while read -r w; do
-+						echo "            \"$w\"," >> "$gdbpy"
-+					done <<<"$expr"
-+					echo "        ])," >> "$gdbpy"
-+				fi
-+			fi
-+			j=$((j + 1))
-+		done < <(grep -o '\[[^]]*\]' <<<"$line" | sed 's/^\[//; s/\]$//')
-+		echo "    ])," >> "$gdbpy"
-+	done < "$sites"
-+
-+	cat >> "$gdbpy" <<-EOF
-+	]
-+	main = $main
-+	EOF
-+	cat >> "$gdbpy" <<-'EOF'
-+	try:
-+	    gdb.execute("starti")
-+	    bias = int(gdb.parse_and_eval("(unsigned long)&main")) - main
-+	    gdb.set_convenience_variable("bias", bias)
-+	    for s in sites:
-+	        Site(*s)
-+	    gdb.execute("continue")
-+	    print("RAN")
-+	except gdb.error as e:
-+	    print("NORUN", e)
-+	EOF
-+	gdb -batch -nx -x "$gdbpy" "$obj" > "$results" 2>&1
-+
-+	if ! grep -qx RAN "$results"; then
-+		info_log "$mode: skip: gdb could not run the test program"
-+		verbose_log "$(head -5 "$results")"
-+		return 0
-+	fi
-+	nr_checked=$((nr_checked + 1))
-+
-+	for fn in "${!site_of[@]}"; do
-+		grep -qx "S $fn" "$results" || continue
-+		if ! sed -n "s/^B $fn //p" "$results" | tr ',' '\n' | grep -qx "$fn"; then
-+			error_log "FAIL: $mode: the $fn() site at ${site_of[$fn]} is not in $fn(), but in: $(sed -n "s/^B $fn //p" "$results" | head -1)"
-+			nr_bad=$((nr_bad + 1))
-+		fi
-+	done
-+
-+	while read -r fn j kind size words; do
-+		nr_params=$((nr_params + 1))
-+		[[ -z "${site_of[$fn]}" ]] && continue
-+		loc=${loc_of[$fn.$j]}
-+		[[ $loc == unavailable ]] && continue
-+		nr_located=$((nr_located + 1))
-+		words=($words)
-+
-+		if [[ $loc == "const "* && $kind == val ]]; then
-+			printf -v actual '%016x' "${loc#const }"
-+			if ! same_value "$actual" "${words[0]}" "$size"; then
-+				error_log "FAIL: $mode: $fn() parameter $j is [$loc], expected 0x${words[0]} ($size bytes)"
-+				nr_bad=$((nr_bad + 1))
-+			fi
-+			continue
-+		fi
-+		if ! gdb_exprs "$loc" "$kind" >/dev/null; then
-+			error_log "FAIL: $mode: $fn() parameter $j ($kind, $size bytes) cannot be at [$loc]"
-+			nr_bad=$((nr_bad + 1))
-+			continue
-+		fi
-+		if ! grep -qx "S $fn" "$results"; then
-+			error_log "FAIL: $mode: the $fn() site at ${site_of[$fn]} was never reached"
-+			nr_bad=$((nr_bad + 1))
-+			continue
-+		fi
-+		if grep -q "^E $fn $j " "$results"; then
-+			error_log "FAIL: $mode: gdb could not read $fn() parameter $j at [$loc]: $(sed -n "s/^E $fn $j //p" "$results" | head -1)"
-+			nr_bad=$((nr_bad + 1))
-+			continue
-+		fi
-+		for w in "${!words[@]}"; do
-+			actual=$(awk -v f="$fn" -v j="$j" -v w="$w" \
-+				'$1 == "V" && $2 == f && $3 == j && $4 == w { print $5; exit }' "$results")
-+			((size < 8)) && word=$size || word=8
-+			if ! same_value "$actual" "${words[w]}" "$word"; then
-+				error_log "FAIL: $mode: $fn() parameter $j ($kind) at [$loc] has 0x$actual in word $w, expected 0x${words[w]}"
-+				nr_bad=$((nr_bad + 1))
-+				break
-+			fi
-+		done
-+	done < "$expect"
-+
-+	info_log "$mode: $nr_found of $nr_sites inline sites; $nr_located of their $nr_params parameters located and checked"
-+
-+	if ((nr_bad)); then
-+		error_log "FAIL: $mode: $nr_bad inaccurate parameter locations"
-+		test_fail
-+	fi
-+	# The checks above pass trivially if sites or locations go missing.
-+	if ((nr_found * 10 < nr_sites * 9)); then
-+		error_log "FAIL: $mode: only $nr_found of $nr_sites inline sites are in BTF"
-+		test_fail
-+	fi
-+	# Without DW_AT_entry_pc (e.g. clang) a site is the lowest address of
-+	# the inline, often ahead of its argument setup, so most parameters are
-+	# rightly unavailable there: only expect locations for most of them
-+	# when the compiler gives the entry.
-+	if ! readelf --debug-dump=info "$obj" 2>/dev/null | grep -q DW_AT_entry_pc; then
-+		info_log "$mode: no DW_AT_entry_pc, not checking how many parameters are located"
-+	elif ((nr_located * 2 < nr_params)); then
-+		error_log "FAIL: $mode: only $nr_located of $nr_params parameters have a location"
-+		test_fail
-+	fi
-+}
-+
-+generate
-+
-+compilers=()
-+CC=${CC:-gcc}
-+command -v "$CC" >/dev/null 2>&1 && compilers+=("$CC")
-+command -v clang >/dev/null 2>&1 && [[ "$CC" != clang ]] && compilers+=(clang)
-+if ((${#compilers[@]} == 0)); then
-+	info_log "skip: no C compiler available"
-+	test_skip
-+fi
-+
-+for CC in "${compilers[@]}"; do
-+	name=$(basename "${CC%% *}")
-+	run_accuracy_test "$name-fp" -fno-PIE -no-pie -fno-omit-frame-pointer
-+	run_accuracy_test "$name-nofp" -fno-PIE -no-pie -fomit-frame-pointer
-+	# A PIE has a load bias, both where gdb loads it and in dwfl.
-+	run_accuracy_test "$name-pie" -fPIE -pie -fno-omit-frame-pointer
-+done
-+
-+if ((nr_checked == 0)); then
-+	info_log "skip: gdb could not run any of the test programs"
-+	test_skip
-+fi
-+test_pass
+ 		/*
+ 		 * Expressions can have form
+ 		 * DW_OP_fbreg -40, DW_OP_stack_value ; or
+@@ -2170,22 +2234,65 @@ static void parameter__decode_location(Dwarf_Attribute *attr, struct conf_load *
+ 		had_stack_value = expr[exprlen - 1].atom == DW_OP_stack_value;
+ 		if (had_stack_value)
+ 			exprlen--;
++		/*
++		 * Conversions of the value that keep the bytes of an inline
++		 * parameter, e.g. clang's DW_OP_breg0 0, DW_OP_convert u64,
++		 * DW_OP_convert u32, DW_OP_stack_value for an int held in
++		 * rax, do not change it.
++		 */
++		while (site_addr && had_stack_value && exprlen > 1 &&
++		       dwarf_op__convert_keeps_value(attr, &expr[exprlen - 1],
++						     size, cu->addr_size))
++			exprlen--;
+ 		if (exprlen > 0) {
+ 			had_deref = expr[exprlen - 1].atom == DW_OP_deref ||
+ 				    expr[exprlen - 1].atom == DW_OP_deref_size;
+ 			if (had_deref)
+ 				exprlen--;
+ 		}
++		/*
++		 * Without DW_OP_stack_value the expression computes the
++		 * address of the value: after an explicit DW_OP_deref, e.g.
++		 * DW_OP_breg5 0, DW_OP_deref for a value at *(rdi), reading
++		 * it takes two loads, which an inline site location cannot
++		 * describe.
++		 */
++		if (site_addr && had_deref && !had_stack_value)
++			continue;
++		/*
++		 * A single expression, e.g. DW_OP_fbreg 16 for a struct in a
++		 * stack slot, claims to hold over the whole inline.  When the
++		 * site is only the lowest address of the inline, not its
++		 * DW_AT_entry_pc, the slot may not be written yet there: clang
++		 * can hoist an instruction of the inline above the stores of
++		 * its arguments.  Do not read such a parameter from memory.
++		 */
++		if (site_addr && !site_is_entry && start == 0 && end == (Dwarf_Addr)-1 &&
++		    exprlen == 1 && (had_deref || !had_stack_value) &&
++		    (expr->atom == DW_OP_fbreg ||
++		     (expr->atom >= DW_OP_breg0 && expr->atom <= DW_OP_breg31)))
++			continue;
+ 		if (exprlen == 0)
+ 			continue;
+ 
+ 		if (exprlen != 1) {
+-			parameter__multi_exprs(expr, selected, cu, exprlen, parm);
++			/*
++			 * Function parameters take the registers they are
++			 * passed in from the pieces of such an expression.  At
++			 * an inline site that only locates a value held whole
++			 * in a register pair; otherwise the expression computes
++			 * the value, or holds only some of it.
++			 */
++			if (!site_addr)
++				parameter__multi_exprs(expr, selected, cu, exprlen, parm);
++			else if (dwarf_expr__is_reg_pair(expr, exprlen,
++							 parm->type_byte_size,
++							 cu->addr_size))
++				parameter__record_loc_reg_pair(parm, expr[0].atom,
++							       expr[2].atom);
+ 			continue;
+ 		}
+ 
+-		size = parameter__loc_size(parm, cu);
+-
+ 		switch (expr->atom) {
+ 		case DW_OP_reg0 ... DW_OP_reg31:
+ 			if (selected)
+@@ -2244,6 +2351,14 @@ static void parameter__decode_location(Dwarf_Attribute *attr, struct conf_load *
+ 							    false);
+ 			break;
+ 		case DW_OP_addr:
++			/*
++			 * Only DW_OP_addr X, DW_OP_stack_value has the value X.
++			 * Without DW_OP_stack_value, or after DW_OP_deref, the
++			 * value is stored at X, which takes a load that an
++			 * inline site location cannot describe.
++			 */
++			if (site_addr && (!had_stack_value || had_deref))
++				break;
+ 			if (selected)
+ 				parameter__record_loc_const(parm, expr->number, cu->addr_size,
+ 							    false, true);
+@@ -2271,7 +2386,8 @@ static void parameter__decode_location(Dwarf_Attribute *attr, struct conf_load *
+ 
+ static struct parameter *parameter__new(Dwarf_Die *die, struct cu *cu, struct conf_load *conf,
+ 					struct ftype *ftype, int param_idx,
+-					bool decode_location, Dwarf_Addr site_addr)
++					bool decode_location, Dwarf_Addr site_addr,
++					bool site_is_entry)
+ {
+ 	struct parameter *parm = tag__alloc(cu, sizeof(*parm));
+ 
+@@ -2328,7 +2444,8 @@ static struct parameter *parameter__new(Dwarf_Die *die, struct cu *cu, struct co
+ 			parameter__record_attr_const_value(&attr, cu, parm);
+ 		parm->has_loc = dwarf_attr(die, DW_AT_location, &attr) != NULL;
+ 		if (parm->has_loc)
+-			parameter__decode_location(&attr, conf, cu, die, parm, site_addr);
++			parameter__decode_location(&attr, conf, cu, die, parm, site_addr,
++						   site_is_entry);
+ 	}
+ 
+ 	return parm;
+@@ -2348,7 +2465,7 @@ static int formal_parameter_pack__load_params(struct formal_parameter_pack *pack
+ 			continue;
+ 		}
+ 
+-		struct parameter *param = parameter__new(die, cu, conf, NULL, -1, false, 0);
++		struct parameter *param = parameter__new(die, cu, conf, NULL, -1, false, 0, false);
+ 
+ 		if (param == NULL)
+ 			return -1;
+@@ -2389,17 +2506,20 @@ static struct formal_parameter_pack *formal_parameter_pack__new(Dwarf_Die *die,
+  * emits for an inline entered between instructions of the caller, and
+  * otherwise fall back to the start address.
+  */
+-static uint64_t inline_expansion__entry_addr(const struct inline_expansion *exp,
++static uint64_t inline_expansion__entry_addr(struct inline_expansion *exp,
+ 					     Dwarf_Die *die)
+ {
+ 	Dwarf_Addr entry, base, start, end;
+ 	ptrdiff_t offset = 0;
+ 
++	exp->site_is_entry = false;
+ 	if (!dwarf_hasattr(die, DW_AT_entry_pc) || dwarf_entrypc(die, &entry) != 0)
+ 		return exp->ip.addr;
+ 	while ((offset = dwarf_ranges(die, offset, &base, &start, &end)) > 0) {
+-		if ((start <= entry && entry < end) || entry == start)
++		if ((start <= entry && entry < end) || entry == start) {
++			exp->site_is_entry = true;
+ 			return entry;
++		}
+ 	}
+ 	return exp->ip.addr;
+ }
+@@ -2428,6 +2548,7 @@ static struct inline_expansion *inline_expansion__new(Dwarf_Die *die, struct cu
+ 		exp->ip.addr = 0;
+ 		exp->high_pc = 0;
+ 		exp->site_addr = 0;
++		exp->site_is_entry = false;
+ 		exp->nr_parms = 0;
+ 		INIT_LIST_HEAD(&exp->parms);
+ 
+@@ -2975,7 +3096,8 @@ static struct tag *die__create_new_parameter(Dwarf_Die *die,
+ {
+ 	struct parameter *parm = parameter__new(die, cu, conf, ftype, param_idx,
+ 					       ftype != NULL || exp != NULL,
+-					       exp != NULL ? exp->site_addr : 0);
++					       exp != NULL ? exp->site_addr : 0,
++					       exp != NULL && exp->site_is_entry);
+ 
+ 	if (parm == NULL)
+ 		return NULL;
+diff --git a/dwarves.h b/dwarves.h
+index 7edfa70..cf284be 100644
+--- a/dwarves.h
++++ b/dwarves.h
+@@ -875,6 +875,7 @@ struct inline_expansion {
+ 	size_t		 size;
+ 	uint64_t	 high_pc;
+ 	uint64_t	 site_addr;	/* where execution enters the inline */
++	bool		 site_is_entry;	/* site_addr is DW_AT_entry_pc */
+ 	struct list_head parms;
+ 	struct function	 *function;
+ 	uint16_t	 nr_parms;
 -- 
 2.56.0
 
