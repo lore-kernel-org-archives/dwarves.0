@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797193586;
-	b=wJzjuAzBX4LEymKZ40CHHC6nv+LILf0wIbI2jchdmaIMhzAM8/EiIiBxJBqIooeYUvCf
-	 ER24Wuq38ZRtkloVWvFbCM0Ny8WpUn8qZswVa1reZcRwGg4SUN946dgFgZdufLxBOhKHq
-	 ux1kzO8JNXE/Hkd2IP4AXb7y1Qmq38ybRO4B0M6AkzJWEYAVeD1chLMA6CJlJ+yfpIicF
-	 9hBzfllD3VtNnpyQRD31Xl8ajhYXRs/B+v2mcXON1h2agnGOoRrU5fdwh1bGCc2CzC4QW
-	 SrI1cwDCjE+e1Dj2MpSwpn3+wuvTqRkHZwFaPGWUgXbGUl59D/5/UeFSVyvOUj0DN6g==
+	t=1797193589;
+	b=V9wILzAw4PQlyWEf4dvRVdAeT/H4lVS+NDZQbsY0q6rD5bu2ykV7kmP3Pmon0aXP5tXo
+	 OHQKBtfeXxbLTrx9b4Oc+SuZpobzcdV9WXNVQjBwtFQRnVOA+BDg+h1gPWuaAQLM/KQGA
+	 QReKyuommFGS1NdMjnWe1+DTFoByuBIKxe77SKOGHai0mEO9may68z7DMEv9id9XLAV7I
+	 vQpEiIKAb44Mw8cv+vm+ElE/5OL7Zga3tSN0Mkosq2bSFliqyPdv5O8P+6QnF2AOYwgsT
+	 9O0aUsNL+UONPlzFPqz0gtFTujJlu7Q9bRx6MRv2t0r77U+rw8rTiw8WEMXmGPn1tzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797193586;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797193589;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=upBZJlQH8IEbM8hcc+bDXUFALKSOamzBH5h3yfR1Uxo=;
-	b=oA594/5Voa2zlordKEdLeRVFMUUT17p3hR/V6pxmVvh0Q606hV3eM+muBGwQnFJPrG1M
-	 hrNUWwKfNmgF57eCrxnW1MCDtBTOb47khSDgHbrA3JcDKxcqbRkYjXp2Nwy4CbLsU8q5x
-	 td5DkRewyWA9XeLOI1RzBbMuJ1jWFjV7KF26ejbBc2W8DwGoJR6KZJporpCZCaGoHwox0
-	 3hugNg3m2jfe4nqbrG7q3Z9MKiC6z0swZgNVK+O8xKW8g+H99cvZkkJ5r0RWmjUCgdAS1
-	 pMDBVQu9Asx5BrVX2SFSnxFsOoxx/2rsKDci6xaGPgTirUXuL91zjc1dAVvTEo8Tvww==
+	bh=zs/FSjASxSksjyCtt1qKmhjiytXxoOfRvkl8CLArTcE=;
+	b=r8rkRkJNSkTFXmPkgOW5ggVEVJ0ySRRYc3lk+NLDJQjwnba4gnlX525La0Iknf03Ymw1
+	 YFnPJ5dxptXAHyX6hv4/4hKvk3KX5ps5dB0cpE6jOqmifwCoHx71Nt8MaEsGXXiP6fOqP
+	 P9lcq5G7+IuzzBFcxhHmhO2GxWRQeJxGBT3t86c5UWX21h2BgQTBjCTBxzBXOCwV2WzRD
+	 pfemjLBboRy75zWhjd2bdopQtGeIv652YFBZ9G6Cs9vgi7K7SFRI/4HbwFrkQBYqmYzBE
+	 aRDZ/dYfsufSMkouWWzsWambBCdxEDobHwnmOVvK8DzuSk/S53JwORLcerIu24+GcUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C6b9V4Ok;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i/eoGP+d";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FCFC606A31D
-	for <dwarves@vger.kernel.org>; Sun, 13 Dec 2026 20:26:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 458D6606A31D
+	for <dwarves@vger.kernel.org>; Sun, 13 Dec 2026 20:26:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C6b9V4Ok
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6A281F01562;
-	Sun, 13 Dec 2026 20:26:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i/eoGP+d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F41581F01562;
+	Sun, 13 Dec 2026 20:26:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797193586;
-	bh=upBZJlQH8IEbM8hcc+bDXUFALKSOamzBH5h3yfR1Uxo=;
+	s=k20260515; t=1797193589;
+	bh=zs/FSjASxSksjyCtt1qKmhjiytXxoOfRvkl8CLArTcE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C6b9V4Ok6CGGFglQ071XG/lvDx5ZGZM7qtwP8uSO8TP8B7eshMRcrCi4cooOPfxB3
-	 SFu6yeEQnNlDT0KOBtDUHVS5QaLnEVlXxNwqnZiyy9CpgIdS6JNsikvbhDmDz4MkTR
-	 1GpKSBYHzBxj82RYe+HRXw6/V+T9dgQlY0IEc3FCHGlclCHRf6rhb5K88ByTjuANtc
-	 2o/9f4zbldEQ8iqHFA+h542Jl/RKzPIsNn2cecIATZf4TuPYte4F6tIXE3dGQTM+ef
-	 7zV44bJvLrqMLPcgMnX/jDWl8KLA8AkPYx6eUU27ZoTTkBdJd4LKZVq7Fk2jSbWYr+
-	 pSOnFvdpeftcQ==
+	b=i/eoGP+dAHzdvPzTWmpuOrhN9OGsDQkXQxDSSJ7QEKYQ6Bs1dIuccsIQBWwWJddHu
+	 YyhMTVfdKsX7b7T4+hv1oK0hM5nkg4sNBiDM1/pBDfaj3+qM9XCBFn9sU3efZ4f2ix
+	 OMq+1FGcNrOFNHAn9owhQ/FecaR7ohB0/YV5HaLEpFvdVoeFRh/fuyleoXDqug3EX+
+	 MPcqBirlMDZEgz8yE8J0Ukc2cZWsuwxJjQztVx0akEo9o39l9J95oae0KiTVGQamE8
+	 lSyyQjlS++wyUKWEen1WzDQNS/zDjS30HTl+7GESSaZm2aQ0hMpMNepftly+PpKWy3
+	 m/W5Qo2HyIAeA==
 From: Arnaldo Carvalho de Melo <acme@kernel.org>
 To: Alan Maguire <alan.maguire@oracle.com>
 Cc: Jiri Olsa <jolsa@kernel.org>,
 	Clark Williams <williams@redhat.com>,
 	dwarves@vger.kernel.org,
 	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Stephen Brennan <stephen.s.brennan@oracle.com>,
-	Alan Maguire <almagui@kernel.org>,
 	Arnaldo Carvalho de Melo <acme@redhat.com>
-Subject: [PATCH v1 2/6] tests: Fall back to DWARF4 when readelf cannot read the DWARF5 fixture
-Date: Sun, 13 Dec 2026 17:26:06 -0300
-Message-ID: <20261213202610.15140-3-acme@kernel.org>
+Subject: [PATCH v1 3/6] tests: Accept a stack parameter location
+Date: Sun, 13 Dec 2026 17:26:07 -0300
+Message-ID: <20261213202610.15140-4-acme@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261213202610.15140-1-acme@kernel.org>
 References: <20261213202610.15140-1-acme@kernel.org>
@@ -65,51 +63,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The composite-location subtest added in 9722a4b6ca771c28 builds its
-fixture with -gdwarf-5 and fails the test if readelf cannot dump it.
-Clang emits DW_FORM_strx1/addrx (37/27) there, which EL8/EL9 readelf
-(2.30/2.35) exits 1 on ("Unrecognized form: 37") even though the DWARF
-is valid, before pahole ever runs.
+The fallback check only takes a register number, which is what DWARF gives
+for an x86_64 inline parameter.  Where the ABI passes the argument on the
+stack, as i386 does, pfunct renders the same parameter as a frame-pointer
+offset and the test fails:
 
-Try DWARF5 first, as upstream, and fall back to DWARF4 only when
-readelf fails on it: DWARF4 still emits the DW_OP_piece location in
-forms old readelf parses, so the subtest still runs on EL. Warn under
-VERBOSE when falling back, and skip this subtest only if readelf
-reads neither version.
+  $ pfunct --inline_sites btf_inline.btf
+  0 [.text +0] scale(int value [*(fbreg)], int factor [const 0x2])
 
-Fixes: 9722a4b6ca771c28 ("btf_encoder: skip variables with composite DWARF locations")
-Cc: Stephen Brennan <stephen.s.brennan@oracle.com>
-Cc: Alan Maguire <almagui@kernel.org>
+Accept that form next to the register number.  Nothing else is let in: the
+pattern still rejects anything that is neither.  The ELF-resolved check
+below it needs no change, pfunct keeps the stack rendering there too.
+
+Fixes: 5ed045f621a87e79 ("tests: Validate inline BTF encoding")
+Cc: Alan Maguire <alan.maguire@oracle.com>
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 ---
- tests/btf_datasec.sh | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ tests/btf_inline.sh | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/tests/btf_datasec.sh b/tests/btf_datasec.sh
-index ed3c1a7c43332ef6..d5ea8c9913e5ad9d 100755
---- a/tests/btf_datasec.sh
-+++ b/tests/btf_datasec.sh
-@@ -216,9 +216,18 @@ if ! "$CLANG" -g -gdwarf-5 -O2 -fPIC -shared -o "$bin" "$src"; then
+diff --git a/tests/btf_inline.sh b/tests/btf_inline.sh
+index 51ea199e0a467c9f..0f93f0d164a871e7 100755
+--- a/tests/btf_inline.sh
++++ b/tests/btf_inline.sh
+@@ -113,9 +113,12 @@ if ! pfunct --all --format_path=btf "$btf" 2>/dev/null | grep -Fq "inline int co
  	test_fail
  fi
  
-+# Prefer DWARF5, but old readelf (EL8 2.30, EL9 2.35) exits 1 on its
-+# indexed forms (37/27) despite valid DWARF; DWARF4 still emits the
-+# DW_OP_piece location in forms it parses, so fall back to DWARF4.
- if ! dwarf=$(LC_ALL=C readelf --debug-dump=info --wide "$bin"); then
--	error_log "FAIL: could not read split variable fixture DWARF"
--	test_fail
-+	verbose_log "WARNING: readelf cannot read DWARF5 indexed forms (37/27), falling back to DWARF4"
-+	if ! "$CLANG" -g -gdwarf-4 -O2 -fPIC -shared -o "$bin" "$src" ||
-+	   ! dwarf=$(LC_ALL=C readelf --debug-dump=info --wide "$bin"); then
-+		# Built before pahole runs, so a readelf reading neither
-+		# version cannot verify the precondition: skip, not fail.
-+		info_log "Composite DWARF location: skipped (readelf cannot read the fixture DWARF)"
-+		test_pass
-+	fi
++# Without the ELF a parameter location is whatever DWARF says: a
++# register number on x86_64, a frame-pointer offset where the ABI
++# passes it on the stack, as i386 does here.
+ if ! inline_sites=$(pfunct --inline_sites "$btf" 2>/dev/null) ||
+-	   ! grep -Eq 'scale\(int value \[reg[0-9]+\], int factor \[const 0x2\]\)' <<<"$inline_sites"; then
+-	error_log "pfunct did not render a fallback register name for an inline parameter"
++	   ! grep -Eq 'scale\(int value \[(reg[0-9]+|\*[(]fbreg(\+[0-9]+)?[)])\], int factor \[const 0x2\]\)' <<<"$inline_sites"; then
++	error_log "pfunct did not render a fallback location for an inline parameter"
+ 	test_fail
  fi
  
- # Only check BTF when the compiler actually emitted a composite location
 -- 
 2.56.0
 
