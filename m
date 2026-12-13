@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797193583;
-	b=gvJl4sXA5zFFrEoCNc6HPgkaXI9fz6VFKHCpw2bsdRn4paIle5j5yZ+9EEKiWaZzAV98
-	 HvMJPJ9Z09+V/8O8nfz86njwUJ4ongcdIUDivF5bg5fMZNBYBxS+MEENa8KTsdiEdG4Mb
-	 jo7VgHXAkSWO4lrX98TxhctXjMuH0yu8fTV7n+at+8f/PjinBRYafpL7j6g/TF5UvMt63
-	 RP8GLZBnu37tPGBhkvL4p4g67Us45lHKmLSuleykc5pAY+vVMqi4bu1mRYgDftFm5mOHc
-	 szfBtnG8dkiLCVTlWGD4u6RM0LGTrREwiA2dXZhpdXo4s5oUXeEJFVFEZHaqvKjs9QA==
+	t=1797193586;
+	b=wJzjuAzBX4LEymKZ40CHHC6nv+LILf0wIbI2jchdmaIMhzAM8/EiIiBxJBqIooeYUvCf
+	 ER24Wuq38ZRtkloVWvFbCM0Ny8WpUn8qZswVa1reZcRwGg4SUN946dgFgZdufLxBOhKHq
+	 ux1kzO8JNXE/Hkd2IP4AXb7y1Qmq38ybRO4B0M6AkzJWEYAVeD1chLMA6CJlJ+yfpIicF
+	 9hBzfllD3VtNnpyQRD31Xl8ajhYXRs/B+v2mcXON1h2agnGOoRrU5fdwh1bGCc2CzC4QW
+	 SrI1cwDCjE+e1Dj2MpSwpn3+wuvTqRkHZwFaPGWUgXbGUl59D/5/UeFSVyvOUj0DN6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797193583;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797193586;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ZiWD2le2HIjqQ7NKo0JLdsFvh1gVlOezIOD+V8gZ0AM=;
-	b=1wYFaMj/BA1L5zAWIT2gA+Y9e33ST3Wm5miznvXJLkOAWtzfXiiR+An8TESwFyEkNY8Z
-	 cvMuGAedhQG5D7w+RxNjdGAecEmKtPysQtVCJH5XddT69JOoEiu+YJmQvrol5M39r3u87
-	 784C0iZxC0bVsgcz8qlPUQD9jpe+zQtgxKao97gmRhH9Mm2IgBQV8roS07jsAEO84NbJ0
-	 pT+r+P8+DkVIU/smt/sW2pevVy9kjs0B6efW94anvccc5L74tKj5Dn+L78igKvE9zvrVD
-	 YPDDiKxkKNYgWUylV/8fTTpJd/9gtf44CnOnbDAv5TXiXfzlIlb90uMgbJ3Fe+GASZQ==
+	bh=upBZJlQH8IEbM8hcc+bDXUFALKSOamzBH5h3yfR1Uxo=;
+	b=oA594/5Voa2zlordKEdLeRVFMUUT17p3hR/V6pxmVvh0Q606hV3eM+muBGwQnFJPrG1M
+	 hrNUWwKfNmgF57eCrxnW1MCDtBTOb47khSDgHbrA3JcDKxcqbRkYjXp2Nwy4CbLsU8q5x
+	 td5DkRewyWA9XeLOI1RzBbMuJ1jWFjV7KF26ejbBc2W8DwGoJR6KZJporpCZCaGoHwox0
+	 3hugNg3m2jfe4nqbrG7q3Z9MKiC6z0swZgNVK+O8xKW8g+H99cvZkkJ5r0RWmjUCgdAS1
+	 pMDBVQu9Asx5BrVX2SFSnxFsOoxx/2rsKDci6xaGPgTirUXuL91zjc1dAVvTEo8Tvww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Y7o/emvz";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C6b9V4Ok;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 658AD606A31D
-	for <dwarves@vger.kernel.org>; Sun, 13 Dec 2026 20:26:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FCFC606A31D
+	for <dwarves@vger.kernel.org>; Sun, 13 Dec 2026 20:26:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7o/emvz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1410B1F01562;
-	Sun, 13 Dec 2026 20:26:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C6b9V4Ok
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6A281F01562;
+	Sun, 13 Dec 2026 20:26:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797193583;
-	bh=ZiWD2le2HIjqQ7NKo0JLdsFvh1gVlOezIOD+V8gZ0AM=;
+	s=k20260515; t=1797193586;
+	bh=upBZJlQH8IEbM8hcc+bDXUFALKSOamzBH5h3yfR1Uxo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y7o/emvzDT1QDWu4L2E7NliMYdZuiV/fZkTIe5CITwdtvzPXhztHketpByNGqUCqp
-	 3CFAni8olosb9NjqJPlJibk2baL4zgcXZVxPPJHNmcaa/AbM+ohNjgY5LxgEt7v5mm
-	 E+i6Q7rEbOcKaYK9bPwKt2Dt75/iV20/xqNCpuJZ619pN98EZzNJYQ0St6LxTSF/tx
-	 o9J9iDDiTx8nFVDyrHJSfEhpLHz+Rumxi+ciUW7ZCr1UBFqnlu2BRt6pAmc1w/jm4C
-	 D+5kk+FzYM44dHzKo2sloX6rjaKgsHkf/UeA3L5sVp3d6I1g/pdPziCmes2KueAcoW
-	 8n7PTCu2uqx6A==
+	b=C6b9V4Ok6CGGFglQ071XG/lvDx5ZGZM7qtwP8uSO8TP8B7eshMRcrCi4cooOPfxB3
+	 SFu6yeEQnNlDT0KOBtDUHVS5QaLnEVlXxNwqnZiyy9CpgIdS6JNsikvbhDmDz4MkTR
+	 1GpKSBYHzBxj82RYe+HRXw6/V+T9dgQlY0IEc3FCHGlclCHRf6rhb5K88ByTjuANtc
+	 2o/9f4zbldEQ8iqHFA+h542Jl/RKzPIsNn2cecIATZf4TuPYte4F6tIXE3dGQTM+ef
+	 7zV44bJvLrqMLPcgMnX/jDWl8KLA8AkPYx6eUU27ZoTTkBdJd4LKZVq7Fk2jSbWYr+
+	 pSOnFvdpeftcQ==
 From: Arnaldo Carvalho de Melo <acme@kernel.org>
 To: Alan Maguire <alan.maguire@oracle.com>
 Cc: Jiri Olsa <jolsa@kernel.org>,
 	Clark Williams <williams@redhat.com>,
 	dwarves@vger.kernel.org,
 	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Daniel Xu <dxu@dxuuu.xyz>,
+	Stephen Brennan <stephen.s.brennan@oracle.com>,
+	Alan Maguire <almagui@kernel.org>,
 	Arnaldo Carvalho de Melo <acme@redhat.com>
-Subject: [PATCH v1 1/6] btf_encoder: Keep kfunc set addresses in 64 bits
-Date: Sun, 13 Dec 2026 17:26:05 -0300
-Message-ID: <20261213202610.15140-2-acme@kernel.org>
+Subject: [PATCH v1 2/6] tests: Fall back to DWARF4 when readelf cannot read the DWARF5 fixture
+Date: Sun, 13 Dec 2026 17:26:06 -0300
+Message-ID: <20261213202610.15140-3-acme@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261213202610.15140-1-acme@kernel.org>
 References: <20261213202610.15140-1-acme@kernel.org>
@@ -64,96 +65,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An i386 build of pahole tags no kfunc at all when it encodes a 64-bit
-x86_64 vmlinux, while the same tree built for x86_64 does:
+The composite-location subtest added in 9722a4b6ca771c28 builds its
+fixture with -gdwarf-5 and fails the test if readelf cannot dump it.
+Clang emits DW_FORM_strx1/addrx (37/27) there, which EL8/EL9 readelf
+(2.30/2.35) exits 1 on ("Unrecognized form: 37") even though the DWARF
+is valid, before pahole ever runs.
 
-  $ ./pahole -J --btf_features=default,decl_tag_kfuncs \
-        --btf_encode_detached=out.btf vmlinux
-  $ bpftool btf dump file out.btf | grep -c "DECL_TAG 'bpf_kfunc'"
-  0	# built with the 32-bit toolchain, before
-  308	# same image and vmlinux, after
+Try DWARF5 first, as upstream, and fall back to DWARF4 only when
+readelf fails on it: DWARF4 still emits the DW_OP_piece location in
+forms old readelf parses, so the subtest still runs on EL. Warn under
+VERBOSE when falling back, and skip this subtest only if readelf
+reads neither version.
 
-Both the offset of a __BTF_ID__set8__ symbol into .BTF_ids and the offset
-of each __BTF_ID__func__ id are computed from st_value and from the
-section's sh_addr, which are kernel addresses, but through size_t and
-ptrdiff_t.  Do the arithmetic in uint64_t, where it is the size check
-that bounds the offset.
-
-Nothing changes for a 64-bit build: 319 kfuncs tagged before and after on
-the same vmlinux, and tests/btf_vmlinux.sh still passes.
-
-Fixes: 72e88f29c6f7e142 ("pahole: Inject kfunc decl tags into BTF")
-Cc: Daniel Xu <dxu@dxuuu.xyz>
+Fixes: 9722a4b6ca771c28 ("btf_encoder: skip variables with composite DWARF locations")
+Cc: Stephen Brennan <stephen.s.brennan@oracle.com>
+Cc: Alan Maguire <almagui@kernel.org>
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 ---
- btf_encoder.c | 20 +++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+ tests/btf_datasec.sh | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/btf_encoder.c b/btf_encoder.c
-index d76e102ed8273df5..c23b12e7e7cce4f7 100644
---- a/btf_encoder.c
-+++ b/btf_encoder.c
-@@ -2262,18 +2262,23 @@ out:
- }
+diff --git a/tests/btf_datasec.sh b/tests/btf_datasec.sh
+index ed3c1a7c43332ef6..d5ea8c9913e5ad9d 100755
+--- a/tests/btf_datasec.sh
++++ b/tests/btf_datasec.sh
+@@ -216,9 +216,18 @@ if ! "$CLANG" -g -gdwarf-5 -O2 -fPIC -shared -o "$bin" "$src"; then
+ 	test_fail
+ fi
  
- /* Returns if `sym` points to a kfunc set */
--static int is_sym_kfunc_set(GElf_Sym *sym, const char *name, Elf_Data *idlist, size_t idlist_addr)
-+static int is_sym_kfunc_set(GElf_Sym *sym, const char *name, Elf_Data *idlist, uint64_t idlist_addr)
- {
- 	void *ptr = idlist->d_buf;
- 	struct btf_id_set8 *set;
--	ptrdiff_t off;
-+	uint64_t off;
++# Prefer DWARF5, but old readelf (EL8 2.30, EL9 2.35) exits 1 on its
++# indexed forms (37/27) despite valid DWARF; DWARF4 still emits the
++# DW_OP_piece location in forms it parses, so fall back to DWARF4.
+ if ! dwarf=$(LC_ALL=C readelf --debug-dump=info --wide "$bin"); then
+-	error_log "FAIL: could not read split variable fixture DWARF"
+-	test_fail
++	verbose_log "WARNING: readelf cannot read DWARF5 indexed forms (37/27), falling back to DWARF4"
++	if ! "$CLANG" -g -gdwarf-4 -O2 -fPIC -shared -o "$bin" "$src" ||
++	   ! dwarf=$(LC_ALL=C readelf --debug-dump=info --wide "$bin"); then
++		# Built before pahole runs, so a readelf reading neither
++		# version cannot verify the precondition: skip, not fail.
++		info_log "Composite DWARF location: skipped (readelf cannot read the fixture DWARF)"
++		test_pass
++	fi
+ fi
  
- 	/* kfuncs are only found in BTF_SET8's */
- 	if (!strstarts(name, BTF_ID_SET8_PFX))
- 		return false;
- 
-+	/* st_value and sh_addr are kernel addresses, so keep this in 64 bits:
-+	 * a 32-bit build of pahole tagged no kfunc at all.  What bounds off
-+	 * now is the size check below.
-+	 */
- 	off = sym->st_value - idlist_addr;
--	if (off < 0 || (size_t)off + sizeof(*set) > idlist->d_size) {
-+	if (off > (uint64_t)idlist->d_size ||
-+	    (uint64_t)idlist->d_size - off < sizeof(*set)) {
- 		fprintf(stderr, "%s: symbol '%s' out of bounds\n", __func__, name);
- 		return false;
- 	}
-@@ -2331,7 +2336,7 @@ static int btf_encoder__collect_kfuncs(struct btf_encoder *encoder)
- 	Elf_Data *idlist = NULL;
- 	Elf_Scn *symscn = NULL;
- 	int symbols_shndx = -1;
--	size_t idlist_addr = 0;
-+	uint64_t idlist_addr = 0;
- 	int fd = -1, err = -1;
- 	int idlist_shndx = -1;
- 	size_t strtabidx = 0;
-@@ -2458,7 +2463,7 @@ static int btf_encoder__collect_kfuncs(struct btf_encoder *encoder)
- 		struct elf_function *elf_fn;
- 		unsigned int ranges_cnt;
- 		char *func, *name;
--		ptrdiff_t off;
-+		uint64_t off;
- 		GElf_Sym sym;
- 		bool found;
- 		unsigned int j;
-@@ -2483,12 +2488,13 @@ static int btf_encoder__collect_kfuncs(struct btf_encoder *encoder)
- 		ranges_cnt = gobuffer__nr_entries(&btf_kfunc_ranges);
- 		found = false;
- 		for (j = 0; j < ranges_cnt; j++) {
--			size_t addr = sym.st_value;
-+			uint64_t addr = sym.st_value;
- 
- 			if (ranges[j].start <= addr && addr < ranges[j].end) {
- 				found = true;
- 				off = addr - idlist_addr;
--				if (off < 0 || off + sizeof(*pair) > idlist->d_size) {
-+				if (off > (uint64_t)idlist->d_size ||
-+				    (uint64_t)idlist->d_size - off < sizeof(*pair)) {
- 					fprintf(stderr, "%s: kfunc '%s' offset outside section '%s'\n",
- 						__func__, func, BTF_IDS_SECTION);
- 					free(func);
+ # Only check BTF when the compiler actually emitted a composite location
 -- 
 2.56.0
 
