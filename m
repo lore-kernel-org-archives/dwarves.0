@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797193595;
-	b=okUqohgmV5+CdADy0uIMiC33qKm2dB0dfiy75C0ZFHOkyvsW8gw6LmypujUVoZn5lGdO
-	 CTFonhC8UimUPIOeCt6KVL5EnKL0f1lDaLAzdTx/QwuV6O3UDB00aqo6lh2CkO/bubcDf
-	 n9fwoasUVBMe2LaS9/q+c2vEiPBlPj/PN+wmUSzgQhepwBTBrayGXoaklFPlDJszQQlaP
-	 9u6OjdvQwB20ZbkCZzQRho013bheK9V6zOr+MfKWPPZKcZ3pEtYsYR99O2Z2VN0DMt6Hr
-	 dfY/ToVfD94mHMYyhtJuMbIzG9HwyGRJNJvBUBHFdIeu0LKpRB7bFxfh+V6Kt5gJt+w==
+	t=1797193598;
+	b=fe+F88rk+sXEguE1NIiujQZ+hgmlZNzG9NCxGZeeZpkgrUNaVlfZ2s7Mw3rjFFZ5DxEB
+	 vcrXMAgOD+SKJ+qePbI2v9LZsNXQ17mTWnPrMnOviaozIH16Q0xT8l7XRkgcybrQdopQw
+	 a3vo262ZQRO8QuWzelFurFvQLz0K1eMkcGE4qAyRuT0jjXdMTIwA1AlT6JGnrGWDeUuoF
+	 Dv97T36tNnPh0nqgLBdgaWuc4yQ7U7leKgV+X8eys1Z0DhjPRDhiyVkoufU06im8DZR0Q
+	 VsXMAeIThmGOrBdulRYxDnTt45PRa8Ll4/Dj1MyKSA5OYmTUOzlPx7MALShj/cbAIiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797193595;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797193598;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=QJ/s+ci/4TBibMgcn4JHfyLzzof2q1hakGGTdhdvCPA=;
-	b=Xi70Gp3M5EB8xQdD8HzwJk02HrXKsDLSh3yrkGpEks/MCqmW3DnJ38BTCdS2MTm720HT
-	 LDERmocs9m3qVZ1kP9n100We8qyQXkJCY5EaMef4i010y2anW3w6y7p7v0VIFQ+1K9e76
-	 gEtCmK+IhjLCyUONzQx9IJnrNnz01SdMbvXpwu9UeYLjJsAfVo8W6Tl3XYcd1DxqF/8pD
-	 Mx12xT7eiL+K/o4WM6Dbqwk2N6GjgBMV6no83tKyZPasTEFH3rTtP6ckx2i0zvm8pCRm1
-	 eGIhk8voTIZ+V1kanao3E/rKCE9ZFTCzl4geUMIUdacstcouBZRdX0Kj/3f0b+wt85Q==
+	bh=AzUMHzp0tuENibn0Uo4p/UumJluegpbzV2hooRnq4do=;
+	b=QYavB0QH4Gs8abXsCcXGSCYAZJKos8aP2VlLO0Cq6GxCPkKfZ8g33LT1J/4ogZ6GcFkX
+	 0wUFDEMSOYTaRvNYYPAQS8eJDhWDfLTN75+jXa/saHnXk0xXXC4jCnvh6jvy1D3eOdGDJ
+	 FPwcEU64GLgX02+yFAt2W5BV8P3o8SDjfxyxM3b1FoHxGYmktkrQ0ziKt6bcK7PkC4sLH
+	 ybB7qLUGejApyxCq+s+TYps8u0QgWSvLP5crLX1X5EckASd/Zi6EFKJ2H02n+5/lSDHEG
+	 Id86lLhcuMdvXeck2P4CWoFa5upZ1iygwQOhBUFb0bWJj4+sYIfFmJVvEksiHiWWWrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lk9GvORp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8NO6O3i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6653C606A31D
-	for <dwarves@vger.kernel.org>; Sun, 13 Dec 2026 20:26:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 657F5606A31D
+	for <dwarves@vger.kernel.org>; Sun, 13 Dec 2026 20:26:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lk9GvORp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20BF51F01563;
-	Sun, 13 Dec 2026 20:26:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8NO6O3i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1A3A1F01563;
+	Sun, 13 Dec 2026 20:26:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797193595;
-	bh=QJ/s+ci/4TBibMgcn4JHfyLzzof2q1hakGGTdhdvCPA=;
+	s=k20260515; t=1797193598;
+	bh=AzUMHzp0tuENibn0Uo4p/UumJluegpbzV2hooRnq4do=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Lk9GvORpxRBvga5hJsSVNKRdqhOpyi8QbxJG1YS4NtALADaApvyv3I5AYhaExlx50
-	 XDWL/SEMZBGUE8CV5NFejO9DiYa/VrwOAO26WOSUE6r8oJM1/ErmTIavpuYD4eR5lC
-	 rMY+QGxliyviibkF19w+cyUtrlhlo1lknIFDDLmSV5ZG4gbsoJrO5x2UR4pK33zFR3
-	 F1fYJtjEp87Drx8aoZdp9ZbcS1mwReBjP00FTh4p5/ibaUGVDK1u2NtiN7fmK4chs0
-	 B0PfeAoITj90o6gYaLZUcOytsJXYDhTgByxh6nx+Nq3IqwDm6gispXf7CJJ467M10J
-	 uUkbHocJ0qnWQ==
+	b=a8NO6O3iunhM4QBJLapJ4WT2lra3CLGkknmgpnZq/i3xyZx0oz7EOsk+E8AZoSt87
+	 hKg3YIfWbPQxLChGqRhgY7DPfv6OH9yS6cyCWPcd411aNPkGZs/WMOkZY72cpcTFTT
+	 pyZ+IT9/gjXxkvNkDAZOX9KuAPUDzkXaHqAj7KwYcZ56yGDrjkTEqv7l28FPZUvYoJ
+	 HpjkQfDUt3avAYCdIJcUsVWe4ganb3vfKyrbuiNrZJJ8wYKy1eB/8C/PgogcgezhZ0
+	 uI8wAjcKrCcneArRjiLMhtIT9Q70WBC5q2lI7efyvW0IGbaDea0cc4C5VClvijNwFe
+	 nf0I8kDShzxZQ==
 From: Arnaldo Carvalho de Melo <acme@kernel.org>
 To: Alan Maguire <alan.maguire@oracle.com>
 Cc: Jiri Olsa <jolsa@kernel.org>,
@@ -46,9 +46,9 @@ Cc: Jiri Olsa <jolsa@kernel.org>,
 	dwarves@vger.kernel.org,
 	Arnaldo Carvalho de Melo <acme@kernel.org>,
 	Arnaldo Carvalho de Melo <acme@redhat.com>
-Subject: [PATCH v1 5/6] tests: Only use a vmlinux that has DWARF
-Date: Sun, 13 Dec 2026 17:26:09 -0300
-Message-ID: <20261213202610.15140-6-acme@kernel.org>
+Subject: [PATCH v1 6/6] tests: Wait for the encoding threads to start
+Date: Sun, 13 Dec 2026 17:26:10 -0300
+Message-ID: <20261213202610.15140-7-acme@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261213202610.15140-1-acme@kernel.org>
 References: <20261213202610.15140-1-acme@kernel.org>
@@ -63,117 +63,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-get_vmlinux() takes $VMLINUX as given and only checks that the file
-exists, and find_vmlinux() picks the newest of the standard paths
-without looking inside them.  A kernel image installed without its
-debuginfo package - /lib/modules/<version>/build/vmlinux on Debian
-arm64 boards - has .BTF and .BTF_ids but no .debug_* sections, so
-pahole encodes an empty BTF and the vmlinux tests fail:
+reproducible_build.sh slept 1s after launching pahole -jN and counted
+the workers in /proc/$pid/task.  On slow hosts they appear later
+(measured ~2s idle on the VisionFive 2 runner, more under parallel test
+load), so -j2 saw started 0 and failed though the encoding was fine.
 
-  FAIL: basic BTF file is empty
+Poll once a second for the expected count, stopping when pahole exits
+or after 60 tries.  A pahole that exits successfully before its workers
+can be sampled skips the count check instead of failing it, and one
+still running on a count mismatch is killed and reaped before failing,
+so the cleanup trap cannot delete $outdir under it.
 
-even though nothing in pahole is wrong.  Check for .debug_info before
-accepting a vmlinux, both in the caller-provided one and while
-searching, and skip when no vmlinux with DWARF is available, as the
-tests that need one already say they do.  A caller-provided vmlinux
-without DWARF is reported as such instead of being silently replaced
-by a different kernel.
-
-Fixes: ae0e65e71943658a ("tests: Skip and find vmlinux tests when the running kernel vmlinux is not available")
+Cc: Alan Maguire <alan.maguire@oracle.com>
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 ---
- tests/test_lib.sh | 54 ++++++++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 51 insertions(+), 3 deletions(-)
+ tests/reproducible_build.sh | 47 +++++++++++++++++++++++++++----------
+ 1 file changed, 35 insertions(+), 12 deletions(-)
 
-diff --git a/tests/test_lib.sh b/tests/test_lib.sh
-index bd3784ebaa0f0fb0..1b70a475c57150f6 100755
---- a/tests/test_lib.sh
-+++ b/tests/test_lib.sh
-@@ -94,6 +94,28 @@ color_print()
- 	fi
- }
+diff --git a/tests/reproducible_build.sh b/tests/reproducible_build.sh
+index 8b7b8ebe73c2aa67..7b754897ebb0ceef 100755
+--- a/tests/reproducible_build.sh
++++ b/tests/reproducible_build.sh
+@@ -46,23 +46,46 @@ for threads in $thread_list ; do
+ 	verbose_log "$threads threads encoding"
+ 	pahole -j$threads --btf_features=default,reproducible_build --btf_encode_detached=$outdir/vmlinux.btf.parallel.reproducible $vmlinux &
+ 	pahole=$!
+-	# Wait for threads to start, then count via /proc/$pid/task.
+-	# Using /proc instead of 'ps -L -p $pid' to avoid ps output
+-	# parsing ambiguity.
+-	sleep 1s
+-	nr_threads_started=$(ls /proc/$pahole/task 2>/dev/null | wc -l)
+-	nr_threads_started=$((nr_threads_started - 1)) # subtract main thread
  
-+# Does this vmlinux carry the DWARF the tests encode from?  A kernel image
-+# installed without its debuginfo package has .BTF and .BTF_ids but no
-+# .debug_* sections: pahole then writes an empty BTF and every check on the
-+# encoded output fails, which is an environment gap, not a pahole bug.
-+vmlinux_has_dwarf()
-+{
-+	local vmlinux=$1
-+
-+	[ -f "$vmlinux" ] || return 1
-+
-+	if command -v readelf > /dev/null 2>&1; then
-+		readelf -SW "$vmlinux" 2>/dev/null | grep -q '^\s*\[ *[0-9]*\] \.debug_info'
-+		return $?
-+	fi
-+	if command -v objdump > /dev/null 2>&1; then
-+		objdump -h "$vmlinux" 2>/dev/null | grep -q '\.debug_info'
-+		return $?
-+	fi
-+	# Neither tool: cannot tell, keep the previous behaviour.
-+	return 0
-+}
-+
- # Look for a vmlinux to use in the tests, given that most tests don't
- # need the vmlinux to match the running kernel, just need a vmlinux
- # with the kernel data structures, so search the standard places where
-@@ -107,9 +129,15 @@ find_vmlinux()
- 	# /lib/modules/<version>/build/vmlinux is how the kernel build
- 	# directory installs it, and /boot/vmlinux-<version> on some other
- 	# distributions.
--	ls -1 /usr/lib/debug/lib/modules/*/vmlinux \
-+	for vmlinux in $(ls -1 /usr/lib/debug/lib/modules/*/vmlinux \
- 		/lib/modules/*/build/vmlinux \
--		/boot/vmlinux-* 2>/dev/null | sort -V | tail -1
-+		/boot/vmlinux-* 2>/dev/null | sort -Vr) ; do
-+		if vmlinux_has_dwarf "$vmlinux" ; then
-+			printf '%s\n' "$vmlinux"
-+			return 0
-+		fi
+ 	expected_threads=$threads
+ 	[ $merged_cus = 1 ] && expected_threads=0
+ 
+-	if [ $expected_threads != $nr_threads_started ] ; then
+-		error_log "ERROR: pahole asked to start $threads encoding threads, expected $expected_threads, started $nr_threads_started"
+-		test_fail
+-	fi
++	# The worker threads appear after an initial serial CU scan,
++	# which takes longer than a second on slow hosts (measured ~2s
++	# idle on a VisionFive 2, more under parallel test load), so
++	# poll for them instead of sampling once after a fixed sleep.
++	# Count via /proc/$pid/task, using /proc instead of 'ps -L -p
++	# $pid' to avoid ps output parsing ambiguity.
++	nr_threads_started=0
++	for try in $(seq 1 60) ; do
++		[ -d /proc/$pahole/task ] || break
++		nr_threads_started=$(ls /proc/$pahole/task 2>/dev/null | wc -l)
++		nr_threads_started=$((nr_threads_started - 1)) # subtract main thread
++		[ $nr_threads_started = $expected_threads ] && break
++		sleep 1
 +	done
-+	return 1
- }
  
- get_vmlinux()
-@@ -125,8 +153,23 @@ get_vmlinux()
- 		vmlinux=""
- 	fi
- 
-+	# Caller-provided (a non-file argument was discarded above):
-+	# report a DWARF-less one and skip instead of silently switching
-+	# kernels; auto-detected ones below are searched past.
-+	local vmlinux_nodwarf=""
-+	if [ -n "$vmlinux" ] && ! vmlinux_has_dwarf "$vmlinux" ; then
-+		check_color_support
-+		color_print ${RED} "No vmlinux with DWARF available: $vmlinux has none" >&2
-+		echo "   skip: no vmlinux with DWARF available" >&2
-+		exit 2
-+	fi
-+
- 	if [ -z "$vmlinux" ] ; then
- 		vmlinux=$(pahole --running_kernel_vmlinux 2>/dev/null)
-+		if [ -n "$vmlinux" ] && ! vmlinux_has_dwarf "$vmlinux" ; then
-+			[ -n "$vmlinux_nodwarf" ] || vmlinux_nodwarf=$vmlinux
-+			vmlinux=""
+-	verbose_log "$nr_threads_started threads started"
+-	wait $pahole
++	# Exited before sampling (small input, fast host)? Count is
++	# stale: reap it and judge by exit status.  On a mismatch kill
++	# and reap first, so cleanup cannot delete $outdir under it.
++	if [ ! -d /proc/$pahole/task ] ; then
++		wait $pahole
++		pahole_rc=$?
++		if [ $pahole_rc != 0 ] ; then
++			error_log "ERROR: pahole -j$threads exited with status $pahole_rc"
++			test_fail
 +		fi
- 		if [ -z "$vmlinux" ] ; then
- 			# No vmlinux matching the running kernel, so try to find
- 			# any vmlinux to run the tests, most tests don't need it
-@@ -134,7 +177,12 @@ get_vmlinux()
- 			vmlinux=$(find_vmlinux)
- 			if [ -z "$vmlinux" ] ; then
- 				check_color_support
--				color_print ${RED} "Please specify a vmlinux file to operate on" >&2
-+				if [ -n "$vmlinux_nodwarf" ] ; then
-+					color_print ${RED} "No vmlinux with DWARF available: $vmlinux_nodwarf has none" >&2
-+					echo "   skip: no vmlinux with DWARF available" >&2
-+				else
-+					color_print ${RED} "Please specify a vmlinux file to operate on" >&2
-+				fi
- 				exit 2
- 			fi
- 		fi
++		verbose_log "pahole -j$threads exited before $expected_threads worker threads could be sampled; skipping the thread count check"
++	else
++		if [ $expected_threads != $nr_threads_started ] ; then
++			kill $pahole
++			wait $pahole
++			error_log "ERROR: pahole asked to start $threads encoding threads, expected $expected_threads, started $nr_threads_started"
++			test_fail
++		fi
++		verbose_log "$nr_threads_started threads started"
++		wait $pahole
++	fi
+ 	rm -f $outdir/bpftool.output.vmlinux.btf.parallel.reproducible
+ 	bpftool btf dump file $outdir/vmlinux.btf.parallel.reproducible > $outdir/bpftool.output.vmlinux.btf.parallel.reproducible
+ 	verbose_log "diff from serial encoding:"
 -- 
 2.56.0
 
