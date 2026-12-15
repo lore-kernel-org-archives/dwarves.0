@@ -1,62 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=81.187.191.129
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797264513;
-	b=jO472KmaLXjeGl0acfGgkRuOf3YKgnzAufyhKNrYQSWLyksnrt1xW0b7s5sigh9L6dvU
-	 BHCs6huK1BDAoFzm3Cr4xV2tuwdEcjMzNA/q4mzJ8mAIk1rctld5rRMu6KbqLBXNL+8TF
-	 GwHpORlpK/4XqhydFhTCBw+tbFXaJDwuORseO8X8NEZI5xPP8gk9vEmDZ8BUxocDHzdZF
-	 ZekMSC0Z6ff4mOZSeyEfaqvg9omUo7OFDH+fbaFE9ty0w7VRDML20n/IR5yE19+1CmxHC
-	 S/d9ywGCT4W4/adRB4ugzM/JGAPsUbflHyb5zvkAAVtf+N3wAeB4SzTvj497NAEqLKw==
+	t=1797337270;
+	b=F5MWXUPpXIzvPNzZ9ZgjFqQwPUSaQEbALaZbXnmsIiLdsCu3UlGWaBfgU6fSv1//xTLl
+	 /SSKPYKXjzCOfwIjtVqlOhg4BVJ4/GQQI4qkI4TmYaZ0HcoTbiFeUjB7cwYIPJaThqRA7
+	 XZZRK9RDFoPMraGS1UBu4wzUj9FdK17J/P8DC0s74WOIhg2F2indAemQYYsnFb2CE3L41
+	 lb07i3MHT8000j+w0QhWgID/plL0p/iWiyf9wJAysalkehoO3a20Y07StTt+SNqk3Ebwu
+	 48SpYoEPc4AuqTXDTYW34bQ+77Xw6GWzAWPNDcfKiZoYUEivdrwqeOAYkdZQXohLD/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264513;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:In-Reply-To:References:
-	 Emacs:Date:Message-ID:User-Agent:MIME-Version:Content-Type:
-	 X-DCC--Metrics;
-	bh=LhP36PSUrehLX8FJXFMURkNz+2uZIahAYnBHpqLHO0U=;
-	b=tNpSS/hujNKiT9YTy13VWfJaaUSBK1zBtM6K3+o0OcUtm46vCk2F00mNPvcdx3fMvS/y
-	 0m2yAaD5uspsi/CODclrTtwwXKFP0KOI6ybtfIl/UIw/C45xn3GtmcU5w1xKA0LWr94DS
-	 fY437QcGBLT7K6fy1Feu/Gpb4kMZCEeh5RFc0qn7Kljht3aaKdYkrbPAkGANCjBXdC/Z7
-	 +AhfhgHzsELa+UiT5PBdaFO3HKlg51sVWZEZCq0zvGe42nq1v5+BAkN74Kp/8P6Zv/wk/
-	 gDDcYpykMTjaqUJZE7KzFUSHwnHrWxdrDayhxXkp6ETpY6SnEW4KIiSVYu18Rxz4sgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797337270;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=txRYRoT8KItnYhpTbGzJPJLc0wT09KD/+XNNvdODOFU=;
+	b=rxeqjDM8ERbHfcAa7YFzVkh08Jm8n8KoshXAs8HrdlprEVBtJPSxhuzBdL+/1IMlqk/r
+	 lPBZBmrTPYeH6TalgLuQTNVS9TMBjZJNEvSWm6jtl/4/MKZ0JosyVNxjux2VIYY5ABAIs
+	 uGDNl41HUBBr57PNv0W/7Hp8HUznfhKp6Nu6CjqHo43KjzNT57K+FWjDW7wgZkgiOj6vu
+	 ztdsfqZ+2rmureR96w1j2A5jcP0mkqrOYPwddGaFqPU7akbeDUMV3B2cF5m2VgBaUuwmi
+	 UCE3treSBCDrWhJQZTuBVpHWaNKQ+P02zKeT+obx8I/fjIzF5tCeciBjcH3XWjRbYOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=esperi.org.uk;
-	spf=pass smtp.mailfrom=esperi.org.uk;
-	arc=none smtp.remote-ip=81.187.191.129
-Received: from mail.esperi.org.uk (icebox.esperi.org.uk [81.187.191.129])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F6QOsPYr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F9A5606A32E
-	for <dwarves@vger.kernel.org>; Mon, 14 Dec 2026 16:08:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F9A5606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=esperi.org.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=esperi.org.uk
-Received: from loom (nix@sidle.srvr.nix [192.168.14.8])
-	by mail.esperi.org.uk (8.17.2/8.17.2) with ESMTPS id 6BEG8KKg004315
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Mon, 14 Dec 2026 16:08:21 GMT
-From: Nick Alcock <nix@esperi.org.uk>
-To: "Can H. Tartanoglu" <can@tartanoglu.com>
-Cc: <bpf@vger.kernel.org>, "Jose E. Marchesi" <jemarch@gnu.org>,
-        "David
- Faust" <david.faust@oss.qualcomm.com>,
-        "Bruce McCulloch"
- <bruce.mcculloch64@gmail.com>,
-        "Alexei Starovoitov" <ast@kernel.org>, <daniel@iogearbox.net>,
-        <andrii@kernel.org>, <eddyz87@gmail.com>, <memxor@gmail.com>,
-        <martin.lau@linux.dev>, <song@kernel.org>, <yonghong.song@linux.dev>,
-        <jolsa@kernel.org>, <emil@etsalapatis.com>, <ihor.solodrai@linux.dev>,
-        <alan.maguire@oracle.com>, <acme@kernel.org>, <nathan@kernel.org>,
-        <nsc@kernel.org>, <linux-kbuild@vger.kernel.org>,
-        <dwarves@vger.kernel.org>, <llvm@lists.linux.dev>
-Subject: Re: RFC: vmlinux BTF from clang -gbtf, stock lld and a libbpf tool
-In-Reply-To: <20261213085513.64b2f4e61a8e@tartanoglu.com>
-References: <20261121205803.b46d9bd1a88c@tartanoglu.com>
-	<87fqwmspyg.fsf@gnu.org> <87ecc6fjvy.fsf@esperi.org.uk>
-	<20261213085513.64b2f4e61a8e@tartanoglu.com>
-Emacs: ed  ::  20-megaton hydrogen bomb : firecracker
-Date: Mon, 14 Dec 2026 16:08:20 +0000
-Message-ID: <87h5gfq1zf.fsf@esperi.org.uk>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58840606A33F
+	for <dwarves@vger.kernel.org>; Tue, 15 Dec 2026 12:21:10 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F6QOsPYr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6970C1F01566;
+	Tue, 15 Dec 2026 12:21:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797337270;
+	bh=txRYRoT8KItnYhpTbGzJPJLc0wT09KD/+XNNvdODOFU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=F6QOsPYr61ciImeCdrWu//obfxoxaaGsVZUZmhlj14n9MJubWbjxAQUhdaL/3j+v9
+	 KUb3j1/QnlUrwg68DERvN0xxKdEf8qIeeuq9H9DbWjJQCCd9E8IgFRF12C+rzIjavi
+	 jvdu5/wfXlC3kYzMFj+c6TPvymS9V0T40MEI4uvOWpoLdGvW0KYRGBrONsGv9tzNKX
+	 43qc7HMgwu8kdb7yC+wV9Ll7nkDqpPyh+FoKHg/CgCpKfH6ieheq1Ar1zM1fW99tpr
+	 98r3j53KbRP3rHEM356qC1hrTK6UFExwvnmsuHEKP7WzWLtVkqeM8gfQg/KYY24sIt
+	 R2IODozpNYyRA==
+Message-ID: <7e74007e-042f-4476-acbe-13f811b1d55f@kernel.org>
+Date: Tue, 15 Dec 2026 12:21:06 +0000
 X-Mailing-List: dwarves@vger.kernel.org
 List-Id: <dwarves.vger.kernel.org>
 List-Post: <mailto:dwarves@vger.kernel.org>
@@ -66,53 +51,60 @@ List-Unsubscribe: <mailto:dwarves+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dwarves+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-DCC--Metrics: loom 1102; Body=23 Fuz1=23 Fuz2=23 rep=100%
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 0/6] Six fixes from the non-amd64 fleet runs
+To: Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Alan Maguire <alan.maguire@oracle.com>, dwarves@vger.kernel.org
+Cc: Jiri Olsa <jolsa@kernel.org>, Clark Williams <williams@redhat.com>,
+ Daniel Xu <dxu@dxuuu.xyz>, Stephen Brennan <stephen.s.brennan@oracle.com>
+References: <20261213202610.15140-1-acme@kernel.org>
+Content-Language: en-GB
+From: Alan Maguire <almagui@kernel.org>
+In-Reply-To: <20261213202610.15140-1-acme@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 13 Dec 2026, Can H. Tartanoglu said:
-
-> On Fri, Nov 27, 2026 at 02:07:13PM +0000, Nick Alcock wrote:
->> the deduplicator also
->> avoids emitting forwards unless no concrate definition is visible, and
->> by the time it emits anything it's already seen everything there is to
->> see.)
->
-> Nick, the e1000 case shows why it helps to keep the definition before
-> we get to dedup. The old compiler emitted only a forward declaration for
-> e1000_shadow_ram in e1000_hw.o, even though the definition was available
-> in that translation unit. After dedup the pointer referred to e1000e's
-> different struct of the same name.
-
-Yeah -- that's not a problem the libctf deduplicator has, since it
-always uses full structural equivalence when deduplicating: in the case
-above, each TU had a distinct struct, and libctf's deduplicator would
-not have unified them. (It only unifies a forward with some name with
-same-named structs found in other TUs if all structs with that name
-across the entire link have the same transitive definition, or are
-forwards.)
-
-> I've changed Clang [1] to retain pointee definitions by default on
-> non-BPF ELF targets. BPF keeps its pruning default. On separate kernel
-> compiles I now get full definitions for e1000_shadow_ram, ahci_cmd_hdr
-> and vring_used. I haven't checked all 132 forward-only types from the
-> original comparison [2] or rerun the kernel with this change.
+On 12/13/26 8:26 PM, Arnaldo Carvalho de Melo wrote:
+> Hi,
 > 
-> When a translation unit really has only a forward declaration and two
-> other units supply conflicting definitions, would you keep the forward
-> unresolved or diagnose the ambiguity at merge time?
+> One code fix and five test fixes from the toolsbuilder pahole fleet
+> runs on the i386, riscv64 and aarch64 runners, plus EL8/EL9 where the
+> old readelf cannot read DWARF5 indexed forms. Apart from the first,
+> they make the tests accept what those ABIs and toolchains emit, or
+> skip cleanly when the environment provides no DWARF vmlinux.
+> 
+> - btf_encoder: keep kfunc set addresses in 64 bits, so a 32-bit build
+>   tags kfuncs in a 64-bit vmlinux (0 tagged before, 308 after).
+> 
+> - tests: try DWARF5 first for the composite-location fixture and fall
+>   back to DWARF4 only when readelf exits 1 on it (EL8/EL9), warning
+>   under VERBOSE; skip only if readelf reads neither.
+> 
+> - tests: accept a stack parameter location in btf_inline.sh, which
+>   is what the i386 ABI emits (x86_64 uses a register).
+> 
+> - tests: accept unavailable inline parameter locations on riscv64,
+>   gated on uname -m, as gcc emits no location for scale() there.
+> 
+> - tests: only use a vmlinux that has DWARF (Alan Maguire's
+>   error-out tweak included), so DWARF-less images skip cleanly.
+> 
+> - tests: poll for the -jN encoding workers in reproducible_build.sh
+>   instead of sampling once after 1s (they appear at ~2s on rv).
+> 
+> Fleet-verified 2026-12-13: riscv64 Ok on rv and rv2, the i386 images
+> Ok, test 10 passes in almalinux:8/9 containers via the DWARF4
+> fallback, and tests 23/74 skip on alta, whose kernel has no DWARF
+> vmlinux. The full pahole suite passes on x86_64 as before.
+> 
+> Full disclosure: I worked these out with an LLM assistant, which ran
+> the i386, riscv64, aarch64 and EL reproductions, rebased the series
+> onto current master and drafted the messages; the diffs and numbers
+> were checked by hand.
+> 
+> Regards,
+> 
+> - Arnaldo
+>
 
-This is where the BTF concatenated-archive thing comes in handy. The
-libctf deduplicator emits a forward in the shared parent and structs
-with suitable definitions in each child TU (-> module) in which they are
-in scope. (The kernel-side wrapper that calls it would scan for such
-child dicts and complain about all types found in any of them, since all
-such types are necessarily ambiguously defined, and the kernel doesn't
-know what to do with them.)
-
-> I'm keeping the compiler work separate from the kernel questions about
-> post-optimization function signatures and final DATASEC offsets.
-
-Sensible! Among other things, it's entirely plausible that some users
-might want only the former, since the function signature stuff
-(particularly if combined with Alan's inline stuff) might hugely expand
-the BTF volume, so not everyone might want it.
+series applied, thanks!
