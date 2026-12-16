@@ -1,52 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.211.166.183
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797431597;
-	b=B4GnPVj9fJio2qysM+jX8gN/6FDAzx3dvRvfmKckwHCpwJrsgr0PIBoPM4SS+R+OPS+W
-	 xZSZSsQofl2munnwNO18SpVh30ZHsH+CzaMm65Ird3iCGVlNH8M/v7HepyP1J1Edx1T9n
-	 BADtWACMh/4sZ5WdqMZ7LEgTevYu3ANq8pHF9nPmn3ILLpO296pNOvxX4/IMoBW1EDXRQ
-	 MQuTWlEgwvM9QIXIKLRm1XGgrfhQ/pJGXHQK4WiT3oMMYV2MhhQb0cx5GcakxWWuXl83M
-	 h6/a+N2ZsgbIZ0u4EVGAT4B7CyIFsRnTXypMX0rhdKV5/SS/DfjqKTBCwH4t8soh6hg==
+	t=1797435467;
+	b=L2h0QMxERXMmPreXjvKhs6bU1P6O+pg7CivgNSn3YKKXrKX/Qgh/78TRj28SKYZJrbCJ
+	 ZPF1/WMMPpkp7rk2VPFaQ5V4Qik9Eb4/ry3sIzogwKY3Fu8um4Gnh+oNUSrRaVMeY1SuQ
+	 qnLhHHRxBKvehewuPO5/IcV4MOzu7JfZ2naex1eR3hqCkPiSWpygTiIANHKb62x9kOrB3
+	 XnYHF9CcQwYy/dinWPsWJ6vTWADiNd4Emok4enXrEv7fjV4zOIfutK+uxnduRN+M2xu7t
+	 jNAeeIELpeE72Ujr8rFKQO8gKuh8NvhybN72y6H+9gjCTal6Uln3byuTd3IsogbreNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797431597;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=gTM3HZXu/qWzjZjFLUR9C/n8vEPpPuAFDV7Gy2FR2Mk=;
-	b=C6+zUdE2imqxI/us4b2cW82DyW1qDbiNvEqy6L6V8WczE6l5IzQIIK7YWl7UkcVyqBL2
-	 pZ/Gj2Q7BsQcQX928acGARqQzIrdpyW6wgLsk/wNCFB34py/B/QsuHPVTqkUpoaOqO1OX
-	 2PtR5zDfDVdbihljIFrI/blLMhNcPFC5ihTjKGkHgqlNmcAAKuvQ3OhxIvllE9gWKjFuQ
-	 DVUY5iedMhdKmnJbgjrRii9sMqFZFXn60+iTmWsOZougs+lsDtllZOe1w5OiXxu0Rbh7X
-	 uR91qs6L22gHnJm7PS1hZJw/AHW0zD5Az5Sj1F9vUiQH0ryviZ/q//AFTU+tEJh/h0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435467;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=8Nadrgfx6hEQLUL8xjK436jW0Fd8936V1VUq6+J1hXs=;
+	b=HvjymoIa3gnTjTLGULXcZQ655aU5YOmtokJ6hXXzA7WN+KZgibP0drbx/j+KoSNvSr2D
+	 2AWPx+ShdDTxqZHLWMU1eLLsvl6FBxOhHh77NNVdr/3x7AM72mC3aEBPp+itXf70ZPEQT
+	 PUtT0puRe2JKPyog1jSx6TokMCPjBnwRkH14EinE+8RldJygGEle7tRtbQMHNQCXF15Df
+	 6OBA3z27cb6h6y1EStPi3Sgl/3kks1QEvctsBwYBsACMLdWrj+97n+9ZFgO1k33jRRK2O
+	 QzlUBolKsG+dEkJrzhM8TR7SkEVnFBdlKi+iwTb6kW4VsNnXZsuQKWqCMolOh4mFlHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gentoo.org;
-	spf=pass smtp.mailfrom=gentoo.org;
-	arc=none smtp.remote-ip=140.211.166.183
-Received: from smtp.gentoo.org (woodpecker.gentoo.org [140.211.166.183])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hguHW3hj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E34E8606A31D
-	for <dwarves@vger.kernel.org>; Wed, 16 Dec 2026 14:33:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E34E8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gentoo.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gentoo.org
-Received: from localhost (gentoo.cern.ch [IPv6:2001:1458:202:227::100:45])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: amadio)
-	by smtp.gentoo.org (Postfix) with ESMTPSA id 286C9342965;
-	Wed, 16 Dec 2026 14:33:16 +0000 (UTC)
-From: Guilherme Amadio <amadio@gentoo.org>
-To: dwarves@vger.kernel.org
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Guilherme Amadio <amadio@gentoo.org>
-Subject: [PATCH 2/2] CMakeLists.txt: Use GNUInstallDirs for all install destinations
-Date: Wed, 16 Dec 2026 15:32:45 +0100
-Message-ID: <20261216143245.307659-3-amadio@gentoo.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216143245.307659-1-amadio@gentoo.org>
-References: <20261216143245.307659-1-amadio@gentoo.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EAEF606A31D;
+	Wed, 16 Dec 2026 15:37:46 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hguHW3hj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 571C81F01562;
+	Wed, 16 Dec 2026 15:37:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797435466;
+	bh=8Nadrgfx6hEQLUL8xjK436jW0Fd8936V1VUq6+J1hXs=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=hguHW3hj1l3UimvWv0naPVJEay/gu9bZdkCJo2SMtlcRl5fp4AW3d/OSRL/0yQgFz
+	 7DOSmC7Anx93tC0ZU5ZrX3RbOo3xsKUGFMiREhtINsdvvGckO9nTEm9b6DdlL+rdyU
+	 TuIXgMBHct6rKut8+O7VjVI6rvWswg2G9XV3kRkWd1Y2NP90AcIXEiWYEQ2HGOrfxE
+	 5g301kTpoOQncyrybCUxDH9M+ztnjeuKkPyCP+XMJqneiWoswVlxHbe6Z1wqdi98km
+	 e2NqAhf3omwljvphjXr1TH2IpkPtOmkFS+ainPr70JozJ1baGSlpllWIGjfJ4dnc9C
+	 je3sBwQ980Fdw==
+Message-ID: <f41e29bd-205d-4fa0-bf95-c99e0d152e84@kernel.org>
+Date: Wed, 16 Dec 2026 15:37:43 +0000
 X-Mailing-List: dwarves@vger.kernel.org
 List-Id: <dwarves.vger.kernel.org>
 List-Post: <mailto:dwarves@vger.kernel.org>
@@ -56,60 +51,82 @@ List-Unsubscribe: <mailto:dwarves+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dwarves+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH dwarves v1 1/2] dwarf_loader: Support in-memory return
+ values for s390
+To: Maxim Khmelevskii <max@linux.ibm.com>
+Cc: acme@kernel.org, alan.maguire@oracle.com, dwarves@vger.kernel.org,
+ iii@linux.ibm.com, linux-debuggers@vger.kernel.org
+References: <20261122210636.2896891-5-max@linux.ibm.com>
+ <82856b19-e0b4-4f96-aea1-118172d36528@kernel.org>
+ <14d379d7-7e76-4039-aaed-c208f90556f6@linux.ibm.com>
+Content-Language: en-GB
+From: Alan Maguire <almagui@kernel.org>
+In-Reply-To: <14d379d7-7e76-4039-aaed-c208f90556f6@linux.ibm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The programs, headers, man pages and runtime files are installed into
-absolute paths made from CMAKE_INSTALL_PREFIX. Thus the
-CMAKE_INSTALL_<dir> variables of GNUInstallDirs have no effect on them,
-and "cmake --install --prefix" moves only the libraries.
+On 12/15/26 3:09 PM, Maxim Khmelevskii wrote:
+> On 05/12/2026 16:50, Alan Maguire wrote:
+>>> The s390 ABI returns any aggregate and scalars larger than 8 bytes, such
+>>> as __int128, in a return value buffer allocated by the caller.
+>>> This buffer's address is treated like a "hidden argument" and passed
+>>> by the caller in %r2. The function's first parameter is passed in %r3.
+>>>
+>>> Without this change pahole skips such functions and with "--verbose"
+>>> prints a message like this:
+>>>
+>>> <function> : skipping BTF encoding of function due to unexpected register usage for parameter
+>>>
+>>> Set the first parameter register index (reg_idx) to the proper value.
+>>> Move function's return type resolution before parameters
+>>> are analyzed, because the analysis depends on the return type.
+>>>
+>>> Although param_loc_supported is not set for s390, calculate
+>>> the reg_idx in function__match_clang_parameter_locations in case
+>>> the flag is enabled in the future.
+>>>
+>>> The change affects only s390.
+>>>
+>>> Signed-off-by: Maxim Khmelevskii <max@linux.ibm.com>
+>>> Reviewed-by: Ilya Leoshkevich <iii@linux.ibm.com>
+>> Thanks for these changes! AI review flagged an issue that
+>> vector and complex types weren't handled and suggested this
+>> as a fix:
+>>
+>>
+>> --- a/dwarf_loader.c
+>> +++ b/dwarf_loader.c
+>> @@ -4131,9 +4131,18 @@ static bool tag__is_aggregate(const struct tag *type)
+>>
+>>   static bool s390x__ret_in_memory(const struct tag *type, const struct cu *cu)
+>>   {
+>> +       /* Vector ABI: vectors of up to 16 bytes are returned in %v24. */
+>> +       if (tag__is_vector(type))
+>> +               return tag__size(type, cu) > 16;
+>> +
+>>          if (tag__is_aggregate(type))
+>>                  return true;
+>>
+>> +       /* Complex types are always returned in memory. */
+>> +       if (tag__is_base_type(type, cu) &&
+>> +           tag__base_type(type)->float_type == BT_FP_CMPLX)
+>> +               return true;
+>> +
+>>          return tag__size(type, cu) > 8;
+>>   }
+>>
+>> Given that the changes you have fix all other cases, I'd be happy
+>> to deal with that as a followup (if it's even needed, these aren't
+>> types we're going to run into in the kernel much), but just wanted to
+>> check in case you did want to roll it in for completeness.
+> 
+> Thanks for the positive reply! I think vectors and complex types should not be included in this patch and here is why:
+> 
+>  - Current patch does not define code paths for a case without any usage.
+> 
+>  - Current patch does not change the logic from what it was before for vectors and complex types. The same error appears as before.
 
-Use the GNUInstallDirs variables, which are relative to the prefix.
-Their default values give the same paths as before.
+Yep, that's reasonable. Series applied, thanks!
 
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Guilherme Amadio <amadio@gentoo.org>
----
- CMakeLists.txt | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
-
-diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 62a076b..b381c28 100644
---- a/CMakeLists.txt
-+++ b/CMakeLists.txt
-@@ -223,24 +223,23 @@ add_executable(syscse ${syscse_SRCS})
- target_link_libraries(syscse dwarves)
- 
- install(TARGETS codiff ctracer dtagnames pahole pdwtags
--		pfunct pglobal prefcnt scncopy syscse RUNTIME DESTINATION
--		${CMAKE_INSTALL_PREFIX}/bin)
-+		pfunct pglobal prefcnt scncopy syscse RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
- install(TARGETS dwarves dwarves_emit dwarves_reorganize
- 		LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR} ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
- install(FILES dwarves.h dwarves_emit.h dwarves_reorganize.h
- 	      dutil.h gobuffer.h list.h rbtree.h
- 	      btf_encoder.h config.h ctf.h
- 	      elfcreator.h elf_symtab.h hash.h libctf.h
--	DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dwarves/)
--install(FILES man-pages/pahole.1 DESTINATION ${CMAKE_INSTALL_PREFIX}/share/man/man1/)
--install(FILES man-pages/pfunct.1 DESTINATION ${CMAKE_INSTALL_PREFIX}/share/man/man1/)
-+	DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/dwarves)
-+install(FILES man-pages/pahole.1 DESTINATION ${CMAKE_INSTALL_MANDIR}/man1)
-+install(FILES man-pages/pfunct.1 DESTINATION ${CMAKE_INSTALL_MANDIR}/man1)
- if(Python3_FOUND)
--	install(PROGRAMS ostra/ostra-cg DESTINATION ${CMAKE_INSTALL_PREFIX}/bin)
--	install(FILES ostra/python/ostra.py DESTINATION ${CMAKE_INSTALL_PREFIX}/share/dwarves/runtime/python)
-+	install(PROGRAMS ostra/ostra-cg DESTINATION ${CMAKE_INSTALL_BINDIR})
-+	install(FILES ostra/python/ostra.py DESTINATION ${CMAKE_INSTALL_DATADIR}/dwarves/runtime/python)
- endif()
--install(PROGRAMS btfdiff fullcircle DESTINATION ${CMAKE_INSTALL_PREFIX}/bin)
-+install(PROGRAMS btfdiff fullcircle DESTINATION ${CMAKE_INSTALL_BINDIR})
- install(FILES lib/Makefile lib/ctracer_relay.c lib/ctracer_relay.h lib/linux.blacklist.cu
--	DESTINATION ${CMAKE_INSTALL_PREFIX}/share/dwarves/runtime)
-+	DESTINATION ${CMAKE_INSTALL_DATADIR}/dwarves/runtime)
- 
- # ── Test and coverage targets ────────────────────────────────────────
- 
--- 
-2.56.1
-
+Alan
