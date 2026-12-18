@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593598;
-	b=MAAHYQIDEPCsO+nTUMovLlOiVd2gQSSAM+9AAa4t7H/hz2kbC232e0fBLcGwwYbbNkQY
-	 MYmwm4LRLdh2pYjJUfD+u1uLpnpZmRkX/0W4H7ypfLRC9OMC+16CAHx+Q57pqkIvun/tl
-	 lCWRQ6cM7wcmxzKicRBb4aVAx3klVkycfpFlEpK6FSUOLr0Ep48qBgOZ2wTCyuCPKG6ZY
-	 Pm/DBRkGnYaZ17AAQAYdIiUxA/9GWsIIQ5OYieWy5c9gi7rCJfTR8XesNvvq+Xbn8d5n3
-	 Hh+KGPyeItb5j0LzUxzgLbeLc8DohP/JLgDNUqMU5osZpom5TeHHANR/PTwsRwIqTkw==
+	t=1797593607;
+	b=dL2s0+IAAwOkmk8pUVXcEK0WkXdLcc6w4JbfGlEYdWubDmLiQMXyp5YIxSdT2vhlBkAQ
+	 9YkXxC3I2jl480ENMqrz52Q5qKD04b4zpj31v+M2FC6rU18kn8Kqr+lyUDbUhxTZ+cScx
+	 Duapf+jIOBV2GhfCtDf0jSb7hk6Rs2yZPDwE7p0Zkoig4yLyZZgeJC8WY0tx6l/AJm77e
+	 McEu0qPzcMDvdIbVGYgDez8i/P4ehO+ZWpfwMQpokcn9V3ts5JASXM0+finE7EsgOeB1P
+	 dMkYlb4uOk39FMVNRx3MDlgEtUkdHqv29ei0Qs98DhCELmFouKlt95H3Hemrw4+TaDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593598;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593607;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=J4DxQHm4BiXJGM9T2rcqYccp03fStXn+5A6Gq/WgQ+U=;
-	b=Ux/mX40cmj0+wRwjIfCs7NufUiD9nSUJ42ePpqF7qEFR5NJLA8vWHZP5U9SCoFy1kXeF
-	 FBR0fGPQH7lC2ujd/wdolisI/pnoqlrfEjkRuOdnCeO7qqgFPbNYhDdmnJtcJZ5xc6F4h
-	 DvflsYHgkuXlagC74AchEc3mFrBHxYzaXX1JBvsOPYO5igFvAYU9YQflPgvw+gu41Jdi0
-	 vaYO8q+9l3hz/18JUeQrFO8/yMHiBjvw7E5y40G3BIXDjvuoYUWfP5jkqfeUiJDgFjPWP
-	 HKynBODo7iegy0dC/EXIU4AWqgB/xQZSXbi6QqbT15ycyLoAcDTmlothNeYYbtst24A==
+	bh=iLovGswYt9nyzd7uzH3EEOlcDvwTfY3g2Zd1BV32TOA=;
+	b=z2b5NmDGWHGB4OVfHfpfr5QHHwJGr47USDQSMvrnF9/U4gdiGbwkUIj8LazMXzWsSgYm
+	 jN2GzpwjXvJ+poqK29ORiwi+mzMQiuwKiijt05AwZ0Pnr7YljtcqDp/SPJYqiA/xwd5CI
+	 Nm4s7Hl/ybUjRkPyA1Yqg+PY84YDu9h36upLyhHo719nLcV5iT3Krnrkk/8MM3EKaVeqI
+	 3gT4LOlViBTWKhfSM++BmTRA/8/8EX2oLuGi5+t7ouXyVWY1qf7nPcKv44qtYXWNpBwIc
+	 bMA8QKlCS/46wlRQjAHbctY419RhJvvGyiqtlgltBOdVROfjX6zqSGGOfaunjMnQPrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ja2iIVNT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eF0ZbAB3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 641D3606A33A;
-	Fri, 18 Dec 2026 11:33:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB13606A32E;
+	Fri, 18 Dec 2026 11:33:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ja2iIVNT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2D8A1F000DA;
-	Fri, 18 Dec 2026 11:33:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eF0ZbAB3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38B5C1F000D9;
+	Fri, 18 Dec 2026 11:33:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797593598;
-	bh=J4DxQHm4BiXJGM9T2rcqYccp03fStXn+5A6Gq/WgQ+U=;
+	s=k20260515; t=1797593606;
+	bh=iLovGswYt9nyzd7uzH3EEOlcDvwTfY3g2Zd1BV32TOA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ja2iIVNTQPsT/J9M5X5gRcqRSdKYu1cr6FlGQTrnlDLhRI07/gkwa42bNbWwemq45
-	 xbWRyAI9qxZNTQKvaELkpB+lHcZ4bqmDhVeSftDw37agJKrAvjjQ4JbtyIZKlsj3nN
-	 f2s0HBHq+Q4Zt9Byy9zCwwpqvNf6aAf/9jrmKWGlz+Aq8w9gY/9zmmLF7HC+5HjFPH
-	 hE8sE2Xv6VuSjBoIruZnMya83KOckARtaRVxTajtW5jngr6RKesF3fv6K2EpPMDX3g
-	 V5Xnm8oKN9W3cgOEDES0zawIasj6JKTjWVs1GeYtyAxL41qj7Wpduq5U3frJkuKImp
-	 HkwHmKlsEwtPA==
+	b=eF0ZbAB3ctF1GU58+Wfjp0j/gIeO7RmbOLZhRe7u2fK3YI5w9jSltMZTuBeo7fv3a
+	 pXbYP0Wih9ZJV7/wY+UVOzuByJ8bvq/zoa0fsdOTIVmNv3HSASP3bCbZCxP11D31H1
+	 6/5jOydMWTwsuJHZE/Q/plkx9SsW5Ub6pS5hecqnOtqIdY8Z08c0lGHANP54Me9S4D
+	 p8tylQ4/j20XRhhsJ9cnjvibrhmvwUqjpLN1qA0bgLas3A70vM4KWURRUSRSqaYYZe
+	 NLlz+Yz9RJRhheuBPchuR2kAU0z8hnfQuENhyEVuJhudh5+PNGQWfikeP0dtFJMCEm
+	 UdtZt0YbyuOhw==
 From: Jiri Olsa <jolsa@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>,
 	Alan Maguire <alan.maguire@oracle.com>
 Cc: bpf@vger.kernel.org,
 	dwarves@vger.kernel.org
-Subject: [PATCH dwarves 1/5] btf_encoder: Don't encode address arguments without a base
-Date: Fri, 18 Dec 2026 12:33:01 +0100
-Message-ID: <20261218113305.37626-2-jolsa@kernel.org>
+Subject: [PATCH dwarves 2/5] btf_encoder: Factor out address to section lookup
+Date: Fri, 18 Dec 2026 12:33:02 +0100
+Message-ID: <20261218113305.37626-3-jolsa@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261218113305.37626-1-jolsa@kernel.org>
 References: <20261218113305.37626-1-jolsa@kernel.org>
@@ -61,94 +61,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An inlined function argument whose value is an address (DW_OP_addr) is
-encoded as BTF_LOC_PARAM_CONST | BTF_LOC_PARAM_ADDR, with the value
-stored as an offset from the lowest allocated section address, so the
-consumer can add the runtime base of the image to it.
+The btf_encoder__inline_addr_to_section function finds the executable
+section and the offset in it for the address of an inlined instance.
 
-That works for vmlinux, but not for kernel modules. A module is a
-relocatable object, the address we get from DWARF comes from the
-section layout libdwfl makes up to apply the relocations, and the
-loaded module has no single base, its sections are placed in separate
-allocations. The encoded offset can't be turned into a runtime address.
+Move the lookup to btf_encoder__addr_to_section function that takes
+the section flags to match, so it can be used for addresses in data
+sections in following change.
 
-Don't encode the address for relocatable objects, the argument ends up
-without location and the consumer knows it's not available.
-
-Also when the address is below the base we kept the absolute address
-in the value, which is documented to be an offset. Treat that as
-argument without location as well.
+There's no functional change intended.
 
 Assisted-by: LLM
 Signed-off-by: Jiri Olsa <jolsa@kernel.org>
 ---
- btf_encoder.c | 21 +++++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+ btf_encoder.c | 30 ++++++++++++++++++++++--------
+ 1 file changed, 22 insertions(+), 8 deletions(-)
 
 diff --git a/btf_encoder.c b/btf_encoder.c
-index c23b12e7e7cc..b23d7c297f81 100644
+index b23d7c297f81..564ed41975a9 100644
 --- a/btf_encoder.c
 +++ b/btf_encoder.c
-@@ -208,6 +208,7 @@ struct btf_encoder {
- 	struct elf_secinfo *secinfo;
- 	size_t             seccnt;
- 	uint64_t           addr_base;
-+	bool               is_rel;
- 	int                encode_vars;
- 	struct btf_encoder_func_states func_states;
- 	struct btf_encoder_func_states loc_states;
-@@ -3091,6 +3092,7 @@ struct btf_encoder *btf_encoder__new(struct cu *cu, const char *detached_filenam
- 		}
+@@ -3247,10 +3247,14 @@ static int btf_encoder__add_loc_param(struct btf_encoder *encoder,
+ 	return 0;
+ }
  
- 		encoder->addr_base = addr_base == UINT64_MAX ? 0 : addr_base;
-+		encoder->is_rel = ehdr.e_type == ET_REL;
- 
- 		if (!found_percpu && encoder->verbose)
- 			printf("%s: '%s' doesn't have '%s' section\n", __func__, cu->filename, PERCPU_SECTION);
-@@ -3174,10 +3176,12 @@ static bool ftype__has_uncertain_arg_loc(struct cu *cu, struct ftype *ftype)
- 
- #define BTF_LOC_PARAM_FBREG	0xffffffff
- 
--static int btf_encoder__add_loc_param(struct parameter *param, uint64_t base,
-+static int btf_encoder__add_loc_param(struct btf_encoder *encoder,
-+				      struct parameter *param,
- 				      struct loc_param *lp)
+-static bool btf_encoder__inline_addr_to_section(struct btf_encoder *encoder,
+-						Dwarf_Addr addr,
+-						uint32_t *section_idx,
+-						uint32_t *section_offset)
++/*
++ * Find the section with all the @flags set that @addr belongs to and
++ * the offset of @addr in that section.
++ */
++static bool btf_encoder__addr_to_section(struct btf_encoder *encoder,
++					 Dwarf_Addr addr, uint64_t flags,
++					 uint32_t *section_idx,
++					 uint32_t *section_offset)
  {
- 	uint8_t size = param->loc_size ?: sizeof(uint64_t);
-+	uint64_t base = encoder->addr_base;
- 	uint64_t value;
+ 	Dwarf_Addr offset, bias;
+ 	Elf_Scn *section;
+@@ -3259,27 +3263,27 @@ static bool btf_encoder__inline_addr_to_section(struct btf_encoder *encoder,
  
- 	memset(lp, 0, sizeof(*lp));
-@@ -3189,9 +3193,18 @@ static int btf_encoder__add_loc_param(struct parameter *param, uint64_t base,
- 		lp->size = size;
- 		lp->flags = BTF_LOC_PARAM_CONST;
- 		if (param->loc_addr) {
-+			/*
-+			 * The address is encoded as an offset from the image
-+			 * base. A relocatable object has no image base, its
-+			 * sections are loaded separately, so there is no
-+			 * offset that would describe the address.
-+			 */
-+			if (encoder->is_rel || value < base) {
-+				memset(lp, 0, sizeof(*lp));
-+				return 0;
-+			}
- 			lp->flags |= BTF_LOC_PARAM_ADDR;
--			if (value >= base)
--				value -= base;
-+			value -= base;
- 		}
- 		if (param->loc_signed)
- 			lp->flags |= BTF_LOC_PARAM_SIGNED;
-@@ -3310,7 +3323,7 @@ static int btf_encoder__add_inline_expansion(struct btf_encoder *encoder,
- 	}
- 	inline_expansion__for_each_parameter(ie, param) {
- 		if (param->idx < loc->nparams)
--			btf_encoder__add_loc_param(param, encoder->addr_base,
-+			btf_encoder__add_loc_param(encoder, param,
- 						   &loc->params[param->idx]);
- 	}
- 	err = btf_encoder__save_func(encoder, ie->function, NULL, loc);
+ 	/*
+ 	 * DWFL accounts for ET_REL relocations and identifies the actual
+-	 * executable section for ET_EXEC inputs.
++	 * section for ET_EXEC inputs.
+ 	 */
+ 	offset = addr;
+ 	section = dwfl_module_address_section(encoder->cu->dwfl, &offset, &bias);
+ 	idx = section ? elf_ndxscn(section) : 0;
+ 	if (idx && idx < encoder->seccnt &&
+-	    (encoder->secinfo[idx].flags & SHF_EXECINSTR) &&
++	    (encoder->secinfo[idx].flags & flags) == flags &&
+ 	    offset <= UINT32_MAX)
+ 		goto found;
+ 
+ 	/*
+ 	 * DWARF PCs in ET_DYN files are link-time addresses, whereas DWFL
+ 	 * expects runtime addresses. Match PIE and shared-object addresses
+-	 * directly against their executable ELF sections instead.
++	 * directly against their ELF sections instead.
+ 	 */
+ 	if (gelf_getehdr(encoder->cu->elf, &ehdr) == NULL ||
+ 	    ehdr.e_type != ET_DYN)
+ 		return false;
+ 
+ 	idx = get_elf_section(encoder, addr);
+-	if (!idx || !(encoder->secinfo[idx].flags & SHF_EXECINSTR))
++	if (!idx || (encoder->secinfo[idx].flags & flags) != flags)
+ 		return false;
+ 
+ 	offset = addr - encoder->secinfo[idx].addr;
+@@ -3291,6 +3295,16 @@ found:
+ 	return true;
+ }
+ 
++/* Inlined instances are located in executable sections. */
++static bool btf_encoder__inline_addr_to_section(struct btf_encoder *encoder,
++						Dwarf_Addr addr,
++						uint32_t *section_idx,
++						uint32_t *section_offset)
++{
++	return btf_encoder__addr_to_section(encoder, addr, SHF_EXECINSTR,
++					    section_idx, section_offset);
++}
++
+ static int btf_encoder__add_inline_expansion(struct btf_encoder *encoder,
+ 					     struct inline_expansion *ie)
+ {
 -- 
 2.56.1
 
