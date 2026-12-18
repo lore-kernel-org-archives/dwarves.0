@@ -1,47 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435467;
-	b=L2h0QMxERXMmPreXjvKhs6bU1P6O+pg7CivgNSn3YKKXrKX/Qgh/78TRj28SKYZJrbCJ
-	 ZPF1/WMMPpkp7rk2VPFaQ5V4Qik9Eb4/ry3sIzogwKY3Fu8um4Gnh+oNUSrRaVMeY1SuQ
-	 qnLhHHRxBKvehewuPO5/IcV4MOzu7JfZ2naex1eR3hqCkPiSWpygTiIANHKb62x9kOrB3
-	 XnYHF9CcQwYy/dinWPsWJ6vTWADiNd4Emok4enXrEv7fjV4zOIfutK+uxnduRN+M2xu7t
-	 jNAeeIELpeE72Ujr8rFKQO8gKuh8NvhybN72y6H+9gjCTal6Uln3byuTd3IsogbreNw==
+	t=1797593590;
+	b=JgdfFCXNUHw3eWM00qwYKB1CTOjTIjSUfUdHFhXOUpsyyz0XHPh0exn1UF5eP0ZimKEb
+	 jCgBFRxdO5VIyS3oGSbCcRnOQEk9EtntGdhHTi9v+84vin+PpLZQvqbRTcuVADPrGQ3lA
+	 EDQd5+R+OxZCm/CIv9J4zByyT82LOnx9GaZOkOjEhYSXGHlQxJrlZIc9IwVH7FBPWcDhy
+	 z3+e+gOEkhgkq4IM04uXroW+47ehKbttGlvm8WNBPGt3+NRNtozz+DkBG/l4yiu+6Z4es
+	 KWiFOBm576d4vd7wAkgNS2a85XUJxGxXdMqVi1npPZfdb7ccVdaz+CWBkQvUQN4MtCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435467;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=8Nadrgfx6hEQLUL8xjK436jW0Fd8936V1VUq6+J1hXs=;
-	b=HvjymoIa3gnTjTLGULXcZQ655aU5YOmtokJ6hXXzA7WN+KZgibP0drbx/j+KoSNvSr2D
-	 2AWPx+ShdDTxqZHLWMU1eLLsvl6FBxOhHh77NNVdr/3x7AM72mC3aEBPp+itXf70ZPEQT
-	 PUtT0puRe2JKPyog1jSx6TokMCPjBnwRkH14EinE+8RldJygGEle7tRtbQMHNQCXF15Df
-	 6OBA3z27cb6h6y1EStPi3Sgl/3kks1QEvctsBwYBsACMLdWrj+97n+9ZFgO1k33jRRK2O
-	 QzlUBolKsG+dEkJrzhM8TR7SkEVnFBdlKi+iwTb6kW4VsNnXZsuQKWqCMolOh4mFlHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593590;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=HJlBB4rnakFJ9NBgyaJm1FWrQ2R3K6jt6+F84QzkJkg=;
+	b=xNbCRpjZlh/fZyvHVYUpZpkLunzemgm/ePZNbEGaJhelINaP7RdrsnjgbMwP5Q05iF8v
+	 Fh4XliXsbXQDupmbJAkb4LbFEjOszLBlAKJjB56ly1zZJJg2Bxgdk8eDmVs9xYfXGZqbp
+	 iy9gNGyCYHsC24ryPZfO8z1OInPE8umWGURxfdioOPtBPzBpPj3PTtJ55YYl2lOH0a4Gz
+	 d2K/oYVbyg0q6aB1pXcaG8Ic7cbkypE5XnmKxUTOR3JazMODyUpbRyOekXqFVj/Cdzp/p
+	 wnoGs3LoJgB4CD0l3XOEVzVlsz6zxsMVAEP0PW1a2M2KHpRLWuYHO6DzZnlytxKssfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hguHW3hj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ILVYDq7q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EAEF606A31D;
-	Wed, 16 Dec 2026 15:37:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 213C6606A69C;
+	Fri, 18 Dec 2026 11:33:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hguHW3hj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 571C81F01562;
-	Wed, 16 Dec 2026 15:37:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ILVYDq7q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 394561F000E8;
+	Fri, 18 Dec 2026 11:33:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797435466;
-	bh=8Nadrgfx6hEQLUL8xjK436jW0Fd8936V1VUq6+J1hXs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=hguHW3hj1l3UimvWv0naPVJEay/gu9bZdkCJo2SMtlcRl5fp4AW3d/OSRL/0yQgFz
-	 7DOSmC7Anx93tC0ZU5ZrX3RbOo3xsKUGFMiREhtINsdvvGckO9nTEm9b6DdlL+rdyU
-	 TuIXgMBHct6rKut8+O7VjVI6rvWswg2G9XV3kRkWd1Y2NP90AcIXEiWYEQ2HGOrfxE
-	 5g301kTpoOQncyrybCUxDH9M+ztnjeuKkPyCP+XMJqneiWoswVlxHbe6Z1wqdi98km
-	 e2NqAhf3omwljvphjXr1TH2IpkPtOmkFS+ainPr70JozJ1baGSlpllWIGjfJ4dnc9C
-	 je3sBwQ980Fdw==
-Message-ID: <f41e29bd-205d-4fa0-bf95-c99e0d152e84@kernel.org>
-Date: Wed, 16 Dec 2026 15:37:43 +0000
+	s=k20260515; t=1797593589;
+	bh=HJlBB4rnakFJ9NBgyaJm1FWrQ2R3K6jt6+F84QzkJkg=;
+	h=From:To:Cc:Subject:Date;
+	b=ILVYDq7qPSgBActjv5/HRzf+UYrN2CQ/HCnHSI2NKEnqsML94QZjdU77IrnAvQI6T
+	 Fnox2mls8oMdprGO9z26mzMmb2aoUZixAjRqs3t0C7RsoGEm3R3ql6PrHnz63t8ErO
+	 h60cJcGpe8A8xfFfWhcO7ea2PG0BPIW+Muq47Gyfqw+/RimwwfSSVRzplLORys8/tT
+	 mC9gT/RM0thcLFTgVHyJ9t3gzyQ/UtHHH2v0SHv2NUyVB+ffvkPOy/VeA5wXcDRK3G
+	 yxwL22w8OQ5GIWAG2MkYhHvZ1C4FrvbqgYcv4qVveZWvdjGJej7afVYTRWk631k+a5
+	 Mt4AIf6glfY6A==
+From: Jiri Olsa <jolsa@kernel.org>
+To: Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Alan Maguire <alan.maguire@oracle.com>
+Cc: bpf@vger.kernel.org,
+	dwarves@vger.kernel.org
+Subject: [PATCH dwarves 0/5] btf_encoder: Encode module inline address arguments
+Date: Fri, 18 Dec 2026 12:33:00 +0100
+Message-ID: <20261218113305.37626-1-jolsa@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: dwarves@vger.kernel.org
 List-Id: <dwarves.vger.kernel.org>
 List-Post: <mailto:dwarves@vger.kernel.org>
@@ -51,82 +57,48 @@ List-Unsubscribe: <mailto:dwarves+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dwarves+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH dwarves v1 1/2] dwarf_loader: Support in-memory return
- values for s390
-To: Maxim Khmelevskii <max@linux.ibm.com>
-Cc: acme@kernel.org, alan.maguire@oracle.com, dwarves@vger.kernel.org,
- iii@linux.ibm.com, linux-debuggers@vger.kernel.org
-References: <20261122210636.2896891-5-max@linux.ibm.com>
- <82856b19-e0b4-4f96-aea1-118172d36528@kernel.org>
- <14d379d7-7e76-4039-aaed-c208f90556f6@linux.ibm.com>
-Content-Language: en-GB
-From: Alan Maguire <almagui@kernel.org>
-In-Reply-To: <14d379d7-7e76-4039-aaed-c208f90556f6@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 12/15/26 3:09 PM, Maxim Khmelevskii wrote:
-> On 05/12/2026 16:50, Alan Maguire wrote:
->>> The s390 ABI returns any aggregate and scalars larger than 8 bytes, such
->>> as __int128, in a return value buffer allocated by the caller.
->>> This buffer's address is treated like a "hidden argument" and passed
->>> by the caller in %r2. The function's first parameter is passed in %r3.
->>>
->>> Without this change pahole skips such functions and with "--verbose"
->>> prints a message like this:
->>>
->>> <function> : skipping BTF encoding of function due to unexpected register usage for parameter
->>>
->>> Set the first parameter register index (reg_idx) to the proper value.
->>> Move function's return type resolution before parameters
->>> are analyzed, because the analysis depends on the return type.
->>>
->>> Although param_loc_supported is not set for s390, calculate
->>> the reg_idx in function__match_clang_parameter_locations in case
->>> the flag is enabled in the future.
->>>
->>> The change affects only s390.
->>>
->>> Signed-off-by: Maxim Khmelevskii <max@linux.ibm.com>
->>> Reviewed-by: Ilya Leoshkevich <iii@linux.ibm.com>
->> Thanks for these changes! AI review flagged an issue that
->> vector and complex types weren't handled and suggested this
->> as a fix:
->>
->>
->> --- a/dwarf_loader.c
->> +++ b/dwarf_loader.c
->> @@ -4131,9 +4131,18 @@ static bool tag__is_aggregate(const struct tag *type)
->>
->>   static bool s390x__ret_in_memory(const struct tag *type, const struct cu *cu)
->>   {
->> +       /* Vector ABI: vectors of up to 16 bytes are returned in %v24. */
->> +       if (tag__is_vector(type))
->> +               return tag__size(type, cu) > 16;
->> +
->>          if (tag__is_aggregate(type))
->>                  return true;
->>
->> +       /* Complex types are always returned in memory. */
->> +       if (tag__is_base_type(type, cu) &&
->> +           tag__base_type(type)->float_type == BT_FP_CMPLX)
->> +               return true;
->> +
->>          return tag__size(type, cu) > 8;
->>   }
->>
->> Given that the changes you have fix all other cases, I'd be happy
->> to deal with that as a followup (if it's even needed, these aren't
->> types we're going to run into in the kernel much), but just wanted to
->> check in case you did want to roll it in for completeness.
-> 
-> Thanks for the positive reply! I think vectors and complex types should not be included in this patch and here is why:
-> 
->  - Current patch does not define code paths for a case without any usage.
-> 
->  - Current patch does not change the logic from what it was before for vectors and complex types. The same error appears as before.
+hi,
+the address argument (DW_OP_addr) of an inlined function is encoded
+as an offset from the image base. That works for vmlinux, but not for
+kernel modules, which are relocatable objects with sections loaded
+separately, so the encoded value can't be used.
 
-Yep, that's reasonable. Series applied, thanks!
+This patchset encodes such address as an offset in its section and
+stores the section name in the name of the LOC_PARAM type:
 
-Alan
+  [19] LOC_PARAM '.data' size=8 flags=0x6 vlen=2 values='address 0x0'
+  [20] LOC_PARAM '.bss' size=8 flags=0x6 vlen=2 values='address 0x20'
+  [21] LOC_PARAM '.rodata' size=8 flags=0x6 vlen=2 values='address 0x0'
+  
+There's no change for vmlinux.
+  
+The kernel changes that allow the LOC_PARAM name in the kernel and
+add the btf__add_loc_param_opts function to libbpf are merged, but
+we still need one more patch on top of that [1]. The libbpf submodule
+needs to be synced once that patch is merged.
+
+The kernel LOC_PARAM name check fix [2] is marked for stable, because
+the 7.4 kernel without it rejects the LOC_PARAM name as invalid. So
+this should be released once the fix is in 7.4 stable.
+
+thanks,
+jirka
+
+
+[1] https://lore.kernel.org/bpf/20261217093539.1178532-1-jolsa@kernel.org/
+[2] https://lore.kernel.org/bpf/20261216114153.1076562-2-jolsa@kernel.org/
+---
+Jiri Olsa (5):
+      btf_encoder: Don't encode address arguments without a base
+      btf_encoder: Factor out address to section lookup
+      btf_encoder: Encode module address arguments relative to their section
+      pfunct: Print the section of section-relative addresses
+      tests: Check address arguments of relocatable object in btf_inline.sh
+
+ btf_encoder.c       | 94 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-------------
+ dwarves.h           |  3 +++
+ pfunct.c            | 35 ++++++++++++++++++++++++++++++----
+ tests/btf_inline.sh | 54 ++++++++++++++++++++++++++++++++++++++++++++++++++---
+ 4 files changed, 166 insertions(+), 20 deletions(-)
