@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593633;
-	b=xZwEsHWRob3ux84wzOO59cMT8K5eL8lxw34yvqWYPLhuzxB7fnpfmiH/PrVF0BTr2Q8R
-	 P9Rd3RYp0pjU5PnPz4TlST+DoOm6CyGJeVUX726GmDFhHhkrAT45cYFU8EFoAsP0yq9Hh
-	 FUTRVikiYQWB4wSi6gemH5u16Z/yzU3GV3rQo2XNp1EHorvUgCVmdLNFijdgcz9CSsfsQ
-	 8utXzetYAcicHk0lvuBnwwncpclUD9s7sI7BfxxeVM6ogklZm1NYgllgtfvCYk9ddBaBZ
-	 N5OZVPN2Vc51wUgOAITKGH4/P0lRarLQvNREm+xOpOQcs4n9dLgyqC4cPq9RIx1kA/A==
+	t=1798027519;
+	b=V9hIxpcyEqRUyJfR6vB6pBppnGdw5TD9sD5ZnOy+jCvLCCsT7oVRU2Z9yQpPjV66fG+k
+	 UboS+fQRcoXpl99seRijQ6t57csfcvPyAQ6IT+5GlRdZmzNQKmDfAG1o6BewLCR6eVVm7
+	 Rb0I0Ki02NdThMbgpdZcEenb3dKF8h3e+SBkwLfcTWueVuacTAbOaCGJHkzE1X1pgj7xr
+	 0VZ5PWskDpGxa0luhwfp/WdNL1SncgmaMrfI8PvuZA+RtEKLoKYYy93XvJ0yP60z1kYCq
+	 UxEpGv1HPnQtA3PqXepvFcUTfx8WHZkN0V6q334hzWCaHHrINmvQScRaen9CkNqp6Xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593633;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798027519;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=m/sEgPyC4eI0E9cUJA0XDNuWKWx3N5owqUdUdLITVCA=;
-	b=pG8QplMWOM0laprPXeTEhmgPStk8Nu0NXbbBjc5WEfrR6Hm4C56V4FTFmu/qjLeH5NuI
-	 nxebYpo5kRWzcxv+GUOeyLx8xQVo7zI4oVbDkZpogOZS6NjMwZR+nXiJlP5qSU6updsl8
-	 7RH0zwQ2UjOM4eQpDFqSgoCPOtO2lCTzFHR+jlLNfNOQxvFdKAK/tQCtXGFb6v57ZTPn3
-	 YDoEedl/HxPxvNKIoI0/mDUWI838rvseunyfMUcjtbv+JZWeYuoM9HGGKkGfPYUmN+DgO
-	 uuemvMRtOP0tuuoYBiKTQZ/O6dhZE3CTVq1SjYhoG64MZ5XIhyDGZaICZFWyTciivbA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=M2YRLave35vJW3lhTcChyuU5kQ+gIBip6ynpL9i9Qzk=;
+	b=Xo2PgbnvKCIzzA5A055OiNVypUZn1sX7/+ayIlbG49ouYLgev9rjAPLHV2soi0lpJ3qB
+	 CURFuGXiGAqcZWEVgsuSNgIvH3J/YOjOKheLGTsbE4BY6QoaajmVuIN/MsbmYRlRF6QDk
+	 IamZUutEZS1M18sseckVjZjOvowN2jNT9mOulp4vWXnsc58lEx6kdyx81kQtyfTB94Cls
+	 qenxp2YywLXK/x4zxjU24keH1gs54YWMtQC1nSXqvTRgqgncORQ8iWWNLlBOTndU6vany
+	 YetjYffxjAo6sGef4GAxmjFxFu5NezKJzAU0dICl9PoFcazXOSq9+dFhULYgj/mQogA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PlKSPRLd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkTmZ6Al;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F509606A32F;
-	Fri, 18 Dec 2026 11:33:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3D90606A338
+	for <dwarves@vger.kernel.org>; Wed, 23 Dec 2026 12:05:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PlKSPRLd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 237051F000D9;
-	Fri, 18 Dec 2026 11:33:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkTmZ6Al
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCDFF1F000DA;
+	Wed, 23 Dec 2026 12:05:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797593632;
-	bh=m/sEgPyC4eI0E9cUJA0XDNuWKWx3N5owqUdUdLITVCA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PlKSPRLdFaEVvNjTi1aIk/mDWtB1yXfiUp2OfJyCt+JIIYex2QcuW52+HAGPUsImk
-	 k6SC9C8vZCnXXOTicdaF8HZ8zOBqdYeDbA5ZycO5g5Y+CDG8aepIGLFbDPbBrCm0oL
-	 lbX/EIIyEOpRINkgiol1nGZo8gsnKXauJ56LpVYXiRA7LPAjGeUqlPxdlvbA5qaJvu
-	 Q2h9ksOitNbro8Xwjz195KH3y9z18OXP2w6+mgT9VXeRty+QYf5WNaONsEmThIsG3Q
-	 sSfyIvCHMygF4VD9KOmgt5hH4POmMdwLb7gMUHq8lsnqVqcIHHgBYvIkwMJyXA1FQq
-	 XhRLY+2Hvn71A==
-From: Jiri Olsa <jolsa@kernel.org>
-To: Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Alan Maguire <alan.maguire@oracle.com>
-Cc: bpf@vger.kernel.org,
-	dwarves@vger.kernel.org
-Subject: [PATCH dwarves 5/5] tests: Check address arguments of relocatable object in btf_inline.sh
-Date: Fri, 18 Dec 2026 12:33:05 +0100
-Message-ID: <20261218113305.37626-6-jolsa@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261218113305.37626-1-jolsa@kernel.org>
-References: <20261218113305.37626-1-jolsa@kernel.org>
+	s=k20260515; t=1798027519;
+	bh=M2YRLave35vJW3lhTcChyuU5kQ+gIBip6ynpL9i9Qzk=;
+	h=From:To:Cc:Subject:Date;
+	b=fkTmZ6AlxnG51YpRSdKTsqWUoPI9qzhRtHKGmKfCJfjosHnR2USi5zcOoNr/Rs1wQ
+	 oMEo1J/q4fq9GLcY835pL5S12qGybIVFrcgWkjsTxGff+tLFfV8a2gLY0qIPGNsX3k
+	 RkJr2bfwoGk/5dUIfxdaT7fKrXIIp1OxLmPCdFsKabuCquDcjbdXsOjJ1Gx11P8CPE
+	 J/Dx4CMBA7nYZPfTs0+3oDuSM2aDiTER8N6ITpZAAnETg/6t39N198O59BJynvgmLU
+	 P4ctels6YCXjeZvnqCeMV5AAaC9/Oo8VSeuzUY+wHESF1cq17t0FdpxtZx1XjdV/xA
+	 f4eFTH0KOEccQ==
+From: Alan Maguire <almagui@kernel.org>
+To: acme@kernel.org
+Cc: ast@kernel.org,
+	andrii@kernel.org,
+	jolsa@kernel.org,
+	dwarves@vger.kernel.org,
+	Alan Maguire <almagui@kernel.org>
+Subject: [PATCH dwarves] pahole: Sync with libbpf mainline
+Date: Wed, 23 Dec 2026 12:05:16 +0000
+Message-ID: <20261223120516.1981306-1-almagui@kernel.org>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: dwarves@vger.kernel.org
 List-Id: <dwarves.vger.kernel.org>
 List-Post: <mailto:dwarves@vger.kernel.org>
@@ -61,122 +61,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add inline function with address arguments to the test source and
-run the test also for relocatable object, to check that the address
-arguments of an inline site in a relocatable object are encoded
-relative to their sections, which are stored in the LOC_PARAM names,
-and that pfunct displays them:
+Sync with libbpf commit 0a49968aa1bb ("Makefile: hide libbpf internals
+in the static library too") [1].
 
-  use_ptr(struct obj * obj [addr .data+0], int * arr [addr .bss+0])
+Among other changes since the last sync, this pulls in the
+btf__add_loc_param_opts() API, which allows a section name to be
+specified for BTF_KIND_LOC_PARAM addresses.
 
-The inline site of a relocatable object is not resolved to its
-containing function, so check its section instead.
+Note that btf__dedup() no longer merges FUNCs of split BTF into
+identical FUNCs in base BTF by default, so module BTF will keep its
+own FUNCs; see libbpf commit 3825a30088c9 ("libbpf: Do not merge FUNCs
+of split BTF into base BTF").
 
-The check is skipped if the compiler does not describe the arguments
-with an address.
+[1] https://github.com/libbpf/libbpf/commit/0a49968aa1bb092fce6cbe4c13e14ce7f4d01155
 
-Assisted-by: LLM
-Signed-off-by: Jiri Olsa <jolsa@kernel.org>
+Signed-off-by: Alan Maguire <almagui@kernel.org>
 ---
- tests/btf_inline.sh | 54 ++++++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 51 insertions(+), 3 deletions(-)
+ lib/bpf | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tests/btf_inline.sh b/tests/btf_inline.sh
-index 34dacd293c34..6a2e0c9f41a5 100755
---- a/tests/btf_inline.sh
-+++ b/tests/btf_inline.sh
-@@ -56,9 +56,29 @@ __attribute__((noinline)) int wrapper_twice(int value, int bias)
- 	return combine(value, bias) + combine(bias, value);
- }
- 
-+struct obj { int a; int b; };
-+struct obj global_obj = { 1, 2 };
-+int global_bss[16];
-+
-+__attribute__((noinline)) int consume(struct obj *obj, int *arr)
-+{
-+	__asm__ volatile("");
-+	return obj->a + arr[3];
-+}
-+
-+static inline __attribute__((always_inline)) int use_ptr(struct obj *obj, int *arr)
-+{
-+	return consume(obj, arr) + 1;
-+}
-+
-+__attribute__((noinline)) int wrapper_ptr(int value)
-+{
-+	return use_ptr(&global_obj, global_bss) + value;
-+}
-+
- int main(void)
- {
--	return wrapper_once(1, 3) + wrapper_twice(2, 4);
-+	return wrapper_once(1, 3) + wrapper_twice(2, 4) + wrapper_ptr(5);
- }
- EOF
- 
-@@ -129,6 +149,14 @@ fi
- # With the ELF a raw register number means it was not resolved.
- elf_reg_re='scale\(int value \[reg[0-9]+\]'
- 
-+# The inline site of a relocatable object is not resolved to its containing
-+# function, it stays relative to its section.
-+if [ "$mode" = rel ]; then
-+	site_re='\[\.text \+0(x[0-9a-f]+)?\] '
-+else
-+	site_re='\[wrapper_once\+0x[0-9a-f]+, '
-+fi
-+
- # Without the ELF a parameter location is whatever DWARF says: a
- # register number on x86_64, a frame-pointer offset where the ABI
- # passes it on the stack, as i386 does here.
-@@ -138,10 +166,29 @@ if ! inline_sites=$(pfunct --inline_sites "$btf" 2>/dev/null) ||
- 	test_fail
- fi
- 
-+# The address argument of an inline site in a relocatable object (like kernel
-+# module) can't be relative to the object base, the sections are loaded
-+# separately. It must be encoded as an offset in its section, with the
-+# section stored in the LOC_PARAM name.
-+if [ "$mode" = rel ]; then
-+	if ! grep -Fq 'use_ptr(' <<<"$inline_sites"; then
-+		error_log "use_ptr() inline site is missing for relocatable object"
-+		test_fail
-+	fi
-+	# The compiler might not describe the arguments with an address.
-+	if ! grep -Eq 'use_ptr\(.*\[addr ' <<<"$inline_sites"; then
-+		info_log "skip: no address argument for use_ptr() inline site"
-+	elif ! grep -Eq 'struct obj \* obj \[addr \.data[^]+]*\+0\]' <<<"$inline_sites" ||
-+	     ! grep -Eq 'int \* arr \[addr \.bss[^]+]*\+0(x[0-9a-f]+)?\]' <<<"$inline_sites"; then
-+		error_log "address arguments are not relative to their sections: $inline_sites"
-+		test_fail
-+	fi
-+fi
-+
- if ! inline_sites=$(pfunct --inline_sites --elf "$obj" "$btf" 2>/dev/null) ||
- 	   ! grep -Eq "$elf_re" <<<"$inline_sites" ||
- 	   grep -Eq "$elf_reg_re" <<<"$inline_sites" ||
--	   ! grep -Eq '\[wrapper_once\+0x[0-9a-f]+, ' <<<"$inline_sites"; then
-+	   ! grep -Eq "$site_re" <<<"$inline_sites"; then
- 	error_log "pfunct did not resolve inline-site registers and containing functions through ELF"
- 	test_fail
- fi
-@@ -167,7 +214,7 @@ fi
- if ! inline_sites=$(pfunct --inline_sites "$obj" 2>/dev/null) ||
- 	   ! grep -Eq "$elf_re" <<<"$inline_sites" ||
- 	   grep -Eq "$elf_reg_re" <<<"$inline_sites" ||
--	   ! grep -Eq '\[wrapper_once\+0x[0-9a-f]+, ' <<<"$inline_sites"; then
-+	   ! grep -Eq "$site_re" <<<"$inline_sites"; then
- 	error_log "pfunct did not resolve inline-site registers and containing functions from embedded ELF BTF"
- 	test_fail
- fi
-@@ -175,4 +222,5 @@ fi
- 
- run_inline_btf_test nonpie -fno-PIE -no-pie
- run_inline_btf_test pie -fPIE -pie
-+run_inline_btf_test rel -c
- test_pass
+diff --git a/lib/bpf b/lib/bpf
+index 6d0328e..0a49968 160000
+--- a/lib/bpf
++++ b/lib/bpf
+@@ -1 +1 @@
+-Subproject commit 6d0328e76bddfbfeb67a1c7217fe9dfaec96fa10
++Subproject commit 0a49968aa1bb092fce6cbe4c13e14ce7f4d01155
 -- 
-2.56.1
+2.56.0
 
