@@ -1,90 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798222072;
-	b=AvBNdHL2HEoWndyJOXIGxNNDW6AVEbPjPrr/0kg2OJltMMv0QfyiOsMaZOr+Otf/3Sv9
-	 tyvZZjOqa2DUl7/9jtOg+bMcTc5YuEP2lGwBW3TxH3gAvHdSbLxar1TIv5Bm4v4enIzJI
-	 Owgj/tYqD96DJG+5jdZP2+WiSpyMGVWTYaP/82dRV6CqepuN/a9B0fi6Mq8kTeqv6zhVg
-	 mdY+xE6o4RLPpDzGEtzh6f9F6RgeQGHkfcfLFYCoCrc/KjCS9hKI9PW5pJ18zWT/FRQgR
-	 ULObtWS+RlCe4jkZ4icbDtXlExgBbfmsQZtAuJArdRFC0GKkCZBbIKgLMRVkewR+slg==
+	b=Qk9xvueXoORzZYXTXXPXkAUTsw4edUgeUMpZpIPzaiC8XrBKkBTjMiPMWF1QBVpL/Jcv
+	 mCZwXvN3d1Ot9R5AE06T/BY48nriCoGgHHGzIiqIDEMfM2HhuYb2bIt8Y288AooqwN+fc
+	 t+qlhAlV99jKpOdt1r3U0v/cfrd14eHPs4R0Zbf9gddMW6B30GfDb+suDIlFKIORHbs8y
+	 YrmqmZqCJlGRF8apOxxLukXVbl2fodkXdVih7Ue0mvZm9/8U0uDm0eZYYUL87Ck8ZhJQ/
+	 qFe3LsRyKzogTzhs+WxGP1oTdfSFtozgn3lXhgI2XUS/By1P9Fx7QSVFjZP3rbXhnlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798222072;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=eZE/6SOmY3XnrEEPqbr7JH/7xF9rVVVCq59DztT/6Ns=;
-	b=I/qX56/o8D/NzGptdOKiAeRa6nHFx8oEAjzNAEHGBeVwhQ+9fhtJRgTdkjdZ+gu+FG4V
-	 WufJBDYUsrDkMXksDoQzlZIEhFNiMg/c35mDpMrEmHezoKEARGKlqsaccPHlNxUqlRId1
-	 9eiDXuPxRLSOz+oBaCXbYyPBcuxxkI2EK6iC3ru9fSd/8kCS4rfT+wcXQUnlwA9LNrFku
-	 MNnGMDYsAqVS3ycl9T/nOd7S/Y3ITThkHWH5ata08mdOTgZy/BteYCG1shMsCuDl+mSsK
-	 igzcH9sVNUMuhV9djMBrJLuQoOWq2utVWZtafW4TqS9yKa+J1UpYzuVY+8lKHG6FUTw==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5ZrCfkZsTNjuYrw15OAXmxbj1B45UMuEw+sTBd5SfIQ=;
+	b=HzwvW1ki2z2mj0QfXY4y5e+R6kau7mS4J+eRg5HqBJ+9IXPef4LLUWRolxuCFIsnryjw
+	 XK3TINDACLzrIgZlHzuBrVDiQmuIqb0DYrpIt9deTyvF8pIEfiNrPBDf6sWO/TkiVnmgN
+	 VgZ08muNg7qBWvvV1Fq98D8s7zo1chxWpUfKT7ajzlPi4QUkXuveeV/j4IT1FDDrTqq++
+	 s77ldTsYfsPNxlZF4s2CuZLhBHj+wg0U8QhUeGFJZHZkwevuvcZZ0lOFBJe88ySrZIfdW
+	 jEY3Tnsb5bn5apkjdWyV1ji7judhyxaxIbU1YCfaT0Aw8++oj2KaMXxNHydaQaN8TBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lzZmJgES;
-	arc=none smtp.remote-ip=209.85.208.178
-Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com [209.85.208.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HfJ4Hbvb;
+	arc=none smtp.remote-ip=209.85.208.182
+Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 954DC606A31A
-	for <dwarves@vger.kernel.org>; Fri, 25 Dec 2026 18:07:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 954DC606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CEDD606A31A
+	for <dwarves@vger.kernel.org>; Fri, 25 Dec 2026 18:07:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CEDD606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lzZmJgES
-Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3afe9073bc3so35920221fa.0
-        for <dwarves@vger.kernel.org>; Fri, 25 Dec 2026 10:07:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HfJ4Hbvb
+Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3c50f9a4c51so8885631fa.0
+        for <dwarves@vger.kernel.org>; Fri, 25 Dec 2026 10:07:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798222070; x=1798826870; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eZE/6SOmY3XnrEEPqbr7JH/7xF9rVVVCq59DztT/6Ns=;
-        b=lzZmJgESrUhqN+XANN9YhdNBylHQCNyJi3DmLZK/tQOZ09Ob0rxENv3mB9U6j8+knN
-         fEP+iX2q15ag1HS6GZP/dVZzpCRI8tsNkVbPIZtW3hxW0rTtaY0HJaEcLnJ54DWi03no
-         Gt3N3qz9c0FxQIvqdhC773IVJ4OYnyP1v0POr+UNbvvT9GVuaONtPs4h5Zn+wjtUw336
-         bXkmoWnE00yYtcqqgDvZDYwSm9OKpfQN/RGihlvqJKQvOdudtwIFjkmh8qaNZrkdX9Fa
-         YNlVG3QY4MmyOare8vWIHIkV/GEmmJYmgdy/YWgQc22bacS8ZZI2fNrmFUw16wy2PH16
-         z5xQ==
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5ZrCfkZsTNjuYrw15OAXmxbj1B45UMuEw+sTBd5SfIQ=;
+        b=HfJ4Hbvbg2Go0PR5x24qbL+kr0QC9LNI7qx8fsvf5Q3+KNe2nbNSe+KvltdUOeNaUl
+         ttTYpqAQuDSB/VLm/WMZGBSZgJVLFZAhISFSJvS0htslZMI6YZ1FNTMk7+ELMnbY3bvM
+         dE0Tp+5GBwt/DnD7vLriDe+HJ3Tgh45o1l8QEcjpIFP88Gu9I7jciZCH2UEL9TLzdNuY
+         RadbCPBS4r+04Kw0lPJk2/X6rQi6FAmYp3HK/thhUjOivBWrGCpq3Ecm/oJu4gusKGQR
+         rJAxEojsm+i+AuHfBKBbf0IKT/l+/HqnH4gloBOHUO0r2+eoqMH3i++PFWzOTEN3Aupo
+         fOIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798222070; x=1798826870;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eZE/6SOmY3XnrEEPqbr7JH/7xF9rVVVCq59DztT/6Ns=;
-        b=G4mxe6DZnqN6PJk6wvV0VjsnDnkxwTjzgHD3j+3I3iQlkY6fdw456u6OQoWSqcKhoA
-         11cydQUEGJy0PBkhqYh2ahTzadQtE0TxjxL4kt3KWc9P6CN4dFTUhqPoKAla8PUWm8sF
-         9MWgr+PKtfkglDMaedA9pk0DisxGC+groEBNztNB4IQcCeKfdH4BeI8mo8MBWywhv3e5
-         MMICx93O9mM45V4x43unTe94ob5rJpqiDXaVlFAgEjb5GBLYiZQyjXF0nJ3k15+n9vEX
-         f4dVGO+cxD5UdlHezkCZc8zoMUe2VGKLgPLbuxhQ8Grdu2b9VwWkgHJcnKKnhVypCjkI
-         AaLg==
-X-Gm-Message-State: AB4q+uE7AvVGwIjIuydoBnpKQ2n3xXROAGAnIJ4piU2/5lXZri8DAjq7
-	gdKfAIMjwLeK74YDFcpgHVDVSbe4szUna0FX/E/uEHv/1luY2k4wgxP1VxmUKx8yiPYhwg==
-X-Gm-Gg: AZFdTZc0of5GvtOI8IxDDQAYOOCnuOxQsCWxwRRHUKpVMOcrvOTMpgmjc3KcbGXAOD5
-	K6sY1qiS/zAwOetb174F3YAXsi7z/tlJSonKfkcOk5Agk/qQfJex04VX/ynb0wKMZvilE1AMfPv
-	lRpw99a3Y5wA048OXu9QeI+yg1334n9PnHpJhOd9LJcC9JsUlGbf4+1HiIXE0BiTlxUwFn/b2sR
-	qfuixkZaLf/JypCnT+wcFaMlZVsDVG4KlDg7wQn5lj9FhjkSkKjAVkCjaCedTJfHezOp3QVHOZs
-	ykieuoqN6qZf6q71soa+40YLzj6EUOuYnbFAROq/8mQkzC/ifjQoPbqwDjyVadsP8eAlvFQjJUU
-	Q82JpLkfRTuDnHWaWPkW9GRvfIFlfquiZjzD8LjkPqCRFIV4qyaVP4l36qnj+9CDBVkv5Pq3ZGl
-	+Nr3ko5yJ79TmEx/3dM1DilxOIKE47iOvQHPQ2Smo6LamLt37O+nZXHJB/T7Z34v+U5cKwGIy3y
-	6jaC2aeayIZsFaZf9vlw9tmvKRBFgz8DdGr62xf7qrBAn+6q8HBtherlE5D2Fl+DlaO7pZNRUWQ
-	Xh+seJnrtbq1PGQS5iBUrJWidpbkXTEBQi6f1bK3pjNvwzbVUPjgNbC9IWij2M3+Ypg7hShI3b6
-	L+0IPcH1NbWZ1ZCyCdst6fDrg2SSM91tUwbrGlcHMXq1240qMPTMv7AI=
-X-Received: by 2002:a05:6512:124d:b0:5c5:6a11:3afd with SMTP id 2adb3069b0e04-5c5a4013bc7mr2889473e87.64.1798222069347;
-        Fri, 25 Dec 2026 10:07:49 -0800 (PST)
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5ZrCfkZsTNjuYrw15OAXmxbj1B45UMuEw+sTBd5SfIQ=;
+        b=yYeeDHMQknV2z/xJM1KU4LVc3bgf2mAn2OANfGnadN9B4p1UERXndXqM070m8T6nCy
+         BVZgfU+3eMRjvEQq6gGfcy/hVHDRjtY5569bvkjlyW4Te8ZRgtywYW5hex9U9CxmgZil
+         1N4nPEpZlCY1W4vniLlocfnNYnSeybTjD9JEO/7FuJPYel/0YfQfNyDKL8ppCq4CVVZH
+         vvSxWHF86DAarZSjtYOEV+s3sqU3zYploK4xvEAWLKHZ2PmaJ3lf08FqS+Ak/nqA4HjU
+         lz2CK3RBYY1SQZ8ErwYMO3zjNS8yPM0onxRYfRn96CzDgg7+J5JHn/Vxmd4P/D9dxicU
+         U61w==
+X-Gm-Message-State: AB4q+uE2NKA55FKA2uhmKymCD/MWMXXFagVOU14Kffbb+ZU7caQAByIM
+	CnyZLITsGIu2n/uO4HVfjHPVNCwTwd24Xe0oASv/Xj6LDIw72SnsOwLFS90wivt38lzY/g==
+X-Gm-Gg: AZFdTZdiZnGBnrk9qR2OVJGTUAiUbn3lOY5zXIz/0x97KimTznV8FFyYP7UsjtV08Tz
+	w1z/cPNuUHikj+f0Eq/DgIWsUPhGljaye5ymmkACFUaRe1H86sr0Sn8mvSNVYwKPoiFHpvP7+tt
+	zm+xos2Qy+3FK4eceNoMI5pAEjEntqb6ahZyt0f03cLvmk0lAX3sURh/iNrVqIB6wkWTS+PY4vD
+	AMZJbBscO+mEEFsiGJ6C/6+lxtMaEpVs70RZCMLB63+Z/dxn8Kdz+gqI4tE3UtUOs+5SWeqwtws
+	EIO/EGYv0earEDKHQz2jHeaijlQtwrNXFIQz6DotS0WBokSJDEPlB5ELIThfPFGgPbkY2I24Ve1
+	Kxo9XNCMRbz9+GYg0OsMknnwwr0CHok0ZCVNnIc/mr+X+BWsVRW5cEqPjl5VLIwdkWnUwsdv1RE
+	zF5hJqz6YmAUE1DQmUW0T144VpD0kElm3PXnLF4aksjz5P6Orj/+210KcbQ+TQay9ChGgdrCyra
+	PMCEZ0qq+2DRGpjckYbPo20HiADIwClRvQRh5liUfQh5pr4LQw7X29AGUrs8/WL4+kQULX461F2
+	b/YmTZZEDbdZlVcX9LlRmO62c0MqJ3ijwgaT80wYKFQCkbXaeC7XppSER/bQBr9xK+rWd+kV+9C
+	unvqI4QwpIM7+h2GY+ecnROgw2Xktl/Q/tNwz36DZOtmFpmJNxoUBQmSMv3HVFUoCWa/1HFnRFA
+	==
+X-Received: by 2002:a05:6512:692:b0:5c3:a4ef:df22 with SMTP id 2adb3069b0e04-5c5a401390emr3040786e87.57.1798222070219;
+        Fri, 25 Dec 2026 10:07:50 -0800 (PST)
 Received: from localhost.localdomain ([144.31.74.242])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c6a0bf3e2csm5600331fa.29.2026.12.25.10.07.48
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c6a0bf3e2csm5600331fa.29.2026.12.25.10.07.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 10:07:49 -0800 (PST)
+        Fri, 25 Dec 2026 10:07:50 -0800 (PST)
 From: Ichimoku Kageno <elmokinghamae259@gmail.com>
 To: dwarves@vger.kernel.org
 Cc: acme@kernel.org,
 	almagui@kernel.org,
 	Ichimoku Kageno <elmokinghamae259@gmail.com>
-Subject: [PATCH 0/4] btf_loader, prefcnt: Fix BTF segfault and UBSan shift in alignment inference
-Date: Fri, 25 Dec 2026 13:07:36 -0500
-Message-ID: <20261225180740.20426-1-elmokinghamae259@gmail.com>
+Subject: [PATCH 1/4] btf_loader: Initialize proto list heads in create_new_function()
+Date: Fri, 25 Dec 2026 13:07:37 -0500
+Message-ID: <20261225180740.20426-2-elmokinghamae259@gmail.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261225180740.20426-1-elmokinghamae259@gmail.com>
+References: <20261225180740.20426-1-elmokinghamae259@gmail.com>
 X-Mailing-List: dwarves@vger.kernel.org
 List-Id: <dwarves.vger.kernel.org>
 List-Post: <mailto:dwarves@vger.kernel.org>
@@ -96,34 +101,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-While investigating Debian bug #1017440 (prefcnt segfaulting when invoked
-without arguments, which falls back to loading /sys/kernel/btf/vmlinux),
-ASan/UBSan exposed two bugs in btf_loader.c and missing BTF prototype
-resolution in prefcnt.c:
+create_new_function() allocates struct function with tag__alloc() (zeroed
+memory) and initializes func->lexblock.tags, but leaves the list heads
+inside func->proto uninitialized.
 
-1. create_new_function() leaves func->proto list heads zero-initialized,
-   causing a NULL pointer dereference in prefcnt (and any caller walking
-   func->proto.parms).
-2. class__infer_alignment() underflows (byte_offset - smallest_offset) on
-   unions and shared-unit bitfields, triggering a 32-bit signed shift UB.
-3. prefcnt walks function->proto.parms directly instead of resolving the
-   BTF_KIND_FUNC_PROTO ftype when function->btf is set.
-4. Add a standalone BTF regression case to tests/prefcnt_coverage.sh.
+Any code walking func->proto.parms directly (such as prefcnt on BTF input
+or function__delete() via ftype__delete()) dereferences a NULL next
+pointer and segfaults.
 
-Tested with AddressSanitizer and UndefinedBehaviorSanitizer against both
-/sys/kernel/btf/vmlinux and tests/prefcnt_coverage.sh.
+Initialize func->proto.parms, template_type_params, and
+template_value_params just like cu__load_ftype() does.
 
-Ichimoku Kageno (4):
-  btf_loader: Initialize proto list heads in create_new_function()
-  btf_loader: Avoid unsigned underflow in class__infer_alignment()
-  prefcnt: Resolve BTF function prototypes
-  tests: Cover BTF loading in prefcnt_coverage.sh
+Link: https://bugs.debian.org/1017440
+Assisted-by: LLM
+Signed-off-by: Ichimoku Kageno <elmokinghamae259@gmail.com>
+---
+ btf_loader.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
- btf_loader.c              | 24 +++++++++++++-----------
- prefcnt.c                 | 14 ++++++++++++--
- tests/prefcnt_coverage.sh | 30 ++++++++++++++++++++++++++++++
- 3 files changed, 55 insertions(+), 13 deletions(-)
-
+diff --git a/btf_loader.c b/btf_loader.c
+index 821a6d8..50cc56d 100644
+--- a/btf_loader.c
++++ b/btf_loader.c
+@@ -120,6 +120,9 @@ static int create_new_function(struct cu *cu, const struct btf_type *tp, uint32_
+ 	func->proto.tag.tag = DW_TAG_subprogram;
+ 	func->proto.tag.type = tp->type;
+ 	func->name = cu__btf_str(cu, tp->name_off);
++	INIT_LIST_HEAD(&func->proto.parms);
++	INIT_LIST_HEAD(&func->proto.template_type_params);
++	INIT_LIST_HEAD(&func->proto.template_value_params);
+ 	INIT_LIST_HEAD(&func->lexblock.tags);
+ 	cu__add_tag_with_id(cu, &func->proto.tag, id);
+ 
 -- 
 2.47.3
 
