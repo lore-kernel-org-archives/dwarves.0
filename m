@@ -1,93 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798063626;
-	b=UTT2CWLglFkaMywXZHGJC3zaGi+TGdfmeWKHC2dnbvf3DpSESQKX2BlN1hXbD1dXhZGl
-	 5JV6yMoOpAgxw4c6VfoNggCnOJufVpKD48gRY1Pm4JtMpe+TWiSEokzwCGZGbfrpaGOqs
-	 bWcqZPoflf/W4qnPLX56d5UXmJq2PfqOKsPBbgezppuR3lewhgf9/z9pnvMF+5ShAd+Hk
-	 +25X+6Sl/DGTdpGR5O2QxgRyefOmu8NZr7eoKcd4i8RcheSlihEvMuE5LSLiMX9zEgDHV
-	 Sv6o6daPxlwJIEF2yu21MBT4SzuzmOh6JpfsbMrNioel61Y4e8PqLZUYWVUw/A2Gvtg==
+	t=1798222072;
+	b=AvBNdHL2HEoWndyJOXIGxNNDW6AVEbPjPrr/0kg2OJltMMv0QfyiOsMaZOr+Otf/3Sv9
+	 tyvZZjOqa2DUl7/9jtOg+bMcTc5YuEP2lGwBW3TxH3gAvHdSbLxar1TIv5Bm4v4enIzJI
+	 Owgj/tYqD96DJG+5jdZP2+WiSpyMGVWTYaP/82dRV6CqepuN/a9B0fi6Mq8kTeqv6zhVg
+	 mdY+xE6o4RLPpDzGEtzh6f9F6RgeQGHkfcfLFYCoCrc/KjCS9hKI9PW5pJ18zWT/FRQgR
+	 ULObtWS+RlCe4jkZ4icbDtXlExgBbfmsQZtAuJArdRFC0GKkCZBbIKgLMRVkewR+slg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798063626;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798222072;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=iLl+TpKIDxyfhVf4pSXIHOheldaFcVhwkiHDeZaGG4M=;
-	b=pzjF/LSm4RsO0R+GqjsKj06cPM4WT/PpliUArGQyPIPY/Rd+1yGMLcZO0F73iW2wWg5B
-	 3cA2R5t+1xzQ+JbpNMFyJIoXkNTB5tAlzDwFRW7ylcXSro4JYqkxD91EZkrM6rTFQkYBM
-	 6yO4HbQAEimQ27kBi62hp/EHvtcuOTUZ8DWPAM+6HUr4LjGVZP4zZ3fmUwwniXulqwivk
-	 tfju55+qHSiMy3K8UUyCsNRYi4XoR+PJcvkECLz3p5tQTXS1OLGjy6mvjt1lcYsEibUFS
-	 6huxqmKtz/zjs7mNpM77VjdyRql9Fd0K684YZeaPHXvcGJZlZzwxqoql5anyepPjnfg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=eZE/6SOmY3XnrEEPqbr7JH/7xF9rVVVCq59DztT/6Ns=;
+	b=I/qX56/o8D/NzGptdOKiAeRa6nHFx8oEAjzNAEHGBeVwhQ+9fhtJRgTdkjdZ+gu+FG4V
+	 WufJBDYUsrDkMXksDoQzlZIEhFNiMg/c35mDpMrEmHezoKEARGKlqsaccPHlNxUqlRId1
+	 9eiDXuPxRLSOz+oBaCXbYyPBcuxxkI2EK6iC3ru9fSd/8kCS4rfT+wcXQUnlwA9LNrFku
+	 MNnGMDYsAqVS3ycl9T/nOd7S/Y3ITThkHWH5ata08mdOTgZy/BteYCG1shMsCuDl+mSsK
+	 igzcH9sVNUMuhV9djMBrJLuQoOWq2utVWZtafW4TqS9yKa+J1UpYzuVY+8lKHG6FUTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xi5oRXL6;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lzZmJgES;
+	arc=none smtp.remote-ip=209.85.208.178
+Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com [209.85.208.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3536C606A31A
-	for <dwarves@vger.kernel.org>; Wed, 23 Dec 2026 22:07:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3536C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 954DC606A31A
+	for <dwarves@vger.kernel.org>; Fri, 25 Dec 2026 18:07:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 954DC606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xi5oRXL6
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso20436855e9.0
-        for <dwarves@vger.kernel.org>; Wed, 23 Dec 2026 14:07:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lzZmJgES
+Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3afe9073bc3so35920221fa.0
+        for <dwarves@vger.kernel.org>; Fri, 25 Dec 2026 10:07:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798063624; x=1798668424; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=iLl+TpKIDxyfhVf4pSXIHOheldaFcVhwkiHDeZaGG4M=;
-        b=xi5oRXL6b7B6dKylMEPI6KgVt0vBpq9iSHARnP6ysAxD7PI8pORLrAsLN6IB6O/9lP
-         qrvs0XUVVmoA/t83iss8dRdZFFCSX3W/KpaN6BCGmSAszHXwKusvc6IvRIeUQOCKq6yW
-         OqZTewDAxqivXO6zdeYDSERVtTgEEB8qT7aWwBQJQmXnjk9hjxTyInLoYAQG0tL1tQ1v
-         KPjbvNzXNADHpSBIQrAAFV0qFUOruy5xMpwcLscj3OiQEj8/vFOh6LvK+TuXDeEGRN0l
-         xPB3QkdyDyDgiRY2uW3PMxQ8gtVpUxIZyPHHSDoGuNAH0lyLLpQZVq/rMJ2ES3p/1oo1
-         /3XQ==
+        d=gmail.com; s=20260707; t=1798222070; x=1798826870; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eZE/6SOmY3XnrEEPqbr7JH/7xF9rVVVCq59DztT/6Ns=;
+        b=lzZmJgESrUhqN+XANN9YhdNBylHQCNyJi3DmLZK/tQOZ09Ob0rxENv3mB9U6j8+knN
+         fEP+iX2q15ag1HS6GZP/dVZzpCRI8tsNkVbPIZtW3hxW0rTtaY0HJaEcLnJ54DWi03no
+         Gt3N3qz9c0FxQIvqdhC773IVJ4OYnyP1v0POr+UNbvvT9GVuaONtPs4h5Zn+wjtUw336
+         bXkmoWnE00yYtcqqgDvZDYwSm9OKpfQN/RGihlvqJKQvOdudtwIFjkmh8qaNZrkdX9Fa
+         YNlVG3QY4MmyOare8vWIHIkV/GEmmJYmgdy/YWgQc22bacS8ZZI2fNrmFUw16wy2PH16
+         z5xQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798063624; x=1798668424;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=iLl+TpKIDxyfhVf4pSXIHOheldaFcVhwkiHDeZaGG4M=;
-        b=FPlYy27jq+dZ2pSTIqBKv4A3EDgHWZda96rS/etWfERGydGxge+hSDqm585hFvmolQ
-         dgVc/6SWpk1D/0jNYWcjCKRtN60N24d3rlojBeX0dEGA00FPbYbsF+iViLEhM5jP1uLm
-         3kHRaFooO5qOlnilrWe/5DiG14kVePh0gK2EHVPAInvvD9M0w21Bvi8r5L1unimc6jJv
-         Y+kgd79DT8UReTYyPibJsNn7SGXGRUeVjHvxon7CQFUOJtfwHJr8xvs0luS1Ov6jiIrK
-         QZlMRFWroP0Pg5WW5Q9cMENo+RuaoZ7VpPXCA3sExKNURS4rkWJ6lxceVsRJcnN6Bqvo
-         EyuA==
-X-Forwarded-Encrypted: i=1; AL+hErHrM8qbWNIVBQACtJet/54UzeaMyO6c7XUKEBQxZPLylbIoYGnVu7RF+RVObegMFn4nBLJMSbhk@vger.kernel.org
-X-Gm-Message-State: AB4q+uGUsQASLvi+EppOHIBiPbqs0si7eQ0D2CHAYAJdxwGSPUGE4sbS
-	Ep0mmvex2iQyqvEy8vOLBzzXRXYM5uDQpHb0s8LNY+vrA1dpsC8qEYRS5opv/iW0
-X-Gm-Gg: AZFdTZf41YCErW2CmK3sGYwrMcSoumW0NpNx5qqBFhi/3K6HNDK3YQyq7kl0kVB7ZF8
-	d5XbdUsFkITnpPAADHhED80nfGB/NDOSPSng4pY3Ww3h6BYcbF83OAIkYXdZnYruw3sAUd0D+mm
-	atbIGWzRh4txH9XD1T85JN9dtb/RcaMObl610OaiTfStOk41XnpnOigSbcjA1Tzl/coNbYSTwBz
-	8RxHxe3RY85zoMpCzc7Q6IN9fP2Ds2OePDwYeHH4u7BvCKQYtKychUnY0zn6iO9ueHgLHfkujpX
-	5250Hvursugspu/n24s9DI4GpZfd30qnGrPfo44iaPT5daQVDZXFmSokMzOVy6A1MCXp3uMDCru
-	NLoIZgX4AMfGAND6PeJyNZJMODYgkn59IF4tPmWCjr7v+Qg//cqzs6JyocUj7HejIwTvUAkQcs5
-	Iqi6qQbOsbH9zJgVz9be3A4gUtqRHMUCHsFR2nb4Sz5xpuT3zkWB+OWl7yxx7Tu5VByjwo+fISV
-	JnLavZCq8OKuXrlwaNBZARysbwBAkxpSfuYTanxmfSVaoSxYzBmsZgmX7v5OUwbdWqTKfiau8LV
-	6FVhqaKe/hcZKFTE8/0kU0/0eb3xXIQxbReF9w==
-X-Received: by 2002:a05:600c:6995:b0:4bd:a1a5:4503 with SMTP id 5b1f17b1804b1-4bdcf80943bmr120582075e9.0.1798063624305;
-        Wed, 23 Dec 2026 14:07:04 -0800 (PST)
-Received: from krava ([176.74.159.170])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f95dcsm404241865e9.7.2026.12.23.14.07.01
+        d=1e100.net; s=20260707; t=1798222070; x=1798826870;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eZE/6SOmY3XnrEEPqbr7JH/7xF9rVVVCq59DztT/6Ns=;
+        b=G4mxe6DZnqN6PJk6wvV0VjsnDnkxwTjzgHD3j+3I3iQlkY6fdw456u6OQoWSqcKhoA
+         11cydQUEGJy0PBkhqYh2ahTzadQtE0TxjxL4kt3KWc9P6CN4dFTUhqPoKAla8PUWm8sF
+         9MWgr+PKtfkglDMaedA9pk0DisxGC+groEBNztNB4IQcCeKfdH4BeI8mo8MBWywhv3e5
+         MMICx93O9mM45V4x43unTe94ob5rJpqiDXaVlFAgEjb5GBLYiZQyjXF0nJ3k15+n9vEX
+         f4dVGO+cxD5UdlHezkCZc8zoMUe2VGKLgPLbuxhQ8Grdu2b9VwWkgHJcnKKnhVypCjkI
+         AaLg==
+X-Gm-Message-State: AB4q+uE7AvVGwIjIuydoBnpKQ2n3xXROAGAnIJ4piU2/5lXZri8DAjq7
+	gdKfAIMjwLeK74YDFcpgHVDVSbe4szUna0FX/E/uEHv/1luY2k4wgxP1VxmUKx8yiPYhwg==
+X-Gm-Gg: AZFdTZc0of5GvtOI8IxDDQAYOOCnuOxQsCWxwRRHUKpVMOcrvOTMpgmjc3KcbGXAOD5
+	K6sY1qiS/zAwOetb174F3YAXsi7z/tlJSonKfkcOk5Agk/qQfJex04VX/ynb0wKMZvilE1AMfPv
+	lRpw99a3Y5wA048OXu9QeI+yg1334n9PnHpJhOd9LJcC9JsUlGbf4+1HiIXE0BiTlxUwFn/b2sR
+	qfuixkZaLf/JypCnT+wcFaMlZVsDVG4KlDg7wQn5lj9FhjkSkKjAVkCjaCedTJfHezOp3QVHOZs
+	ykieuoqN6qZf6q71soa+40YLzj6EUOuYnbFAROq/8mQkzC/ifjQoPbqwDjyVadsP8eAlvFQjJUU
+	Q82JpLkfRTuDnHWaWPkW9GRvfIFlfquiZjzD8LjkPqCRFIV4qyaVP4l36qnj+9CDBVkv5Pq3ZGl
+	+Nr3ko5yJ79TmEx/3dM1DilxOIKE47iOvQHPQ2Smo6LamLt37O+nZXHJB/T7Z34v+U5cKwGIy3y
+	6jaC2aeayIZsFaZf9vlw9tmvKRBFgz8DdGr62xf7qrBAn+6q8HBtherlE5D2Fl+DlaO7pZNRUWQ
+	Xh+seJnrtbq1PGQS5iBUrJWidpbkXTEBQi6f1bK3pjNvwzbVUPjgNbC9IWij2M3+Ypg7hShI3b6
+	L+0IPcH1NbWZ1ZCyCdst6fDrg2SSM91tUwbrGlcHMXq1240qMPTMv7AI=
+X-Received: by 2002:a05:6512:124d:b0:5c5:6a11:3afd with SMTP id 2adb3069b0e04-5c5a4013bc7mr2889473e87.64.1798222069347;
+        Fri, 25 Dec 2026 10:07:49 -0800 (PST)
+Received: from localhost.localdomain ([144.31.74.242])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c6a0bf3e2csm5600331fa.29.2026.12.25.10.07.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 14:07:03 -0800 (PST)
-From: Jiri Olsa <olsajiri@gmail.com>
-X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
-Date: Wed, 23 Dec 2026 23:06:57 +0100
-To: Alan Maguire <almagui@kernel.org>
-Cc: acme@kernel.org, ast@kernel.org, andrii@kernel.org,
-	dwarves@vger.kernel.org
-Subject: Re: [PATCH dwarves] pahole: Sync with libbpf mainline
-Message-ID: <ayxGAXDyvXrsDpZf@krava>
-References: <20261223120516.1981306-1-almagui@kernel.org>
+        Fri, 25 Dec 2026 10:07:49 -0800 (PST)
+From: Ichimoku Kageno <elmokinghamae259@gmail.com>
+To: dwarves@vger.kernel.org
+Cc: acme@kernel.org,
+	almagui@kernel.org,
+	Ichimoku Kageno <elmokinghamae259@gmail.com>
+Subject: [PATCH 0/4] btf_loader, prefcnt: Fix BTF segfault and UBSan shift in alignment inference
+Date: Fri, 25 Dec 2026 13:07:36 -0500
+Message-ID: <20261225180740.20426-1-elmokinghamae259@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: dwarves@vger.kernel.org
 List-Id: <dwarves.vger.kernel.org>
 List-Post: <mailto:dwarves@vger.kernel.org>
@@ -97,49 +94,36 @@ List-Unsubscribe: <mailto:dwarves+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dwarves+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261223120516.1981306-1-almagui@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 23, 2026 at 12:05:16PM +0000, Alan Maguire wrote:
-> Sync with libbpf commit 0a49968aa1bb ("Makefile: hide libbpf internals
-> in the static library too") [1].
-> 
-> Among other changes since the last sync, this pulls in the
-> btf__add_loc_param_opts() API, which allows a section name to be
-> specified for BTF_KIND_LOC_PARAM addresses.
-> 
-> Note that btf__dedup() no longer merges FUNCs of split BTF into
-> identical FUNCs in base BTF by default, so module BTF will keep its
-> own FUNCs; see libbpf commit 3825a30088c9 ("libbpf: Do not merge FUNCs
-> of split BTF into base BTF").
-> 
-> [1] https://github.com/libbpf/libbpf/commit/0a49968aa1bb092fce6cbe4c13e14ce7f4d01155
-> 
-> Signed-off-by: Alan Maguire <almagui@kernel.org>
+While investigating Debian bug #1017440 (prefcnt segfaulting when invoked
+without arguments, which falls back to loading /sys/kernel/btf/vmlinux),
+ASan/UBSan exposed two bugs in btf_loader.c and missing BTF prototype
+resolution in prefcnt.c:
 
-hi,
-tested with module inline address change [1] on top of this
+1. create_new_function() leaves func->proto list heads zero-initialized,
+   causing a NULL pointer dereference in prefcnt (and any caller walking
+   func->proto.parms).
+2. class__infer_alignment() underflows (byte_offset - smallest_offset) on
+   unions and shared-unit bitfields, triggering a 32-bit signed shift UB.
+3. prefcnt walks function->proto.parms directly instead of resolving the
+   BTF_KIND_FUNC_PROTO ftype when function->btf is set.
+4. Add a standalone BTF regression case to tests/prefcnt_coverage.sh.
 
-Acked-by: Jiri Olsa <jolsa@kernel.org>
+Tested with AddressSanitizer and UndefinedBehaviorSanitizer against both
+/sys/kernel/btf/vmlinux and tests/prefcnt_coverage.sh.
 
-thanks,
-jirka
+Ichimoku Kageno (4):
+  btf_loader: Initialize proto list heads in create_new_function()
+  btf_loader: Avoid unsigned underflow in class__infer_alignment()
+  prefcnt: Resolve BTF function prototypes
+  tests: Cover BTF loading in prefcnt_coverage.sh
 
+ btf_loader.c              | 24 +++++++++++++-----------
+ prefcnt.c                 | 14 ++++++++++++--
+ tests/prefcnt_coverage.sh | 30 ++++++++++++++++++++++++++++++
+ 3 files changed, 55 insertions(+), 13 deletions(-)
 
-[1] https://lore.kernel.org/bpf/20261218113305.37626-1-jolsa@kernel.org/
+-- 
+2.47.3
 
-> ---
->  lib/bpf | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/lib/bpf b/lib/bpf
-> index 6d0328e..0a49968 160000
-> --- a/lib/bpf
-> +++ b/lib/bpf
-> @@ -1 +1 @@
-> -Subproject commit 6d0328e76bddfbfeb67a1c7217fe9dfaec96fa10
-> +Subproject commit 0a49968aa1bb092fce6cbe4c13e14ce7f4d01155
-> -- 
-> 2.56.0
-> 
