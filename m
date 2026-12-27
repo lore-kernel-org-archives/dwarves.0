@@ -1,92 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798402137;
-	b=JIxs+STWuLY3rta/b1QqWo+RlLB/Wd9gIrmKHnPYvkJdxHGoHq+qIiBFyK8FdOfqH+ak
-	 hD0lV+nkEH4zXDu5JXhbv3WCulk/TznJ7hr2xxxKxAA2TF0K3e7hFnoekgU/vTDgagE6d
-	 W5W7ZKxgj4FM0bYTlcGlV1pXpoBh67N10yMgI/5dUwt4/7u9iX5PDOKX1fyUhCXKB2thj
-	 jOoskriW3Smy2gdqSoQ6ahl5/sRdDt3qeQqD8qR7eVqJaQKTnsrhjz4mhOK0SzJhNWLzQ
-	 DODeH6v/pD7B/isC6X2ajC8BScb2JTux9IOLDSJzI7WqaXcDu2mlAH6zhgD309coNGg==
+	t=1798402138;
+	b=AWuPnVx8+Y4jtcfE67bSA9C0F652mf5swNIfOD9VrFzhcCvZfmynyKZh27GPRMWITcLS
+	 H6dE3kFe0pD760iZ804ayUC1zSkCIVWR2BwTWviYOYUhY9IGWtOstMtcqRdrUT+OTEG+w
+	 xbP3G4XhuPwb9r43XvkbktDeCQ8Nqw1HmJeMpBMXkWoq6etHp5ZJaRhs2ZzYkIlNx4nhS
+	 Oh7iRFGn/Rshx1JWPINSbFo+1u4pQmxhYLtBvDLDB3wHM+CZWpBcskHgiV09GkgqCj2Yi
+	 jJ4pzP3C0qMyB4uO3tAD11uvVpJ2WYF1Ub6ZaF9tsijAAPTsV66OJcJt7YV6jDu517g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798402137;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798402138;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=7kGVwOVNNRVcC/7dRlrxK4+uNzA3p49r1inqow2yuhA=;
-	b=CsalAflavU9EXCPGDnK27T2mnGMZ82W9nlNmDyHntQCQ904KyNFBdvOsAkVOEirpwJey
-	 lPnzm0hTlpfMy/F2wkZDZgT2pQ90p6IfCoIfovkY5OBg1ahYvIKX6pqpK9qeLYzU7yokE
-	 5PSQUWS9jOBVFgBRGu2R7F+nxLsaIfgtisZFwbA3UUnJgJoYtTfqZ+O3Jm2vulPsfL4Au
-	 1zF/+CGj77sP0w923Wlbeeg47A3aDFP7Kax8Ipk8/upq99Ef445bSLoi45wt8GFf74G6Q
-	 b2GkdwxfFLd0pltKciSap3IDKe3x5cE/rZYnjh6R+WBHVwl2whIZifEvk3ltprlFsqA==
+	bh=E2lmbX6GmUk9MnLnizS3fa/O/7JG5OR9TTc72QNeUMo=;
+	b=eVucVCp3Bejnw6hH51hH+zlQxNe0UWOCo+uCmmVbTVggh8oUqmGuvXHG3Pc+EY7WXm5o
+	 Mv6CHeQR0nQlS8qCijW+AjyEj5LNOOs8QOjz7DFQAavGP56AdSLKIT1P7PrqlgW1kw+Mv
+	 2JG2a8V07B6hPVXscMtndgNyNREWWhtQN6Lp7uJKEIwRk68n2EKmXwJpV/VyqyuN3tjxY
+	 DHmA+V7zzGuf5zhb5pHxb04x6JTVCBks7uydQzmQ/a7pdUZzFrn0fqCSmOs/ePLWHno8z
+	 f2UAqeLbzalwMPxdTxIj/3mB+KNdy78tc4VTTneXJswmitkgs64AO+himsJe1Sp7ctg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LVBjPCuy;
-	arc=none smtp.remote-ip=209.85.167.48
-Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CGZSw0NB;
+	arc=none smtp.remote-ip=209.85.167.43
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A46EA606A31A
-	for <dwarves@vger.kernel.org>; Sun, 27 Dec 2026 20:08:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A46EA606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A8AD606A31A
+	for <dwarves@vger.kernel.org>; Sun, 27 Dec 2026 20:08:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A8AD606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LVBjPCuy
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c5c110dab9so3856450e87.0
-        for <dwarves@vger.kernel.org>; Sun, 27 Dec 2026 12:08:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CGZSw0NB
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c5ad0c9ce1so3308770e87.2
+        for <dwarves@vger.kernel.org>; Sun, 27 Dec 2026 12:08:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798402135; x=1799006935; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798402137; x=1799006937; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7kGVwOVNNRVcC/7dRlrxK4+uNzA3p49r1inqow2yuhA=;
-        b=LVBjPCuyDswtwkxzzCkZwkpqrvTaUMq6UKpQh+3Hz1pu8P5iiMJK3KoSffM3Z9j1py
-         w06bHhBorphijvuMgJjoOzVz3/lQuWqdE3FFJJsxxbDr122iCxBZUwZ04mKL2zy6rKzZ
-         stxVi5l/Z4gGvL0A+YM24FNhUpWQIPLwoVYc06Se9dAZm8/3p1WtX6DiUBY4QP8KDpIP
-         7LgH18Tl+Pv6imhB8lhYytXvwHr4ytiEJ+KXH3Ux79LobQCuGQTtKBNX7B5BpqeJ2G86
-         x4DSjBy7KNTWgtDU3zQJncTt5sSCsG8rnjZqoC5yhLskCbz+F9v10rI+giKCZPfjAQTZ
-         yrRA==
+        bh=E2lmbX6GmUk9MnLnizS3fa/O/7JG5OR9TTc72QNeUMo=;
+        b=CGZSw0NBxKtbFpd9oz0CstzTVYFuU5pUjEzzxgKYEiKSCY4gnQa9Fyc2qv8HY4x0O9
+         x+hZthZzmRaKcddH9pVmsucHU/xbfoi86bMh++53H9glBEIEKUi/xfC29J2WuA6fk2OF
+         bKEDgoWCVMSw0K8EEzhmO/1Dxo4mq0exUcvggIDQQo/FAvLzQWtiehquwZWGm756mzYk
+         cMOb8R6NxT6Dlyh9zoG41LHOOcjUTnuWS3coOcOlLeNzt2ja/lm8Oe/HfK0q6GZDWpeu
+         Ol9Ul/+LvDAtC8h3t4mV6BkbQ/v6XGLc6v6dKVSU5uduh9AfrWdoRRuMt7G6or5qzIzm
+         DLaA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798402135; x=1799006935;
+        d=1e100.net; s=20260707; t=1798402137; x=1799006937;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7kGVwOVNNRVcC/7dRlrxK4+uNzA3p49r1inqow2yuhA=;
-        b=Hx8h3nN/b0MZQ37ePE+8tm1zT5TWSfR/7Jj0EsoZHm4PmnKKi61R8U7YvphSVaZonC
-         ut15/Cb4OWp8VWFlpZNXlWLYDBZ8gOPdozQ285p5Ne6eOHqAdQgywLsq7tlq/LvKJeue
-         ElwSMKMTsUeSt5w/j7wV3aKE9DRJtxAzau3+riWvywitQs3wcM8RvqG/GgaLzMp1qeuX
-         98jt5AyiPfUPs2Ng5gzQp4fUN08/iTAnpPoMGbfPq/cG38oGQsWt+JHJlWrdGwLR6Idr
-         01vfeJDwA3enCpFb1/bGHz2gbqeN5uK6MSPf0X+gzgBZiKGuEP1W/nWT5XgcOFGBoU88
-         qlng==
-X-Gm-Message-State: AB4q+uFGIpQnMYBmamHyobVmfQb1DyoyKuNry76IxEjJt8/P8w8rtQO8
-	MAO2cEKold1k/SG8mSmpCjyd4LOoXOa2PME1P9lVJ6C/DEPck/s7hd4oVdGeINn29r8=
-X-Gm-Gg: AZFdTZd6h95uVfXV2DyDS+woDA0U8zE5ijrG0zt/FJEO/AJk9tstg89dUn1XPKq1UhD
-	7hDm0964OLY+1l85FWmbF8oQXTMWhtywaFDmwn8TSvyp3BIR53KueQRTU/iFcxTKJt/U2Gvdmyq
-	FiIp9JUf8Qf43JirYthvAmkOMAJIE1bJcokEjc5sxW2xVvB2INgbGg2ySUnte+BvkrRwoLZE5Mu
-	s8xlWCLqQFF9qkH0mtgXJkRDbsWOtxW61aRsu5cuxEVDc0gaNsn8+0y6sTOs+RT1039x/Gcq+ks
-	/ro0N+Bj47jYXfd2MxznEN+qoWFPUH/8D6Xc/MOzJ6ypsmH57fkMays3g6yMv6T23rzGOXTWh+2
-	uowr9gv8Tj7HflZztIz0IaUNjD28OmMR7OKpTflvv0oSHMrcNiv7+GL8y7gl4FRacILpVU03+dJ
-	aovBigYhLFwB5gxVHMpxZXd1sPAD3ZP3e7Xxbp2fehgJ4Ie70BiJf2jka/5/x2xtS1+X7Wxqs5W
-	cMm9YogJyDTQWRwrLcuoUDf6dPrtG2WAJ47xQBEl3tiTCUW5ubXlu6B8zz9d7gbE5vnf4CoKEJo
-	wVuzJPJkXTbh9PR6C6icYV64NC0tiT+60UXIm2PMX0W+1+lkSAWNE9qEKabHQagHQrUjOkwYVId
-	y90eoxNPVkyNsjcTxhIjBwVqwzlV53mdL4KYcZVNMbUMRhLTI0RKV
-X-Received: by 2002:a05:6512:2216:b0:5c5:85b8:2df8 with SMTP id 2adb3069b0e04-5c5a3ae5a61mr3453931e87.7.1798402134485;
-        Sun, 27 Dec 2026 12:08:54 -0800 (PST)
+        bh=E2lmbX6GmUk9MnLnizS3fa/O/7JG5OR9TTc72QNeUMo=;
+        b=MnlzmEN8qEWL7wfw2RV3CUbSkGzAAsXHhFB3BArizkAYYMwe4gZBtEkyTQKgkVt8Fp
+         cikoyEgVuyZTGOh/pl1MmCfKHbFv3JL5DR0L+598sYaB+qUI3MNrSoZ6LBvWnzTLBj5t
+         jMI97EnvYatOJ8FKZEmCzvlZqlrWhuFYWbrHx0O68yQDwlGfD8lGADThujyuC6VM2Yq8
+         q6vPcJvALGuk03AadM0bsDR1oDZFxz5/+DxKmdBi428WcxF4SYLAjE5PM0/UbxKxxkal
+         qIkF+bjUyACKZboJOAPYSzaewe292C59/+8U0NNcI2jp0VEm2VIv6kB5rIdam6PCxj7+
+         jcxw==
+X-Gm-Message-State: AB4q+uH4aKTA8CdtfmfDdS8TaLbsmC7G/3K23QIFbR29GCP5Or8h0lWM
+	5jtc7ErMybsrX13jpNdIaRpe+UeMnyI7IH2B+XB+DCPmAeGEnFOQWDc0o0vFe+sFi2U=
+X-Gm-Gg: AZFdTZcJ/VzUtfZmbzKk0xvclK8GdwiaKG/iV4Sr+RA5m8yIjt2VDxYZOTru0LKqKfA
+	wl6OzWxl35IRw+MQqO4pSj9S1hrt9bnrlAm3Q6RR0tk4JJl1alWKMBxaBaOzUZMva7Q982a/r7O
+	PQK/GL041qbirxAQ2CHGwdU7eFWnHPShkowDv2llzVPC1PkV2KXiNfVfoPPzJwg/EY+VHIOlq1J
+	t8ciAyR4a3VjApqVzn3wyhV54znaeksxcV9dvOsR9mEWGEPZW+WD/fUGHRFQvEPfAWDOlFJwnft
+	7b0wT7yk+/NjI4uCfL+I5mBworBVdBisCXahlVErtClemg87lRVgr3Zxl9vuMaw5vP3u7N21mzj
+	xgZIKIdUK18Nzx18/V4o60Go9LXkYELcYS19Rl5iM+ubgdK5QBPI5E9XMJBxDlbpx8iTe1osehh
+	/ee8s6Wtd5F/K6/R0dEt6Eu3Blz5wckBs1yXkPU2cauiXjEWp9lOlN9VbJKaBhMZ38eFXRCFE+b
+	c3o4mDaKXX9h+Di+Wlzqpvc627FLK8H6IX7/IjEZ2JTVq3jNKi/50qsOfIRf1t0GqeL0mK3KhPs
+	xuLnJTsU5NPobV9zMN3W6OypiB/TF9y2oB3uwfDXVnOTPZ1u3vvr/tFMRwwlb4SDK7Nw0FVwCl9
+	NuXaZJxyCyZHn9oLTspdzvOoli26znV4s9KlWrWGr2WNv3dxeLQkI
+X-Received: by 2002:a05:6512:b9b:b0:5c5:c9fb:ecee with SMTP id 2adb3069b0e04-5c5c9fbf576mr3135380e87.53.1798402136427;
+        Sun, 27 Dec 2026 12:08:56 -0800 (PST)
 Received: from localhost.localdomain ([80.247.205.32])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5dd1325e0sm1603440e87.53.2026.12.27.12.08.52
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5dd1325e0sm1603440e87.53.2026.12.27.12.08.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 12:08:54 -0800 (PST)
+        Sun, 27 Dec 2026 12:08:56 -0800 (PST)
 From: Ichimoku Kagenou <elmokinghamae259@gmail.com>
 To: dwarves@vger.kernel.org
 Cc: acme@kernel.org,
 	almagui@kernel.org,
 	linux@alanderk.com,
 	Ichimoku Kagenou <elmokinghamae259@gmail.com>
-Subject: [PATCH 2/6] dwarf_loader: Sort only non-static data members in type__sort_by_offset()
-Date: Sun, 27 Dec 2026 15:08:30 -0500
-Message-ID: <20261227200834.94025-3-elmokinghamae259@gmail.com>
+Subject: [PATCH 3/6] dwarves, dwarf_loader: Track offset-reordering per type for merged CUs
+Date: Sun, 27 Dec 2026 15:08:31 -0500
+Message-ID: <20261227200834.94025-4-elmokinghamae259@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261227200834.94025-1-elmokinghamae259@gmail.com>
 References: <20261227200834.94025-1-elmokinghamae259@gmail.com>
@@ -101,126 +101,200 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-type__sort_by_offset() walks namespace.tags with
-type__for_each_data_member() and casts current_member->tag.node.next
-unconditionally to struct class_member * without checking that the next
-entry is a DW_TAG_member.  When a type also holds DW_TAG_subprogram
-methods, template parameters, or inheritance tags, it reads a bogus
-byte_offset from another tag type and reorders data members around it.
-In a Rust object compiled with rustc 1.101.0, method sum_fields (placed
-after all fields in DWARF) was moved between fields b (0) and d (8) in
-pdwtags output.  The goto restart loop also degrades to O(N^3) on
-reverse-ordered lists.
+When cus__merge_and_process_cu() merges multiple CUs (for LTO or
+force_cu_merging), cu->language keeps the language of the first
+non-filtered CU.  If a C CU precedes a Rust CU, cu__finalize() skips
+cu__sort_types_by_offset() and pahole miscomputes Rust struct layouts
+(e.g. reporting a BRAIN FART ALERT and bogus forced holes on TuplePair).
+Conversely, if a Rust CU precedes a C or C++ CU, non-Rust types would
+be sorted as well.
 
-Replace the bubble sort with a stable O(N log N) qsort over
-(byte_offset, original index) for non-static DW_TAG_member entries only.
-Placeholder list_head markers keep all non-member tags and static
-members in their original positions.  Return early without allocating
-when members are already sorted.
+Add a 1-bit reorders_offsets flag into the existing 1-bit hole in
+struct type (offset 158:7; sizeof(struct type) stays 216 bytes) and
+initialize it to 0 in __type__init() and from the active sub-CU
+language in type__init().  Temporarily switch cu->language while loading
+each non-filtered sub-CU inside cus__merge_and_process_cu() (restoring
+the first kept CU's language afterward so language filtering behaves
+unchanged), pass a local has_reordered_offsets flag to cu__finalize(),
+and gate type__sort_by_offset() on type->reorders_offsets.
 
-Fixes: c4eb1897d1f3 ("core: Check that we're adding DW_TAG_member sorted by byte offset")
+Fixes: 9c71f2e161de ("dwarf_loader: Take the merged CU language from a CU that is kept")
 Signed-off-by: Ichimoku Kagenou <elmokinghamae259@gmail.com>
 ---
- dwarf_loader.c | 72 ++++++++++++++++++++++++++++++++++++++++++--------
- 1 file changed, 61 insertions(+), 11 deletions(-)
+ dwarf_loader.c | 66 +++++++++++++++++++++++++++++++++++---------------
+ dwarves.c      |  1 +
+ dwarves.h      |  1 +
+ 3 files changed, 48 insertions(+), 20 deletions(-)
 
 diff --git a/dwarf_loader.c b/dwarf_loader.c
-index ed4ab98..3490308 100644
+index 3490308..8bc4e8c 100644
 --- a/dwarf_loader.c
 +++ b/dwarf_loader.c
-@@ -4807,31 +4807,81 @@ static bool cu__language_reorders_offsets(const struct cu *cu)
- 	return cu->language == DW_LANG_Rust;
+@@ -1016,6 +1016,16 @@ static struct namespace *namespace__new(Dwarf_Die *die, struct cu *cu, struct co
+ 	return namespace;
  }
  
--static int type__sort_by_offset(struct tag *tag, struct cu *cu, void *cookie __maybe_unused)
-+struct member_sort_entry {
-+	struct class_member *member;
-+	size_t		     index;
-+};
-+
-+static int member_sort_entry__cmp(const void *a, const void *b)
++static bool language_reorders_offsets(uint16_t language)
 +{
-+	const struct member_sort_entry *ea = a;
-+	const struct member_sort_entry *eb = b;
-+
-+	if (ea->member->byte_offset != eb->member->byte_offset)
-+		return ea->member->byte_offset < eb->member->byte_offset ? -1 : 1;
-+	if (ea->index != eb->index)
-+		return ea->index < eb->index ? -1 : 1;
-+	return 0;
++	return language == DW_LANG_Rust;
 +}
 +
-+static int type__sort_by_offset(struct tag *tag, struct cu *cu __maybe_unused,
-+				void *cookie __maybe_unused)
++static bool cu__language_reorders_offsets(const struct cu *cu)
++{
++	return language_reorders_offsets(cu->language);
++}
++
+ static void type__init(struct type *type, Dwarf_Die *die, struct cu *cu, struct conf_load *conf)
  {
- 	if (!tag__is_type(tag))
- 		return 0;
+ 	namespace__init(&type->namespace, die, cu, conf);
+@@ -1030,6 +1040,7 @@ static void type__init(struct type *type, Dwarf_Die *die, struct cu *cu, struct
+ 	type->nr_members	 = 0;
+ 	type->nr_static_members	 = 0;
+ 	type->is_signed_enum	 = 0;
++	type->reorders_offsets	 = cu__language_reorders_offsets(cu);
  
- 	struct type *type = tag__type(tag);
--	struct class_member *current_member;
-+	struct class_member *current_member, *tmp;
-+	size_t count = 0, i = 0;
-+	uint32_t prev_offset = 0;
-+	bool need_sort = false;
- 
--	// There may be more than DW_TAG_members entries in the type tags, so do a simple
--	// bubble sort for now, so that the other non tags stay where they are.
--restart:
- 	type__for_each_data_member(type, current_member) {
--		if (list_is_last(&current_member->tag.node, &type->namespace.tags))
--		       break;
-+		if (current_member->is_static)
-+			continue;
-+		if (count > 0 && current_member->byte_offset < prev_offset)
-+			need_sort = true;
-+		prev_offset = current_member->byte_offset;
-+		++count;
-+	}
- 
--		struct class_member *next_member = list_entry(current_member->tag.node.next, typeof(*current_member), tag.node);
-+	if (!need_sort)
-+		return 0;
- 
--		if (current_member->byte_offset <= next_member->byte_offset)
-+	struct member_sort_entry *entries = malloc(count * sizeof(*entries));
-+	struct list_head *markers = malloc(count * sizeof(*markers));
-+
-+	if (!entries || !markers) {
-+		free(entries);
-+		free(markers);
-+		return -ENOMEM;
-+	}
-+
-+	type__for_each_data_member_safe(type, current_member, tmp) {
-+		struct list_head *prev;
-+
-+		if (current_member->is_static)
- 			continue;
- 
-+		entries[i].member = current_member;
-+		entries[i].index = i;
-+		prev = current_member->tag.node.prev;
- 		list_del(&current_member->tag.node);
--		list_add(&current_member->tag.node, &next_member->tag.node);
--		goto restart;
-+		list_add(&markers[i], prev);
-+		++i;
-+	}
-+
-+	qsort(entries, count, sizeof(*entries), member_sort_entry__cmp);
-+
-+	for (i = 0; i < count; ++i) {
-+		struct list_head *prev = markers[i].prev;
-+
-+		list_del(&markers[i]);
-+		list_add(&entries[i].member->tag.node, prev);
- 	}
- 
-+	free(entries);
-+	free(markers);
+ 	Dwarf_Attribute attr;
+ 	if (dwarf_attr(die, DW_AT_type, &attr) != NULL) {
+@@ -4802,11 +4813,6 @@ static int class_member__cache_byte_size(struct tag *tag, struct cu *cu,
  	return 0;
  }
  
+-static bool cu__language_reorders_offsets(const struct cu *cu)
+-{
+-	return cu->language == DW_LANG_Rust;
+-}
+-
+ struct member_sort_entry {
+ 	struct class_member *member;
+ 	size_t		     index;
+@@ -4836,6 +4842,9 @@ static int type__sort_by_offset(struct tag *tag, struct cu *cu __maybe_unused,
+ 	uint32_t prev_offset = 0;
+ 	bool need_sort = false;
+ 
++	if (!type->reorders_offsets)
++		return 0;
++
+ 	type__for_each_data_member(type, current_member) {
+ 		if (current_member->is_static)
+ 			continue;
+@@ -4890,11 +4899,12 @@ static void cu__sort_types_by_offset(struct cu *cu, struct conf_load *conf)
+ 	cu__for_all_tags(cu, type__sort_by_offset, conf);
+ }
+ 
+-static void cu__finalize(struct cu *cu, struct cus *cus, struct conf_load *conf)
++static void cu__finalize(struct cu *cu, struct cus *cus, struct conf_load *conf,
++			 bool sort_reordered)
+ {
+ 	cu__for_all_tags(cu, class_member__cache_byte_size, conf);
+ 
+-	if (cu__language_reorders_offsets(cu))
++	if (sort_reordered || cu__language_reorders_offsets(cu))
+ 		cu__sort_types_by_offset(cu, conf);
+ }
+ 
+@@ -5305,7 +5315,7 @@ static struct cu *dwarf_loader__decode_next_cu(struct dwarf_cus *dcus)
+ 	if (err)
+ 		goto out_error;
+ 
+-	cu__finalize(dcu->cu, dcus->cus, dcus->conf);
++	cu__finalize(dcu->cu, dcus->cus, dcus->conf, false);
+ 
+ 	return dcu->cu;
+ 
+@@ -5462,6 +5472,7 @@ static int cus__merge_and_process_cu(struct cus *cus, struct conf_load *conf,
+ 	Dwarf_Off off = 0, noff;
+ 	struct cu *cu = NULL;
+ 	bool kept_cu = false;
++	bool has_reordered_offsets = false;
+ 	size_t cuhl;
+ 
+ 	while (dwarf_nextcu(dw, off, &noff, &cuhl, NULL, &pointer_size,
+@@ -5591,18 +5602,33 @@ static int cus__merge_and_process_cu(struct cus *cus, struct conf_load *conf,
+ 
+ 		/*
+ 		 * pahole filters the merged CU by language again, so it must
+-		 * not keep the language of a CU filtered out here.
++		 * not keep the language of a CU filtered out here.  Still,
++		 * switch cu->language while loading each sub-CU so per-type
++		 * metadata (e.g. reorders_offsets) and cu__is_c() match it.
+ 		 */
+-		if (!filtered && !kept_cu) {
+-			cu->language = attr_numeric(cu_die, DW_AT_language);
+-			cu->producer_clang = attr_producer_clang(cu_die);
+-			kept_cu = true;
+-		}
++		if (!filtered) {
++			uint16_t saved_lang = cu->language;
++			uint16_t sub_lang = attr_numeric(cu_die, DW_AT_language);
++
++			if (!kept_cu) {
++				cu->language = sub_lang;
++				cu->producer_clang = attr_producer_clang(cu_die);
++				saved_lang = sub_lang;
++				kept_cu = true;
++			} else {
++				cu->language = sub_lang;
++			}
++
++			if (language_reorders_offsets(sub_lang))
++				has_reordered_offsets = true;
+ 
+-		Dwarf_Die child;
+-		if (!filtered && dwarf_child(cu_die, &child) == 0 &&
+-		    die__process_unit(&child, cu, conf, 0) != 0)
+-			goto out_abort;
++			Dwarf_Die child;
++			if (dwarf_child(cu_die, &child) == 0 &&
++			    die__process_unit(&child, cu, conf, 0) != 0)
++				goto out_abort;
++
++			cu->language = saved_lang;
++		}
+ 
+ 		off = noff;
+ 	}
+@@ -5626,7 +5652,7 @@ static int cus__merge_and_process_cu(struct cus *cus, struct conf_load *conf,
+ 	if (cu__resolve_func_ret_types_optimized(cu, conf) != LSK__KEEPIT)
+ 		goto out_abort;
+ 
+-	cu__finalize(cu, cus, conf);
++	cu__finalize(cu, cus, conf, has_reordered_offsets);
+ 	if (cus__steal_now(cus, cu, conf) == LSK__ABORT)
+ 		goto out_abort;
+ 
+@@ -5659,7 +5685,7 @@ static int cus__load_module(struct cus *cus, struct conf_load *conf,
+ 		return res;
+ 
+ 	if (type_cu != NULL) {
+-		cu__finalize(type_cu, cus, conf);
++		cu__finalize(type_cu, cus, conf, false);
+ 		if (conf && conf->steal)
+ 			type_lsk = conf->steal(type_cu, conf);
+ 		/* Defer cu__delete() for LSK__DELETE until after main
+diff --git a/dwarves.c b/dwarves.c
+index fe4f5e4..b8d7d2e 100644
+--- a/dwarves.c
++++ b/dwarves.c
+@@ -434,6 +434,7 @@ void __type__init(struct type *type)
+ 	type->member_prefix = NULL;
+ 	type->member_prefix_len = 0;
+ 	type->suffix_disambiguation = 0;
++	type->reorders_offsets = 0;
+ }
+ 
+ struct class_member *
+diff --git a/dwarves.h b/dwarves.h
+index 07d85e6..0cad360 100644
+--- a/dwarves.h
++++ b/dwarves.h
+@@ -1368,6 +1368,7 @@ struct type {
+ 	uint8_t		 fwd_decl_emitted:1;
+ 	uint8_t		 resized:1;
+ 	uint8_t		 is_signed_enum:1;
++	uint8_t		 reorders_offsets:1;
+ 	struct list_head template_type_params;
+ 	struct list_head template_value_params;
+ 	struct list_head variant_parts;
 -- 
 2.47.3
 
