@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798388809;
-	b=mOTbL18Xwr4kq5Bx9BsReJQShuRCoDq4tscbPy7WLX+HZ0AxFTtLVchXeU3m3OJkJb1U
-	 iGbPf4Rzx/RtVMIdvdPPykirSPGsyxiqiWPN67HknCmDrogSOs/0Drtp37kTc7poKEqJ1
-	 hfqmyZMURRaN9xy7CR1kTqZZXhFYASzYqP3YtHutbo8zvsTlQrRFFk2rfBfih+36HN033
-	 AWAMv0L7G1uW+EpmSnsjgB0XJ8J9ryXXLXK06prEg4aWQopwmcKPoS0Xig9bFV+3SDMmA
-	 yup1c89b2h57JCNfLlm2IcKbgsL4X8VqyDD5bBOoGpQqnBalGZ0JWfWtCPu4eCyUfiQ==
+	t=1798388811;
+	b=HY9bf4oTqtA9xGe98b74naE49yUd1ZfoBax4gUe1LF3MxmmI1dfWvYZzaat6J0faaJk+
+	 /aVAlQ9533aeqfx33yDLMizITdHbeSOrcl7EyvGZDoEFrm4u/1g4GG4DayF66EL5o/37E
+	 +HBqFaZ9IoMMlIjwmWGwAg85HZDiul46AWk9/n3l+/hdwBR3L+edNRm7+7UsrVHHyl0eK
+	 eGxVx7uqw3S5uIeCGJURTCpDuDBdQvWZ8owEGgTInx473d5Mnwe3XNuNIx0bw2lzZ8EGg
+	 MVMpp9iJYdQIiwLs8H7s95qemsv6Hy80zUxUaNdEeJkn5YO6fF6aNuGRYVkk/2kSCRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798388809;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798388811;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=aPEZ6EdM1SiVmgYLYWXAiiZaFE2C/HupNSD167Q5THY=;
-	b=yAprWf4R9HJdo0WrDQsuk1JMqpUI99IekXlHA8gsdMVldpdK4/uuxWvsm2FFocYnTXR0
-	 arDtQx3ggeqoKpL0TSv2G2DJS/rK4qdu0qjARnzPf4xJsoEIlg/S3Q2WvXet6GR/Hzt4x
-	 qaCy2BDzy46X7PTjY3jIbELcENcBodFkE5CqBj2sAqMmyLFld1EgSrk+cnucHZojLFdgB
-	 JRq6kj/4FKtin0CuLta2G7W1KrEl4J7e62gcMbBOhlpBDtSpUCPXqoDnYJ28OW54OpCNr
-	 mrl0eLDoGcJTCYckPiLUbRXI+QvueJRlNxJm2XJW7XqmFVKkvf0Ox9O2Jllhaa2V1MQ==
+	bh=KAiigL3wkxUwa5pPjQwSyzVieQ/pE9MMTzsuekbf3Yg=;
+	b=XJv7hwYnU7C19mPjakcJ0g0ShvMD3mhpqfI/F4TUtP/Y7+xiIp5GaTmdwoPAPvYaHsQX
+	 9Yd9xCgYSRPnGCbwZOlJF85fcwS/kozdSu8vAvz88zxIQtt4f78OAosRAUpzKUza+8ZMK
+	 9pHZG9S92Uf9yBaE43q8DIp/lPF1znQ/xoeZ1MJ3x3o6ML3zeje1Fvz2gdVmHx6PXtivj
+	 l7E94+5iFfZs+bl+ySV1c0mtGuiHMdydFfhCjm6R0w5zTbuwG9ng6HRvKa8UoSsnRb8vz
+	 tMXSKznhD9w/nTizgSbOHL0SWZMosQ4Izx4TwRqWFGXQfE1LcnilHqVcDpK7ewL7ZKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OZyo4M6o;
-	arc=none smtp.remote-ip=209.85.167.48
-Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GeD2QKzW;
+	arc=none smtp.remote-ip=209.85.208.169
+Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73830606A31A
-	for <dwarves@vger.kernel.org>; Sun, 27 Dec 2026 16:26:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73830606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CEB7606A31A
+	for <dwarves@vger.kernel.org>; Sun, 27 Dec 2026 16:26:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CEB7606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OZyo4M6o
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c5ffa29ca0so134421e87.0
-        for <dwarves@vger.kernel.org>; Sun, 27 Dec 2026 08:26:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GeD2QKzW
+Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3c344338b16so40937761fa.0
+        for <dwarves@vger.kernel.org>; Sun, 27 Dec 2026 08:26:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798388808; x=1798993608; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798388809; x=1798993609; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=aPEZ6EdM1SiVmgYLYWXAiiZaFE2C/HupNSD167Q5THY=;
-        b=OZyo4M6o0oqv5rXRQ9BLp5ALKWpl17dQxbs6j6klOmvfxVJ51mxL2bTKc+kMY+NQZW
-         pe1Db1mX0BL/gGfuPtwqQanHCtO0vgVkyCMk5peYXkCYE4bMcVe+/3QbAaAvKkJfTih3
-         a9WTsVpTzEZg/GvJ6E269Gvo4+BJ1p1KG2Siodx90zRDBmYL9PLCM06Nwvn9i+d8ZNcp
-         jwdW1Da/p6wVnUaSNiiDUAFMBGaKO4cVVqsg3MJhMtV1BWjAcb44UfzwidqhlwLGENxk
-         OycTUJqGZedxwTzs8VRctMBoYjBPLp9+Xra4DbsLbsO55DwX6eXCgK2hCXPHU/hs1T3f
-         ovag==
+        bh=KAiigL3wkxUwa5pPjQwSyzVieQ/pE9MMTzsuekbf3Yg=;
+        b=GeD2QKzWQrH2JV9VqUgcATKR1cMePkl7o9x4BCs8ReHosfM1/nCzb9cWxcYZzxhxEE
+         sRBMKQPhn65+du6NK0XwfYVx7NYogmion+qxJOpaUD8xah4W1OnphE8R0w4fnM+WGxoP
+         6oDDG6nXJa4tNnDZRyeGFNq4BCtUb/GLbyxY3tZagyw4i6j3BGBeu94T64nhIi1dnvvI
+         mAVNo79+v13aCfbAOtbnBu5c+FfwzCYCZvQSuB9dVxXFxZi3mRUU5hapnAgVBc5Yc84K
+         NnPCzOCLi43mmiCYCnr33YZ66bHddKjgahbk9/2dWQHGVEdtSzbfgppJc+eFkw6A+37B
+         XZFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798388808; x=1798993608;
+        d=1e100.net; s=20260707; t=1798388809; x=1798993609;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aPEZ6EdM1SiVmgYLYWXAiiZaFE2C/HupNSD167Q5THY=;
-        b=wvdMKOWLH6i+lbJKkDnDhpoOBLhbCtLcWdYzL6b5QCKOSXRfpdLJgLGRK5yKvkZCrt
-         JP3dcqhZmuf545wGVJTQ1PUyurFjYhs2QxAWVgku+wnAIjwXzReLoF/QF+BnGEQGyTXh
-         vT4+12IsiuyFn4nANu+pTOkYnCZsCT080+gU0WPN2uyTxJrXXqfT/fiRmsFtiBMMAEdI
-         HNCXkdevVbb2vGiql+N3jo04ooJa3vCdjzOhfuaJYutRdxWSGjU/c5wxNP2/RHfnkAvi
-         0YhO5CxKj/FxobKkmct3ozD7AlC8EHiFQ8civk7P5NbcWsuMGX7gy1i375PvkTpysBHp
-         eYuA==
-X-Gm-Message-State: AB4q+uFIqm+qarefhTLEyEsBMTgFM1h9ZZrfR91bR2ZDzlg5QpKKcQtX
-	wGGXL4OvB1r0+4AMhWP64IRVeKqFKdFQpYg3ZFSbEzVcfOCTjb0BKMqcE2s/PckTgKo=
-X-Gm-Gg: AZFdTZdTpKql20jXlteM3mWY633oWhM+YAcfsTk1mzQFV+AeJhBdFu8MB3SbxgihN/d
-	MVzDStjRE5dlfQpGzDRSLPXiulUXlNXXTmqtHFL08i6ua01f1qxxJaVzjbfGknrf2Qeg6+e2RJ0
-	J2XzbsnU5mu/EodSfXgFvq1BHYLvRKp678vEi7PYNAOr4mnesDzt1MT7Dr65xqejZonYKJPb2yf
-	y85JdMaMB5DO3nRwupM5gyvhJu7DQHRegVAtV/ONy3pe4W4tp+Kn8MWh0Sl0mmOV2fUfSq2q88M
-	QgqSMkKXct3UPZJTdKzjoFtjAvNhaaMG1JM2Ce2DmRDQbe0mWC/Pj8BZW3hmZLPBfQKPL+fTCHt
-	8AC61BIi0h0Iylp1JOGAuMfg6R6IG/9aMEebfVFKj8Si2sK2SeFkIIRg637cyvI85YI5u0LNXK8
-	ohWIBfUKJaj2ZAY5KaoMyiiYHl4t4DABZwFefWqqLLALzCvvZoguND5LIkfhb0tyZuIzCgrAkmd
-	OCrb0EMeRGG9XASyEy0sZ8YCBC/IoW3H6Ws/130D1FeOaSX8vajIAcTUgexbCAs1La39x9XF395
-	sChCfEEEo50EgU+5XF65ID9SswrLRL5Evm1ZpVwVirrSg/sF38VKHX15yHrD66NohqZnEtZz6xL
-	NNNxiJsXgbReJ4TMr6iHGH3amRhlvZHsw7H2rNBY71lA5TnuwlNtwy9A=
-X-Received: by 2002:a05:6512:1583:b0:5c5:53ff:d809 with SMTP id 2adb3069b0e04-5c59ec3830amr3240735e87.28.1798388807441;
-        Sun, 27 Dec 2026 08:26:47 -0800 (PST)
+        bh=KAiigL3wkxUwa5pPjQwSyzVieQ/pE9MMTzsuekbf3Yg=;
+        b=Ih+TimZ1iv7r+hxMf545hd6yhson33F/8YAhYu9iFwryHeESG9h+kOBiS1/FwUrdFH
+         Y7GH3v43C1sIhuaZRmpm7TY3eitYwegsStAPVtB5plDjFu8JEbnCkP04W38TEadUsjpY
+         Yp6vVYJiEim8XqExglgSqA7F46AbQv2zR8kDRnurDuDOG+4BRutx3OK9Uxurf5jkCrth
+         kVDxY9LV5TPjxWKEEuOZs5UYlmpTg6O+Wfx6AkTyz12FIoBuTd0ljH8svaVxqE3I60iQ
+         EzofaPbwc+YclRvOl+5DKoBOi5g1UaZ59BJPZhuT5OPLULBuzKRVm5gMQobvAv0uy5CJ
+         V2eg==
+X-Gm-Message-State: AB4q+uGJyyqvX2VB6Sw8oeDoxN6a74w7S99PZNRH84HdC+YgJk1H4khk
+	f65xf+UF7fLJmbKatwlAgnioeFE5mGYjKcggGjaMDz/yUVaj9cByO9ugEyNq+lXpCwo=
+X-Gm-Gg: AZFdTZd07id1k0trGRarYzwm561TC6PLJDc/y/s+77Ud63DIWTTvfF2w3OLKJQatXNU
+	Q1HwXP+KKqqZQNW7lxXeFBd8f+CfmQwNaBPQnQlwjAizbxupN1dD0gwYuYFGNe62sYJS+WMxCUh
+	ehpBO4reaXLcYXYn0yBqf/XHCK4Yq8Y/n+8MH7W6rQpHWpX0nEA9dWdGW/e0CGhbhVrvKCZA11V
+	MA25IIExRLCwUCw0E3cH/Wa5GdIoFJaCm2udcK+Odj0QbnO84wxHLI5thlMAmZYa4NbIykQlnvN
+	Izye+ujq5fM93jmMie4rQAMq1B+aVObMbYTNVF2AjiTxJLhWLPisDubbmxjF08p6ADJWR2/1RLg
+	n02eZq8wmqZ011XsFwgfCJ4eHxn9v6J9bPpAqFMF6ZJwi7IS/jeSJtimXQuHxfNg9ewyEWXzhen
+	fwBkwoO7PZR+YFYl1y+qM+Gb7eFmtaoRg+mWbxvwsuv3LAci0tL/XccT/Tqff3IgWKwtc5LhYHv
+	WQeoGZSn+mZ3/0O2q82qgJH/h+yT9cCyYISyLJPyXG2fOYLiaRRyGlOpB5f2esXwPr9izfxeZFZ
+	SYWheQ8zSWAz3KUtdNU7nmPZnCFDC8hooX7QdyorhxmInkymfg2YVqWFjhoN98iuVeY3bFynGCx
+	5BqV1XCxm5Q5wSFOTyoX515W+98ZMpBD3Er3QsjaS5F1DxpiQFJEs
+X-Received: by 2002:a2e:bc1e:0:b0:3c7:c3ee:f199 with SMTP id 38308e7fff4ca-3c7c3eef2e2mr9940151fa.7.1798388808930;
+        Sun, 27 Dec 2026 08:26:48 -0800 (PST)
 Received: from localhost.localdomain ([80.247.205.32])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3bf722cbe44sm58848101fa.1.2026.12.27.08.26.46
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3bf722cbe44sm58848101fa.1.2026.12.27.08.26.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 08:26:47 -0800 (PST)
+        Sun, 27 Dec 2026 08:26:48 -0800 (PST)
 From: Ichimoku Kagenou <elmokinghamae259@gmail.com>
 To: dwarves@vger.kernel.org
 Cc: acme@kernel.org,
 	almagui@kernel.org,
 	Ichimoku Kagenou <elmokinghamae259@gmail.com>
-Subject: [PATCH 3/4] btf_encoder: NUL-terminate tmp_value in btf_encoder__add_func()
-Date: Sun, 27 Dec 2026 11:25:50 -0500
-Message-ID: <20261227162552.35944-4-elmokinghamae259@gmail.com>
+Subject: [PATCH 4/4] tests: Add regression test for void qualifier size and struct decl tags
+Date: Sun, 27 Dec 2026 11:25:51 -0500
+Message-ID: <20261227162552.35944-5-elmokinghamae259@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261227162552.35944-1-elmokinghamae259@gmail.com>
 References: <20261227162552.35944-1-elmokinghamae259@gmail.com>
@@ -100,41 +100,117 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In btf_encoder__add_func(), `tmp_value` is an uninitialized stack
-buffer populated with `strncpy(tmp_value, value, sizeof(tmp_value) - 1)`
-without setting the final byte to '\0'.  If a decl tag value is at
-least sizeof(tmp_value) - 1 bytes long, btf_encoder__add_decl_tag()
-reads uninitialized memory or past the buffer end.
+Add a self-contained test (POSIX sh + python3) that builds a minimal
+synthetic raw BTF file containing a `const void` type (type == 0) and
+struct BTF_KIND_DECL_TAG entries with component_idx -1 and 0, and
+checks `pdwtags -F btf` output and stderr warnings without requiring
+clang, gcc >= 16, or bpftool.
 
-This bug was introduced by commit 4bff1141bb48, which added
-`strncpy(tmp_value, value, sizeof(tmp_value))` without guaranteeing
-NUL-termination for values >= sizeof(tmp_value) bytes.  Commit
-4d3e050c1871 later changed the bound to sizeof(tmp_value) - 1 without
-writing the trailing '\0', leaving the last byte uninitialized even
-for 127-byte values (unlike `tmp_name` earlier in the file, which
-explicitly terminates its last byte).
+On an unpatched build, the test fails because struct decl tags are
+dropped as "unknown BTF id 2"; under AddressSanitizer, the `const void`
+entry also triggers the tag__size() heap-buffer-overflow.
 
-Spotted by code inspection; not runtime-reproduced locally because
-neither clang nor gcc >= 16 is available in this environment.
-
-Fixes: 4bff1141bb48 ("btf_encoder: Record BTF-centric function state instead of DWARF-centric")
 Signed-off-by: Ichimoku Kagenou <elmokinghamae259@gmail.com>
 ---
- btf_encoder.c | 1 +
- 1 file changed, 1 insertion(+)
+ tests/btf_void_and_decl_tag.sh | 89 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 89 insertions(+)
+ create mode 100755 tests/btf_void_and_decl_tag.sh
 
-diff --git a/btf_encoder.c b/btf_encoder.c
-index 8537628..abff63f 100644
---- a/btf_encoder.c
-+++ b/btf_encoder.c
-@@ -1573,6 +1573,7 @@ static int32_t btf_encoder__add_func(struct btf_encoder *encoder,
- 		 * value string memory, so make a temporary copy.
- 		 */
- 		strncpy(tmp_value, value, sizeof(tmp_value) - 1);
-+		tmp_value[sizeof(tmp_value) - 1] = '\0';
- 		component_idx = a->component_idx;
- 
- 		tag_type_id = btf_encoder__add_decl_tag(encoder, tmp_value,
+diff --git a/tests/btf_void_and_decl_tag.sh b/tests/btf_void_and_decl_tag.sh
+new file mode 100755
+index 0000000..ab2e6f8
+--- /dev/null
++++ b/tests/btf_void_and_decl_tag.sh
+@@ -0,0 +1,89 @@
++#!/bin/sh
++# SPDX-License-Identifier: GPL-2.0-only
++#
++# Verify BTF loading/printing for:
++#  1) BTF_KIND_CONST pointing to void (type == 0) in tag__size()
++#  2) BTF_KIND_DECL_TAG on a struct (component_idx == -1 and >= 0)
++
++. "$(dirname "$0")/test_lib.sh"
++outdir=$(make_tmpdir)
++
++trap cleanup EXIT
++
++title_log "BTF void qualifier size and struct decl tags."
++
++if ! command -v pdwtags > /dev/null 2>&1; then
++	info_log "skip: pdwtags not available"
++	test_skip
++fi
++
++if ! command -v python3 > /dev/null 2>&1; then
++	info_log "skip: python3 not available"
++	test_skip
++fi
++
++btf="$outdir/test.btf"
++out="$outdir/pdwtags.out"
++err="$outdir/pdwtags.err"
++
++python3 - "$btf" << 'PY'
++import struct
++import sys
++
++strs = bytearray(b"\x00")
++def add_str(s: str) -> int:
++    off = len(strs)
++    strs.extend(s.encode("ascii") + b"\x00")
++    return off
++
++types = bytearray()
++def add_type(name: str, kind: int, size_or_type: int, vlen: int = 0, extra: bytes = b"") -> None:
++    name_off = add_str(name) if name else 0
++    info = (kind << 24) | vlen
++    types.extend(struct.pack("=III", name_off, info, size_or_type))
++    types.extend(extra)
++
++# 1: int (signed 32-bit)
++add_type("int", 1, 4, extra=struct.pack("=I", (1 << 24) | 32))
++# 2: struct s { int x; };
++add_type("s", 4, 4, vlen=1, extra=struct.pack("=III", add_str("x"), 1, 0))
++# 3: decl_tag "struct_tag" -> struct s, component_idx = -1
++add_type("struct_tag", 17, 2, extra=struct.pack("=i", -1))
++# 4: decl_tag "member_tag" -> struct s, component_idx = 0 (unsupported on non-func)
++add_type("member_tag", 17, 2, extra=struct.pack("=i", 0))
++# 5: const void (type == 0)
++add_type("", 10, 0)
++
++hdr = struct.pack("=HBBIIIII", 0xEB9F, 1, 0, 24, 0, len(types), len(types), len(strs))
++with open(sys.argv[1], "wb") as f:
++    f.write(hdr)
++    f.write(types)
++    f.write(strs)
++PY
++
++if ! pdwtags -F btf "$btf" > "$out" 2> "$err"; then
++	error_log "FAIL: pdwtags failed on synthetic BTF"
++	cat "$err" >&2
++	test_fail
++fi
++
++if grep -q "unknown BTF id 2" "$err"; then
++	error_log "FAIL: struct decl_tag was dropped as unknown BTF id"
++	cat "$err" >&2
++	test_fail
++fi
++
++if ! grep -q "component_idx 0 for non-function BTF id 2 is unsupported" "$err"; then
++	error_log "FAIL: expected unsupported component_idx warning for non-function"
++	cat "$err" >&2
++	test_fail
++fi
++
++if ! grep -A 3 '/\* 5 \*/' "$out" | grep -q '/\* size: 0 \*/'; then
++	error_log "FAIL: unexpected size for const void type"
++	cat "$out" >&2
++	test_fail
++fi
++
++info_log "const void size and struct decl tags: ok"
++test_pass
 -- 
 2.47.3
 
