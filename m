@@ -1,94 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798388811;
-	b=HY9bf4oTqtA9xGe98b74naE49yUd1ZfoBax4gUe1LF3MxmmI1dfWvYZzaat6J0faaJk+
-	 /aVAlQ9533aeqfx33yDLMizITdHbeSOrcl7EyvGZDoEFrm4u/1g4GG4DayF66EL5o/37E
-	 +HBqFaZ9IoMMlIjwmWGwAg85HZDiul46AWk9/n3l+/hdwBR3L+edNRm7+7UsrVHHyl0eK
-	 eGxVx7uqw3S5uIeCGJURTCpDuDBdQvWZ8owEGgTInx473d5Mnwe3XNuNIx0bw2lzZ8EGg
-	 MVMpp9iJYdQIiwLs8H7s95qemsv6Hy80zUxUaNdEeJkn5YO6fF6aNuGRYVkk/2kSCRg==
+	t=1798402133;
+	b=JbfItXJgZ+VEZkPhqaq7EEN/KROJhYkw+WpakUfHIYYep1YavtwyDs4i1rGohCYqtldy
+	 9GcS9W2RN/zNXxfSVojhqqVI7l6W3KAWI6X1qoupsye+JPwr4qEbLa57ilFyPJAyT7opC
+	 5TQmCYziKVPY0ZwPNLRE5xPx+l2pgxF5vyVpP8LmWx70XzoOgGzYlGxdI8OLSMe+SQbkx
+	 isZM9wbaQjHIDBw9vFY85hPmtbG8UU6ZvbkOXA+5k2iE8DrBXzBLROCBoEf8B0bWtlIkD
+	 ByQ0upPKaklARfmrMdz5XwAeUwbLndfJ3HONUjsoX2Zxe9f0EDeQSc14veO38Gl+coA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798388811;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798402133;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=KAiigL3wkxUwa5pPjQwSyzVieQ/pE9MMTzsuekbf3Yg=;
-	b=XJv7hwYnU7C19mPjakcJ0g0ShvMD3mhpqfI/F4TUtP/Y7+xiIp5GaTmdwoPAPvYaHsQX
-	 9Yd9xCgYSRPnGCbwZOlJF85fcwS/kozdSu8vAvz88zxIQtt4f78OAosRAUpzKUza+8ZMK
-	 9pHZG9S92Uf9yBaE43q8DIp/lPF1znQ/xoeZ1MJ3x3o6ML3zeje1Fvz2gdVmHx6PXtivj
-	 l7E94+5iFfZs+bl+ySV1c0mtGuiHMdydFfhCjm6R0w5zTbuwG9ng6HRvKa8UoSsnRb8vz
-	 tMXSKznhD9w/nTizgSbOHL0SWZMosQ4Izx4TwRqWFGXQfE1LcnilHqVcDpK7ewL7ZKA==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=SGADNL5ZN3sO90nMbkQoDMt6QY4nBTVFBBLETH6lklc=;
+	b=SkgykJ+NMFgYzoSgnQpw2M6KM/xwYcBGm+j+nWyaKrqchShTfSZjZsB8rgjj5fco8Dft
+	 c7lGpPcfLKtq5umJyCooHoMPMS3atAu8e+8I9Rdmqhh8kYPo3grUpRVTxsMEDsJKXINBE
+	 L7TbwdFEA8CaZv1UgOmxHkxikkL4H6e4T1aLXii3N4Cpk1tOL/zxXst+xY2vHJ6zFrmhm
+	 SNRt9TerWFoNxNJhRvhVBTYP4t6vIW0mYwyX8aQoQJ7t5DVFxWgOUidOoGuvyt+7IetFE
+	 XjG2RknwRXxx4sQPaM3lbXSn6g7zspuK9QffZaRdikf88aosWHs+5JM90oDMdULSKgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GeD2QKzW;
-	arc=none smtp.remote-ip=209.85.208.169
-Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vQsleUCX;
+	arc=none smtp.remote-ip=209.85.167.53
+Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com [209.85.167.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CEB7606A31A
-	for <dwarves@vger.kernel.org>; Sun, 27 Dec 2026 16:26:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CEB7606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9240D606A31A
+	for <dwarves@vger.kernel.org>; Sun, 27 Dec 2026 20:08:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9240D606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GeD2QKzW
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3c344338b16so40937761fa.0
-        for <dwarves@vger.kernel.org>; Sun, 27 Dec 2026 08:26:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vQsleUCX
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c5d07c1fbeso1520403e87.2
+        for <dwarves@vger.kernel.org>; Sun, 27 Dec 2026 12:08:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798388809; x=1798993609; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KAiigL3wkxUwa5pPjQwSyzVieQ/pE9MMTzsuekbf3Yg=;
-        b=GeD2QKzWQrH2JV9VqUgcATKR1cMePkl7o9x4BCs8ReHosfM1/nCzb9cWxcYZzxhxEE
-         sRBMKQPhn65+du6NK0XwfYVx7NYogmion+qxJOpaUD8xah4W1OnphE8R0w4fnM+WGxoP
-         6oDDG6nXJa4tNnDZRyeGFNq4BCtUb/GLbyxY3tZagyw4i6j3BGBeu94T64nhIi1dnvvI
-         mAVNo79+v13aCfbAOtbnBu5c+FfwzCYCZvQSuB9dVxXFxZi3mRUU5hapnAgVBc5Yc84K
-         NnPCzOCLi43mmiCYCnr33YZ66bHddKjgahbk9/2dWQHGVEdtSzbfgppJc+eFkw6A+37B
-         XZFQ==
+        d=gmail.com; s=20260707; t=1798402131; x=1799006931; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SGADNL5ZN3sO90nMbkQoDMt6QY4nBTVFBBLETH6lklc=;
+        b=vQsleUCXdY2wzmYrkzu+mCPeVMR2wQ/16ooa1UXHeQ910GrY3z+4ZOOpLRmp4laZmP
+         vzYQS8FdpiVY6n9pa5Vge1EiGpVQjkKl1WLzk0GR2RGJNvo6l/nPaCeTtE4efgVtP1aP
+         ZqcMK1eqXXWj7fzjuYpxLPchcv33uxEAMJLW+TWMVQL7vyuKfPH9JaEgX7XCK5anv0Sr
+         nz2DXKXPr3n/uG82GxQ7IWs42njqNCjfyS3x1MUTzkcIWIRPiTUFgx2xiU+xXWhMxNE/
+         Yi8BB60rqkgrVHL4K8HA+DquToeGbESxbLnyzGC2BP2a/Hv3npbOgwWiZz6eVsB9arnR
+         rHpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798388809; x=1798993609;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KAiigL3wkxUwa5pPjQwSyzVieQ/pE9MMTzsuekbf3Yg=;
-        b=Ih+TimZ1iv7r+hxMf545hd6yhson33F/8YAhYu9iFwryHeESG9h+kOBiS1/FwUrdFH
-         Y7GH3v43C1sIhuaZRmpm7TY3eitYwegsStAPVtB5plDjFu8JEbnCkP04W38TEadUsjpY
-         Yp6vVYJiEim8XqExglgSqA7F46AbQv2zR8kDRnurDuDOG+4BRutx3OK9Uxurf5jkCrth
-         kVDxY9LV5TPjxWKEEuOZs5UYlmpTg6O+Wfx6AkTyz12FIoBuTd0ljH8svaVxqE3I60iQ
-         EzofaPbwc+YclRvOl+5DKoBOi5g1UaZ59BJPZhuT5OPLULBuzKRVm5gMQobvAv0uy5CJ
-         V2eg==
-X-Gm-Message-State: AB4q+uGJyyqvX2VB6Sw8oeDoxN6a74w7S99PZNRH84HdC+YgJk1H4khk
-	f65xf+UF7fLJmbKatwlAgnioeFE5mGYjKcggGjaMDz/yUVaj9cByO9ugEyNq+lXpCwo=
-X-Gm-Gg: AZFdTZd07id1k0trGRarYzwm561TC6PLJDc/y/s+77Ud63DIWTTvfF2w3OLKJQatXNU
-	Q1HwXP+KKqqZQNW7lxXeFBd8f+CfmQwNaBPQnQlwjAizbxupN1dD0gwYuYFGNe62sYJS+WMxCUh
-	ehpBO4reaXLcYXYn0yBqf/XHCK4Yq8Y/n+8MH7W6rQpHWpX0nEA9dWdGW/e0CGhbhVrvKCZA11V
-	MA25IIExRLCwUCw0E3cH/Wa5GdIoFJaCm2udcK+Odj0QbnO84wxHLI5thlMAmZYa4NbIykQlnvN
-	Izye+ujq5fM93jmMie4rQAMq1B+aVObMbYTNVF2AjiTxJLhWLPisDubbmxjF08p6ADJWR2/1RLg
-	n02eZq8wmqZ011XsFwgfCJ4eHxn9v6J9bPpAqFMF6ZJwi7IS/jeSJtimXQuHxfNg9ewyEWXzhen
-	fwBkwoO7PZR+YFYl1y+qM+Gb7eFmtaoRg+mWbxvwsuv3LAci0tL/XccT/Tqff3IgWKwtc5LhYHv
-	WQeoGZSn+mZ3/0O2q82qgJH/h+yT9cCyYISyLJPyXG2fOYLiaRRyGlOpB5f2esXwPr9izfxeZFZ
-	SYWheQ8zSWAz3KUtdNU7nmPZnCFDC8hooX7QdyorhxmInkymfg2YVqWFjhoN98iuVeY3bFynGCx
-	5BqV1XCxm5Q5wSFOTyoX515W+98ZMpBD3Er3QsjaS5F1DxpiQFJEs
-X-Received: by 2002:a2e:bc1e:0:b0:3c7:c3ee:f199 with SMTP id 38308e7fff4ca-3c7c3eef2e2mr9940151fa.7.1798388808930;
-        Sun, 27 Dec 2026 08:26:48 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798402131; x=1799006931;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SGADNL5ZN3sO90nMbkQoDMt6QY4nBTVFBBLETH6lklc=;
+        b=br0uOIRZUi2nl2hJf2ZiLQRIT7a2EP7dJEdix2Bed6l2VHymk0JIBLQt5Tptn9yymJ
+         KsVb2SxlkqvntpIYe7jXpzR4VbcpXEPu/ATCDzuCo87P7wjT9CBesP12Nik2Yumn+PWr
+         It8zZVmM+ycAYk0lvbwGqJsz007D8SidvCuni86UQBPSDwbakBCnlIXO5AnN9Apf4aRP
+         Hy3/YxAJTMuK+u+Wb8sT6PVaHuyaSnqAeiqk1qz8scFgV+wumPeqGC+OuBps4RNJ2DGB
+         2wkgIkkBe0VULHKDW6V2VtHpzA8LMHerIyrfvtGz+32EU+gdBQamYGkNO6fV6/+Sra71
+         iEqg==
+X-Gm-Message-State: AB4q+uFl2cXQZrcIzblTvXEaa/x6Elc8sAkY6bHr/904/bzwdMyoVYe1
+	4dYvytzjxNmePhs/GiXYp2cu4BcVN0jniSZfuPgbZewb3VJcb0tde3Cn5zJZCKLgbkE=
+X-Gm-Gg: AZFdTZdD0CqNY6lXAyNL/JsGMyAWy1UOeMFqz1G1fRmhh17r6txd+6V6ZxU74yx6Pp1
+	l1v/LGdO1VWX6yf5hz3256P+Ct30iR9hWWEh92lA3pCSBNuQgGnh1ZhNgjqds+JnJyBMtNDcTQc
+	zTe4MigTiDdOKlbRBVUFnVerJPbgg5nJWwyx5GYOS/pKwtHxap0ri/II3locmU6Nbiq0aVV6jqf
+	H6ls7JZI+2KZgbxOgcC1d9xwB4mOose3UBB+7LMaVE+HiaVxyrpxS9If4djxVK2G1em/Ru+bRKN
+	FuoOyyq3cPkNAcb2qTq7jgpE91+A7hHKbZ5fXjFVj3ig7alBK8MqfdCiTe2m/j2u9qCxnFRXGfg
+	IOqspxbDbrhm+wAsrsdBjGkJmBsgOxuEL6SHgOh3qFUl+FoXLoXrMRp5tYHJFQeAsPJRwN5Y4TD
+	O/2tFaGBfxhUWC3RkBCiJzL/PhCq4JykxdAFXhnHYFGpp8pANE+M02frWl5H/EncnmtLIch/58s
+	mdn8NWuMs3COvDNM595bQ+8qkfFJzFPP+w6TxwYkI+stthTqaVt8vUQq1ZRxmSGgtgK4Z1pw8xe
+	gBRllNpg8Bnx0KX6iML3pkYT8qnDkpfl48KiDMeADhY2QEKZW6+KwE182oNClReg4bWtgYZo6X+
+	Y2szjEfPdH3tTjQaG0fDemwV9ubjDw0xO2pRPS8aMOjdIvRuVfN9A
+X-Received: by 2002:a05:6512:2209:b0:5c3:9bcb:7f54 with SMTP id 2adb3069b0e04-5c5a3d00ce4mr3611995e87.15.1798402130369;
+        Sun, 27 Dec 2026 12:08:50 -0800 (PST)
 Received: from localhost.localdomain ([80.247.205.32])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3bf722cbe44sm58848101fa.1.2026.12.27.08.26.47
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5dd1325e0sm1603440e87.53.2026.12.27.12.08.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 08:26:48 -0800 (PST)
+        Sun, 27 Dec 2026 12:08:50 -0800 (PST)
 From: Ichimoku Kagenou <elmokinghamae259@gmail.com>
 To: dwarves@vger.kernel.org
 Cc: acme@kernel.org,
 	almagui@kernel.org,
+	linux@alanderk.com,
 	Ichimoku Kagenou <elmokinghamae259@gmail.com>
-Subject: [PATCH 4/4] tests: Add regression test for void qualifier size and struct decl tags
-Date: Sun, 27 Dec 2026 11:25:51 -0500
-Message-ID: <20261227162552.35944-5-elmokinghamae259@gmail.com>
+Subject: [PATCH 0/6] dwarves, dwarf_loader, fprintf: Fix Rust DWARF foundation bugs
+Date: Sun, 27 Dec 2026 15:08:28 -0500
+Message-ID: <20261227200834.94025-1-elmokinghamae259@gmail.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261227162552.35944-1-elmokinghamae259@gmail.com>
-References: <20261227162552.35944-1-elmokinghamae259@gmail.com>
 X-Mailing-List: dwarves@vger.kernel.org
 List-Id: <dwarves.vger.kernel.org>
 List-Post: <mailto:dwarves@vger.kernel.org>
@@ -100,117 +97,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a self-contained test (POSIX sh + python3) that builds a minimal
-synthetic raw BTF file containing a `const void` type (type == 0) and
-struct BTF_KIND_DECL_TAG entries with component_idx -1 and 0, and
-checks `pdwtags -F btf` output and stderr warnings without requiring
-clang, gcc >= 16, or bpftool.
+This series fixes five foundational DWARF loading and formatting bugs
+reproduced with rustc 1.101.0 (several of which also affect C++), and
+adds a self-contained regression test:
 
-On an unpatched build, the test fails because struct decl tags are
-dropped as "unknown BTF id 2"; under AddressSanitizer, the `const void`
-entry also triggers the tag__size() heap-buffer-overflow.
+1. dwarf_loader: Read standard DW_AT_linkage_name (0x6e) in
+   function__new(), falling back to DW_AT_MIPS_linkage_name.
+2. dwarf_loader: Fix type__sort_by_offset() so it only sorts non-static
+   DW_TAG_member entries using a stable O(N log N) qsort with list_head
+   markers, avoiding the bogus cast of non-member tags (methods, etc.)
+   to struct class_member * and the O(N^3) goto restart loop.
+3. dwarves, dwarf_loader: Add a 1-bit reorders_offsets flag in the
+   existing 1-bit hole in struct type (offset 158:7; size stays 216
+   bytes) and track sub-CU language inside cus__merge_and_process_cu()
+   so Rust types in C+Rust merged CUs are sorted without sorting C/C++
+   types in Rust+C merged CUs.
+4. dwarves: Skip the C++ empty base optimization heuristic in
+   tag__size() when variant_parts is non-empty, preserving size 1 on
+   1-byte Rust enums such as TinyOpt.
+5. dwarves_fprintf: Enlarge stack formatting buffers (tmpbf/tbf/sbf
+   from 128 to 512 bytes; namebf/namebfptr from 256/258 to 512/514) to
+   match existing 512-byte bf buffers and stop truncating long generic
+   and templated parameter types.
+6. tests: Add tests/rust_dwarf_foundation.sh (skipped when rustc is
+   unavailable) covering all five fixes above.
 
-Signed-off-by: Ichimoku Kagenou <elmokinghamae259@gmail.com>
----
- tests/btf_void_and_decl_tag.sh | 89 ++++++++++++++++++++++++++++++++++
- 1 file changed, 89 insertions(+)
- create mode 100755 tests/btf_void_and_decl_tag.sh
+Base commit: 23e59e8 (origin/master).  Note: this series is independent
+of the earlier Phase 0 BTF/decl_tag series, though patch 4/6 modifies a
+different condition inside tag__size() in dwarves.c.  Note also that
+patch 3/6 addresses the same single-language merged-CU limitation
+Alan Derk pointed out on Nov 5 regarding rust_bindgen_replace under
+LTO, by switching cu->language per sub-CU while loading DIEs.
 
-diff --git a/tests/btf_void_and_decl_tag.sh b/tests/btf_void_and_decl_tag.sh
-new file mode 100755
-index 0000000..ab2e6f8
---- /dev/null
-+++ b/tests/btf_void_and_decl_tag.sh
-@@ -0,0 +1,89 @@
-+#!/bin/sh
-+# SPDX-License-Identifier: GPL-2.0-only
-+#
-+# Verify BTF loading/printing for:
-+#  1) BTF_KIND_CONST pointing to void (type == 0) in tag__size()
-+#  2) BTF_KIND_DECL_TAG on a struct (component_idx == -1 and >= 0)
-+
-+. "$(dirname "$0")/test_lib.sh"
-+outdir=$(make_tmpdir)
-+
-+trap cleanup EXIT
-+
-+title_log "BTF void qualifier size and struct decl tags."
-+
-+if ! command -v pdwtags > /dev/null 2>&1; then
-+	info_log "skip: pdwtags not available"
-+	test_skip
-+fi
-+
-+if ! command -v python3 > /dev/null 2>&1; then
-+	info_log "skip: python3 not available"
-+	test_skip
-+fi
-+
-+btf="$outdir/test.btf"
-+out="$outdir/pdwtags.out"
-+err="$outdir/pdwtags.err"
-+
-+python3 - "$btf" << 'PY'
-+import struct
-+import sys
-+
-+strs = bytearray(b"\x00")
-+def add_str(s: str) -> int:
-+    off = len(strs)
-+    strs.extend(s.encode("ascii") + b"\x00")
-+    return off
-+
-+types = bytearray()
-+def add_type(name: str, kind: int, size_or_type: int, vlen: int = 0, extra: bytes = b"") -> None:
-+    name_off = add_str(name) if name else 0
-+    info = (kind << 24) | vlen
-+    types.extend(struct.pack("=III", name_off, info, size_or_type))
-+    types.extend(extra)
-+
-+# 1: int (signed 32-bit)
-+add_type("int", 1, 4, extra=struct.pack("=I", (1 << 24) | 32))
-+# 2: struct s { int x; };
-+add_type("s", 4, 4, vlen=1, extra=struct.pack("=III", add_str("x"), 1, 0))
-+# 3: decl_tag "struct_tag" -> struct s, component_idx = -1
-+add_type("struct_tag", 17, 2, extra=struct.pack("=i", -1))
-+# 4: decl_tag "member_tag" -> struct s, component_idx = 0 (unsupported on non-func)
-+add_type("member_tag", 17, 2, extra=struct.pack("=i", 0))
-+# 5: const void (type == 0)
-+add_type("", 10, 0)
-+
-+hdr = struct.pack("=HBBIIIII", 0xEB9F, 1, 0, 24, 0, len(types), len(types), len(strs))
-+with open(sys.argv[1], "wb") as f:
-+    f.write(hdr)
-+    f.write(types)
-+    f.write(strs)
-+PY
-+
-+if ! pdwtags -F btf "$btf" > "$out" 2> "$err"; then
-+	error_log "FAIL: pdwtags failed on synthetic BTF"
-+	cat "$err" >&2
-+	test_fail
-+fi
-+
-+if grep -q "unknown BTF id 2" "$err"; then
-+	error_log "FAIL: struct decl_tag was dropped as unknown BTF id"
-+	cat "$err" >&2
-+	test_fail
-+fi
-+
-+if ! grep -q "component_idx 0 for non-function BTF id 2 is unsupported" "$err"; then
-+	error_log "FAIL: expected unsupported component_idx warning for non-function"
-+	cat "$err" >&2
-+	test_fail
-+fi
-+
-+if ! grep -A 3 '/\* 5 \*/' "$out" | grep -q '/\* size: 0 \*/'; then
-+	error_log "FAIL: unexpected size for const void type"
-+	cat "$out" >&2
-+	test_fail
-+fi
-+
-+info_log "const void size and struct decl tags: ok"
-+test_pass
+Testing on Debian (gcc 14.2.0, x86_64, rustc 1.101.0, mawk, no
+bpftool/clang):
+- All 6 commits build cleanly via
+  `LC_ALL=C ./scripts/build-check-series.sh origin/master`
+- tests/rust_dwarf_foundation.sh fails on unpatched build-dbg (exit 1)
+  and passes on patched build-dbg and build-asan (exit 0; build-asan
+  run directly without tests/tests's `ulimit -v 1572864`)
+- `diff -u` of build-dbg vs build-asan pahole output on
+  build-dbg/pahole is empty
+- `LC_ALL=C PATH=$PWD/build-dbg:$PATH ./tests/tests`: 78/79 pass/skip
+  (including new test 72); only test 71 (reproducible_build.sh) fails
+  with `bpftool: command not found` and `started -1`
+
+Ichimoku Kagenou (6):
+  dwarf_loader: Read standard DW_AT_linkage_name in function__new()
+  dwarf_loader: Sort only non-static data members in
+    type__sort_by_offset()
+  dwarves, dwarf_loader: Track offset-reordering per type for merged CUs
+  dwarves: Skip empty base optimization for types with variant_parts
+  dwarves_fprintf: Enlarge stack buffers for long type names
+  tests: Add regression test for Rust DWARF foundation fixes
+
+ dwarf_loader.c                 | 139 +++++++++++++++++++-----
+ dwarves.c                      |   4 +-
+ dwarves.h                      |   1 +
+ dwarves_fprintf.c              |  12 +--
+ tests/rust_dwarf_foundation.sh | 192 +++++++++++++++++++++++++++++++++
+ 5 files changed, 312 insertions(+), 36 deletions(-)
+ create mode 100755 tests/rust_dwarf_foundation.sh
+
 -- 
 2.47.3
 
